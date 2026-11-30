@@ -26,15 +26,15 @@ export function VrGallery() {
         ))}
       </div>
       <p className="mt-2 text-xs text-neutral-600">{model.size} · {views[index]}</p>
-      <div className="mt-3 grid h-72 place-items-center overflow-hidden rounded-xl bg-[#F7F7F7] outline-1 -outline-offset-1 outline-black/10 sm:h-96">
-        <SmartImage src={model.images[index]} alt={`DynaDAQ VR ${model.label} – ${views[index]}`} className="max-h-full max-w-full object-contain p-4" />
+      <div className="mt-3 grid place-items-center overflow-hidden rounded-xl bg-[#F7F7F7] p-4 outline-1 -outline-offset-1 outline-black/10">
+        <SmartImage src={model.images[index]} alt={`DynaDAQ VR ${model.label} – ${views[index]}`} className="h-56 w-auto max-w-full object-contain sm:h-72" />
       </div>
       <ul className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
         {model.images.map((src, i) => (
           <li key={src}>
             <button type="button" onClick={() => setIndex(i)} aria-label={views[i]} aria-current={i === index}
               className={'grid h-16 w-full place-items-center overflow-hidden rounded-lg bg-[#F7F7F7] outline-1 -outline-offset-1 transition-[outline-color] sm:h-20 ' + (i === index ? 'outline-2 outline-[#f37421]' : 'outline-black/10 hover:outline-[#f37421]/60')}>
-              <SmartImage src={src} alt="" className="max-h-full max-w-full object-contain p-1.5" />
+              <SmartImage src={src} alt="" className="h-10 w-auto max-w-full object-contain sm:h-14" />
             </button>
           </li>
         ))}
