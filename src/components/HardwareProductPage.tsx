@@ -209,14 +209,13 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
             {product.features.map((feature) => <li key={feature}>{feature}</li>)}
           </ul>
         </div>
-        <div className={productOverviewBlock + ' sm:grid-cols-2 sm:items-center'}>
+        <div className={productOverviewBlock}>
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Applications</h3>
-            <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm text-neutral-700 marker:text-[#f37421]">
+            <ul className="mt-4 list-disc gap-x-10 space-y-2.5 pl-5 text-sm text-neutral-700 marker:text-[#f37421] sm:columns-2">
               {product.applications.map((application) => <li key={application}>{application}</li>)}
             </ul>
           </div>
-          <SmartImage src={product.applicationImage} alt={product.applicationAlt} className="aspect-[4/3] w-full rounded-xl object-cover" />
         </div>
       </section>
       <section id="product-options" tabIndex={-1} className={productSectionBlock}>

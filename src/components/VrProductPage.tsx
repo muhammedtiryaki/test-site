@@ -142,15 +142,13 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           <SmartImage src={DYNADAQ_IMAGES.oneMeasureCombined} alt="DynaDAQ ONE measuring vibration with a live time signal and FFT"
             className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
         </div>
-        <div className={productOverviewBlock + ' sm:grid-cols-2 sm:items-center'}>
+        <div className={productOverviewBlock}>
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Applications</h3>
-            <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm text-neutral-700 marker:text-[#f37421]">
+            <ul className="mt-4 list-disc gap-x-10 space-y-2.5 pl-5 text-sm text-neutral-700 marker:text-[#f37421] sm:columns-2">
               {applications.map((application) => <li key={application}>{application}</li>)}
             </ul>
           </div>
-          <SmartImage src={DYNADAQ_IMAGES.appShock} alt="Laboratory shock test equipment"
-            className="aspect-[4/3] w-full rounded-xl object-cover" />
         </div>
       </section>
 
