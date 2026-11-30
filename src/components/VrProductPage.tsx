@@ -118,7 +118,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
       )}
       {view === 'overview' && <>
       <section id="vr-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
-        <ProductOverviewIntro image={DYNADAQ_IMAGES.vr800Angled} imageClass="max-w-60" alt="DynaDAQ VR vibration recorder">
+        <ProductOverviewIntro image={DYNADAQ_IMAGES.vr800Angled} imageClass="max-w-80" alt="DynaDAQ VR vibration recorder">
           <p>Mount the self-contained DynaDAQ VR directly on machinery, a vehicle or a shipment to measure vibration and shock under real operating conditions. The recorder saves data to onboard storage for analysis after the test.</p>
           <p>Choose a digital capacitive or piezoelectric configuration to suit the motion and frequencies you need to capture. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
         </ProductOverviewIntro>
@@ -135,7 +135,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
               {features.map(([label, text]) => <li key={label}><strong className="text-[#111315]">{label}.</strong> {text}</li>)}
             </ul>
           </div>
-          <SmartImage src={DYNADAQ_IMAGES.prodVr800} alt="DynaDAQ VR recorder, 800 mAh version"
+          <SmartImage src={DYNADAQ_IMAGES.vr800Side} alt="DynaDAQ VR recorder, 800 mAh version, side view with USB Type-C"
             className="mx-auto h-64 w-auto max-w-full object-contain" />
         </div>
         <div className={productOverviewBlock}>
