@@ -27,9 +27,9 @@ const features = [
 ];
 
 const platform = [
-  ['Record', 'Log standalone to onboard storage, continuously or on an acceleration trigger.'],
-  ['Monitor', 'Follow live measurements online while the recorder is running.'],
-  ['Analyze', 'Open the data in DynaDAQ ONE to view time signals and FFT, filter and export CSV, TXT or MAT.'],
+  ['Configure', 'Set up the recorder, including sampling rate, measurement range and trigger mode, from DynaDAQ ONE.'],
+  ['Monitor online', 'Follow live measurements online while the recorder is running.'],
+  ['Analyze', 'Analyze the collected data in DynaDAQ ONE: view time signals and FFT, filter and export CSV, TXT or MAT.'],
 ];
 
 const applications = [
