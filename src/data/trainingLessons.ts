@@ -46,7 +46,7 @@ export const CLIP_SIZE: Record<Platform, { width: number; height: number }> = {
 /** The app version the clips and steps were made with. */
 export const TRAINING_VERSION = '26.11.6';
 
-export const TRAINING_SECTIONS = ['Getting started', 'Measure', 'Analyze', 'Map & GNSS',
+export const TRAINING_SECTIONS = ['Getting started', 'Device setup', 'Measure', 'Analyze', 'Map & GNSS',
   'Export', 'Workflows', 'Quick reference',
 ] as const;
 
@@ -121,6 +121,308 @@ export const LESSONS: readonly Lesson[] = [
         question: 'Does the time zone change my recordings?',
         answer:
           'No. Recordings always store UTC. The time zone only changes how times are shown.',
+      },
+    ],
+  },
+  {
+    id: 'vr-device',
+    section: 'Device setup',
+    title: 'DynaDAQ-VR: Device',
+    goal: 'Name the VR, check its battery and storage, and choose the live sensor.',
+    source: 'Setup screen.',
+    guides: {
+      windows: guide('windows', 'vr-device', [
+        'Open Setup and the Device page of the VR. The box next to Device includes it in measurement and recording.',
+        'Type a name for the device.',
+        'Check the sensors, firmware, battery and storage under Device information.',
+        'Choose Digital or Piezo as the live sensor. This changes at once.',
+        'Click Apply & send to sensor and wait for Sensor confirmed.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Which names can I use?',
+        answer:
+          'Use up to 20 characters: letters, digits, spaces and the signs _ . and -.',
+      },
+      {
+        question: 'Can I see Digital and Piezo at the same time?',
+        answer:
+          'No. Only one sensor streams live at a time. The SD card can record both.',
+      },
+    ],
+  },
+  {
+    id: 'vr-channels',
+    section: 'Device setup',
+    title: 'DynaDAQ-VR: Channels and Color',
+    goal: 'Show or hide an axis and change its color.',
+    source: 'Example signal.',
+    guides: {
+      windows: guide('windows', 'vr-channels', [
+        'Open Setup and the Channels page of the VR.',
+        'Click the On box of X to hide it in Measure. Click it again to show it.',
+        'Click the color of X and choose a new color.',
+        'Click Apply to save the color.',
+        'Open Measure to see the new color.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Is a hidden channel still recorded?',
+        answer:
+          'Yes. On only changes what you see in Measure. SD card recording does not change either.',
+      },
+      {
+        question: 'Why can I not change the On boxes of the other sensor?',
+        answer:
+          'Only the boxes of the live sensor can be changed. Choose the live sensor on the Device page.',
+      },
+      {
+        question: 'Where do I see the live values?',
+        answer:
+          'In Measure. The Value column in Setup is not always live, and after Apply it can show 0.000 or — until you open Measure again.',
+      },
+    ],
+  },
+  {
+    id: 'vr-recording',
+    section: 'Device setup',
+    title: 'DynaDAQ-VR: Recording',
+    goal: 'Choose the sample rate and when the VR records to its SD card.',
+    source: 'Setup screen.',
+    guides: {
+      windows: guide('windows', 'vr-recording', [
+        'Open Setup and the Recording page of the VR.',
+        'Choose which sensors record. At least one must be on.',
+        'Open the sample rate of a sensor and choose a rate.',
+        'Open Log mode and choose Trigger.',
+        'Enter the trigger threshold in g.',
+        'Click Apply & send to sensor and wait for Sensor confirmed.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Do these settings change recordings made with Record in Measure?',
+        answer:
+          'The log mode does not. Live view and USB recording have their own rate limit. If the SD card rate is higher, a warning on this page shows that limit.',
+      },
+      {
+        question: 'Why is Trigger not in the list?',
+        answer:
+          'Trigger is not available when Piezo records at 16000 or 20000 Hz. Digital is also turned off at these rates.',
+      },
+    ],
+  },
+  {
+    id: 'vr-calibration',
+    section: 'Device setup',
+    title: 'DynaDAQ-VR: Calibration',
+    goal: 'Enter new calibration values and save them in the device.',
+    source: 'Setup screen with example values.',
+    warning:
+      'Change a and b only with the values on the calibration certificate of this device. Wrong values make every later measurement on that axis wrong.',
+    guides: {
+      windows: guide('windows', 'vr-calibration', [
+        'Open Setup and the Device page of the VR. Then open Calibration.',
+        'Scroll down to the tables. Digital and Piezo have separate values.',
+        'Find a and b for the axis you want to change.',
+        'Check Calibrated by and Last calibration.',
+        'Enter the new value from the calibration certificate.',
+        'Click Apply & send to sensor and wait for Sensor confirmed.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Can I use the values in the video?',
+        answer:
+          'No. They are only examples. Use the values on your own calibration certificate.',
+      },
+      {
+        question: 'What happens to the calibration date?',
+        answer:
+          'When you change a or b, Last calibration changes to today. Enter who made the calibration in Calibrated by.',
+      },
+      {
+        question: 'Can I undo a change?',
+        answer:
+          'Before you apply it, click Discard. After that, enter the old values and apply them, so write them down before you start.',
+      },
+    ],
+  },
+  {
+    id: 'acc-device',
+    section: 'Device setup',
+    title: 'Accelerometer: Device',
+    goal: 'Set the name, range, sample rate and unit.',
+    source: 'Setup screen.',
+    guides: {
+      windows: guide('windows', 'acc-device', [
+        'Open Setup and the Device page of the accelerometer. The box next to Device includes it in measurement and recording.',
+        'Type a name for the device.',
+        'Open Range and choose the measuring range.',
+        'Open Sample rate and choose how many samples are taken each second.',
+        'Choose g or m/s² as the unit.',
+        'Click Apply & send to sensor and wait for Sensor confirmed.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Why can I not change the range?',
+        answer:
+          'Only capacitive sensors let you change it. The range of a piezo sensor is fixed.',
+      },
+      {
+        question: 'Does the unit change my recordings?',
+        answer:
+          'No. The unit only changes the display. Recordings store g.',
+      },
+      {
+        question: 'What is Identify?',
+        answer:
+          'Identify appears when more than one accelerometer is connected. Shake or tap a sensor to see which one it is. Nothing is sent to the sensors.',
+      },
+      {
+        question: 'Can I change the range or sample rate during a recording?',
+        answer:
+          'No. They are locked until the recording stops.',
+      },
+    ],
+  },
+  {
+    id: 'acc-channels',
+    section: 'Device setup',
+    title: 'Accelerometer: Channels and Color',
+    goal: 'Change the color of an axis and turn off an axis you do not need.',
+    source: 'Example signal.',
+    warning:
+      'A channel that is off is not recorded. You cannot get its data back later.',
+    guides: {
+      windows: guide('windows', 'acc-channels', [
+        'Open Setup and the Channels page of the accelerometer.',
+        'Click the color of X and choose a new color.',
+        'Click the On box of Y to turn it off.',
+        'Click Apply & send to sensor to save both changes.',
+        'Open Measure. X has the new color, and Y is off.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'How can I hide an axis but still record it?',
+        answer:
+          'Keep it on here. In Measure, click the axis to hide it.',
+      },
+      {
+        question: 'Can I turn off every axis?',
+        answer:
+          'No. At least one must stay on. A single-axis sensor has only Z.',
+      },
+      {
+        question: 'Where do I see the live values?',
+        answer:
+          'In Measure. The Value column in Setup is not always live, and after Apply it can show 0.000 or — until you open Measure again.',
+      },
+    ],
+  },
+  {
+    id: 'acc-calibration',
+    section: 'Device setup',
+    title: 'Accelerometer: Calibration',
+    goal: 'Enter new calibration values and save them on the sensor.',
+    source: 'Setup screen with example values.',
+    warning:
+      'Change a and b only with the values on the calibration certificate of this sensor. Wrong values make every later measurement on that axis wrong.',
+    guides: {
+      windows: guide('windows', 'acc-calibration', [
+        'Open Setup and the Device page of the accelerometer. Then open Calibration.',
+        'Find a and b for the axis you want to change.',
+        'Enter the new value from the calibration certificate.',
+        'Click Apply. Wait until the bottom of the window says that the calibration was saved to the sensor.',
+        'Open Calibration again and check the saved value.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Can I use the values in the video?',
+        answer:
+          'No. They are only examples. Use the values on your own calibration certificate.',
+      },
+      {
+        question: 'How do I know that the values are on the sensor?',
+        answer:
+          'Stored on the sensor appears under Calibration. If you see Not stored on the sensor yet, the values have not been saved to it.',
+      },
+      {
+        question: 'What happens if the values are not saved to the sensor?',
+        answer:
+          'The next time you connect the sensor, the program uses the values stored on it.',
+      },
+      {
+        question: 'Can I undo a change?',
+        answer:
+          'Before you apply it, click Discard. After that, enter the old values and apply them, so write them down before you start.',
+      },
+    ],
+  },
+  {
+    id: 'bps-device',
+    section: 'Device setup',
+    title: 'DynaDAQ-BPS: Device',
+    goal: 'Choose how position, speed, distance and altitude are shown.',
+    source: 'Setup screen.',
+    guides: {
+      windows: guide('windows', 'bps-device', [
+        'Open Setup and the Device page of the BPS. Sample rate is only for information.',
+        'Open Position format and choose DMS.',
+        'Open Speed and choose m/s.',
+        'Change the time zone, distance or altitude unit in the same way if needed.',
+        'Click Apply. Settings saved appears at the bottom.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Can I change the sample rate here?',
+        answer:
+          'No. This page only shows it.',
+      },
+      {
+        question: 'Does the time zone apply only to the BPS?',
+        answer:
+          'No. It is used in the whole program. You can also change it in General.',
+      },
+    ],
+  },
+  {
+    id: 'bps-channels',
+    section: 'Device setup',
+    title: 'DynaDAQ-BPS: Channels and Color',
+    goal: 'Choose the readings in Measure, change a color and set the distance filter.',
+    source: 'Example data.',
+    guides: {
+      windows: guide('windows', 'bps-channels', [
+        'Open Setup and the Channels page of the BPS.',
+        'Click the On box of HDOP to turn it on.',
+        'Click the color of Speed and choose a new color.',
+        'Enter 1 km/h as the distance filter.',
+        'Click Apply to save the changes.',
+        'Open Measure to see the new color.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Are readings that are off still recorded?',
+        answer:
+          'Yes. Recordings always contain everything the device sends. At least one reading must stay on.',
+      },
+      {
+        question: 'Does the distance filter change the speed?',
+        answer:
+          'No. It only changes the distance. Enter 0 to turn it off. The default is 0.5 km/h.',
+      },
+      {
+        question: 'Where do I see the live values?',
+        answer:
+          'In Measure. The Value column in Setup is not always live, and after Apply it can show 0.000 or — until you open Measure again.',
       },
     ],
   },

@@ -38,6 +38,110 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
       ['Apply and Discard', 'Apply saves your changes. Discard removes the ones you have not applied.'],
     ],
   },
+  'vr-device': {
+    about: [
+      'The Device page shows what the VR contains and how full its storage is. Check the battery and storage before a long recording.',
+      'The upload mark shows which settings are sent to the device when you apply them. The live sensor has no such mark, because it changes at once.',
+    ],
+    terms: [
+      ['Device box', 'Includes the device in measurement and recording.'],
+      ['Serial', 'The serial number. It tells which sensors the unit has.'],
+      ['Live sensor', 'The sensor you see in Measure and record with the program.'],
+      ['Upload mark', 'Marks settings that are sent to the device on Apply.'],
+    ],
+  },
+  'vr-channels': {
+    about: [
+      'Use this page to choose what you see in Measure. The On boxes work at once, but a new color is saved only when you apply it.',
+      'Digital and Piezo have separate colors, so you can tell their signals apart.',
+    ],
+    terms: [
+      ['On', 'Shows the channel in Measure. It does not change what is recorded.'],
+      ['Color', 'The color of the channel in plots and meters.'],
+      ['Default', 'Brings back the original color.'],
+    ],
+  },
+  'vr-recording': {
+    about: [
+      'The VR can record to its SD card without a computer. This page sets which sensors it uses, how fast they record and when recording starts.',
+      'A higher sample rate shows faster changes, but it uses more space. Use Trigger to start recording when the signal is strong enough, or Timer to record for a set time.',
+    ],
+    terms: [
+      ['Standard', 'Records while the VR is on.'],
+      ['Trigger', 'Starts recording when the signal goes above the threshold.'],
+      ['Timer', 'Records for a set time, from 1 second to 30 days.'],
+      ['Trigger threshold', 'The level in g that starts a recording. It can be from 0 g to the range of the digital sensor.'],
+      ['Sample rate', 'How many values are recorded each second, in Hz.'],
+    ],
+  },
+  'vr-calibration': {
+    about: [
+      'Calibration corrects the values of each axis. The VR calculates value = raw / sensitivity × a + b inside the device.',
+      'Each axis of each sensor has its own a and b. Check the sensor and axis before you type a value.',
+    ],
+    terms: [
+      ['a (scale)', 'Multiplies the value after it is divided by the sensitivity.'],
+      ['b (offset)', 'Is added after a. It moves all values up or down.'],
+      ['Calibrated by', 'The person or company that made the calibration.'],
+      ['Last calibration', 'The date of the last calibration.'],
+    ],
+  },
+  'acc-device': {
+    about: [
+      'Set the range and sample rate before you measure. Choose a range that is larger than the highest acceleration you expect. The options depend on the sensor.',
+      'A higher sample rate shows faster changes, but it makes larger recordings. The name helps you find the device in Measure, Analyze and exports.',
+    ],
+    terms: [
+      ['Range', 'The highest positive and negative acceleration the sensor can measure.'],
+      ['S/s', 'Samples per second for each axis.'],
+      ['Unit', 'g or m/s² on the screen. 1 g is about 9.81 m/s².'],
+      ['Upload mark', 'Marks settings that are sent to the sensor on Apply.'],
+    ],
+  },
+  'acc-channels': {
+    about: [
+      'Use this page to choose which axes are measured. The On setting is sent to the sensor, and it also changes what is recorded.',
+      'A color only changes how the axis looks. Both changes start when you apply them.',
+    ],
+    terms: [
+      ['On', 'Turns the axis on. An axis that is off is not recorded.'],
+      ['Color', 'The color of the axis in plots and meters.'],
+      ['Default', 'Brings back the original color.'],
+    ],
+  },
+  'acc-calibration': {
+    about: [
+      'Calibration corrects the values of each axis. The program calculates y = a·x + b before it shows or records a value.',
+      'The values are stored on the sensor. Check the axis before you type a value.',
+    ],
+    terms: [
+      ['x and y', 'x is the value from the sensor. y is the corrected value.'],
+      ['a (scale)', 'Multiplies the value from the sensor.'],
+      ['b (offset)', 'Is added after a. It moves all values up or down.'],
+    ],
+  },
+  'bps-device': {
+    about: [
+      'This page sets the units and formats used to show BPS data. Choose the ones you use in your work.',
+      'Nothing is sent to the BPS. The program saves these settings when you apply them.',
+    ],
+    terms: [
+      ['Decimal', 'Shows a position in decimal degrees, such as 41.0123456°.'],
+      ['DMS', 'Shows a position in degrees, minutes and seconds, such as 41°00\'44".'],
+      ['Sample rate', 'How many times each second the BPS sends data, in Hz.'],
+    ],
+  },
+  'bps-channels': {
+    about: [
+      'Use this page to show only the readings you need in Measure. This does not change what is recorded.',
+      'When you stand still, small changes in the measured position can look like slow movement. The distance filter keeps speeds below its value out of the distance.',
+    ],
+    terms: [
+      ['HDOP', 'Shows how well the satellites are placed for finding your position. A lower value is better.'],
+      ['Fix', 'The type of position solution, such as GPS.'],
+      ['Distance filter', 'Speeds below this value do not add to the distance.'],
+    ],
+  },
   'read-live-data': {
     about: [
       'Use the live view to check the signal before you record. You can see whether every axis responds and how large the values are.',
