@@ -156,7 +156,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
             </ul>
           </div>
         </div>
-        <div className={productOverviewBlock + ' md:grid-cols-2'}>
+        <div className={productOverviewBlock + ' lg:gap-8'}>
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Power and recording time</h3>
             <dl className="mt-4 divide-y divide-neutral-200 text-sm">
