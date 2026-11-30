@@ -135,10 +135,8 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
               {features.map(([label, text]) => <li key={label}><strong className="text-[#111315]">{label}.</strong> {text}</li>)}
             </ul>
           </div>
-          <figure className="rounded-xl bg-[#F7F7F7] p-4 outline-1 -outline-offset-1 outline-black/10">
-            <SmartImage src={DYNADAQ_IMAGES.vr800Face} alt="DynaDAQ VR top face with the X, Y and Z axis markings" className="mx-auto h-64 w-auto max-w-full object-contain" />
-            <figcaption className="mt-2 text-center text-xs text-neutral-600">VR · 800 mAh version</figcaption>
-          </figure>
+          <SmartImage src={DYNADAQ_IMAGES.prodVr800} alt="DynaDAQ VR recorder, 800 mAh version"
+            className="mx-auto h-64 w-auto max-w-full object-contain" />
         </div>
         <div className={productOverviewBlock}>
           <h3 className="text-xl font-semibold tracking-tight">Photos</h3>

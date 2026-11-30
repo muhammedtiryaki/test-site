@@ -89,7 +89,6 @@ export const DYNADAQ_IMAGES = {
   prodVr: mediaUrl('vr-family-photo.webp'),
   prodVr800: mediaUrl('vr-800mah-1.webp'),
   prodVr1600: mediaUrl('vr-1600mah-1.webp'),
-  vr800Face: mediaUrl('vr-800mah-4.webp'),
   vr800Side: mediaUrl('vr-800mah-3.webp'),
   vr1600Side: mediaUrl('vr-1600mah-3.webp'),
   signatureProductVr: mediaUrl('vr-800mah-1.webp'),
