@@ -118,7 +118,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
       )}
       {view === 'overview' && <>
       <section id="vr-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
-        <ProductOverviewIntro image={DYNADAQ_IMAGES.heroVrFamily} alt="DynaDAQ VR vibration recorder">
+        <ProductOverviewIntro image={DYNADAQ_IMAGES.vr800Angled} alt="DynaDAQ VR vibration recorder">
           <p>Mount the self-contained DynaDAQ VR directly on machinery, a vehicle or a shipment to measure vibration and shock under real operating conditions. The recorder saves data to onboard storage for analysis after the test.</p>
           <p>Choose a digital capacitive or piezoelectric configuration to suit the motion and frequencies you need to capture. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
         </ProductOverviewIntro>
@@ -178,14 +178,11 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
               ))}
             </dl>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              {[[DYNADAQ_IMAGES.vr800Side, '800 mAh', '22 mm high'], [DYNADAQ_IMAGES.vr1600Side, '1,600 mAh', '30 mm high']].map(([src, label, height]) => (
-                <figure key={label} className="rounded-xl bg-[#F7F7F7] p-3 outline-1 -outline-offset-1 outline-black/10">
-                  <SmartImage src={src} alt={`DynaDAQ VR ${label} side view`} className="mx-auto h-28 w-auto max-w-full object-contain sm:h-36" />
-                  <figcaption className="mt-2 text-center text-xs text-neutral-600"><strong className="text-[#111315]">{label}</strong> · {height}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <figure className="rounded-xl bg-[#F7F7F7] p-4 outline-1 -outline-offset-1 outline-black/10">
+              <SmartImage src={DYNADAQ_IMAGES.heroVrFamily} alt="DynaDAQ VR 800 mAh and 1,600 mAh recorders side by side"
+                className="mx-auto h-44 w-auto max-w-full object-contain sm:h-52" />
+              <figcaption className="mt-2 text-center text-xs text-neutral-600"><strong className="text-[#111315]">800 mAh</strong> · 22 mm high &nbsp;|&nbsp; <strong className="text-[#111315]">1,600 mAh</strong> · 30 mm high</figcaption>
+            </figure>
           </div>
           <div className="mt-7 border-t border-neutral-200 pt-7">
             <h3 className="text-xl font-semibold tracking-tight">Sensor specifications</h3>
