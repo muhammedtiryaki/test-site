@@ -28,7 +28,11 @@ const productRoutes = [
   'specifications-vdl', 'software', 'software-requirements', 'software-downloads',
   'software-training', 'compare-vr', 'compare-bps',
 ] as const;
-const getProductRoute = () => productRoutes.find((page) => page === window.location.hash.slice(1));
+const getProductRoute = () =>
+  // Training lessons (#training-…) belong to the Training page.
+  window.location.hash.startsWith('#training-')
+    ? 'software-training'
+    : productRoutes.find((page) => page === window.location.hash.slice(1));
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() => getProductRoute() ?? 'home');
@@ -69,6 +73,7 @@ export default function App() {
     if (url.href !== window.location.href) {
       window.history.replaceState({ dynadaqPage: currentPage }, '');
       window.history.pushState({ dynadaqPage: page }, '', url);
+      window.dispatchEvent(new Event('dynadaq:navigate'));
     }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });

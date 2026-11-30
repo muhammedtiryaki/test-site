@@ -1147,17 +1147,8 @@ time_s,X_g,Y_g,Z_g
 
       {/* TRAINING (own page) */}
       {view === 'training' && (
-      <section id="dyna-training" tabIndex={-1} className="pb-8 sm:pb-9">
-        <div className="min-w-0 space-y-8">
-          <div className="max-w-3xl space-y-3">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">Training</h2>
-            <p className="text-base text-neutral-600 leading-relaxed">
-              Short steps for the most common tasks, from the first connection to the exported file.
-            </p>
-          </div>
-
-          <DynaDaqOneTraining />
-        </div>
+      <section id="dyna-training" tabIndex={-1} className="min-w-0 pb-8 sm:pb-9">
+        <DynaDaqOneTraining />
       </section>
       )}
 
