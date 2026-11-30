@@ -16,12 +16,12 @@ const documents = [
 
 const features = [
   ['Triaxial measurement', 'Record vibration and shocks on three axes.'],
-  ['Three sensor options', 'Digital capacitive (±10 g to ±40 g, up to 4,000 Hz), piezoelectric (±25 g to ±2,000 g, up to 21,333 Hz) and an IMU (±16 g, 100 Hz) with acceleration, angular velocity and Euler-angle outputs.'],
+  ['Three sensor options', 'Digital capacitive (±10 g to ±40 g, up to 4,000 Hz), piezoelectric (±25 g to ±2,000 g, up to 20,000 Hz) and an IMU (±16 g, 100 Hz) with acceleration, angular velocity and Euler-angle outputs.'],
   ['Standalone recording', 'Start immediately on activation or capture events above a configured acceleration threshold.'],
   ['Online monitoring', 'Watch measurements remotely while the device is running, in addition to recording to onboard storage.'],
   ['Works with DynaDAQ ONE', 'Configure, monitor and analyze VR data in the same DynaDAQ ONE workflow used across the DynaDAQ platform.'],
   ['Onboard storage and battery', 'Choose 16 or 32 GB storage and an 800 or 1,600 mAh battery for long, unattended recordings.'],
-  ['USB Type-C and DynaDAQ ONE', 'Configure, charge and transfer data over USB. Inspect recordings in DynaDAQ ONE and export as CSV, TXT or MAT.'],
+  ['USB Type-C', 'Configure, charge and transfer data over USB. Export recordings as CSV, TXT or MAT.'],
   ['Compact and ready to use', 'Aluminum enclosure (IP20) mounted with adhesive or M3 screws. Factory-calibrated, with the calibration certificate stored on the device.'],
 ];
 
@@ -44,7 +44,7 @@ const applications = [
 
 const sensorSummary = [
   ['Digital capacitive', '±10, ±20, ±40 g', 'Up to 4,000 Hz', '20-bit'],
-  ['Piezoelectric', '±25 to ±2,000 g', 'Up to 21,333 Hz', '16-bit'],
+  ['Piezoelectric', '±25 to ±2,000 g', 'Up to 20,000 Hz', '16-bit'],
   ['IMU', '±16 g · 125–2,000 °/s', '100 Hz (fixed)', '14-bit'],
 ];
 
@@ -123,7 +123,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
         </ProductOverviewIntro>
         <ProductSpecSummary items={[
           ['Digital capacitive', '±10–40 g · 4 kHz'],
-          ['Piezoelectric', '±25–2,000 g · 21.3 kHz'],
+          ['Piezoelectric', '±25–2,000 g · 20 kHz'],
           ['Onboard storage', '16 / 32 GB'],
           ['Battery options', '800 / 1,600 mAh'],
         ]} />
