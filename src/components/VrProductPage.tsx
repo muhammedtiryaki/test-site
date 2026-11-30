@@ -80,6 +80,7 @@ interface VrProductPageProps {
   onCompare: () => void;
   onOverview: (sectionId: string) => void;
   onSpecifications: () => void;
+  onOpenOne: () => void;
   view: ProductView;
 }
 
@@ -89,7 +90,7 @@ const headings: Record<ProductView, [string, string]> = {
   compare: ['Compare VR Models', 'Vibration Recorder Family'],
 };
 
-export function VrProductPage({ onCompare, onOverview, onSpecifications, view }: VrProductPageProps) {
+export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenOne, view }: VrProductPageProps) {
   const [title, subtitle] = headings[view];
   return (
     <ProductPageLayout
@@ -195,6 +196,8 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Record, monitor and analyze with DynaDAQ ONE</h3>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">One workflow from setup to results. Configure the VR, watch it live and analyze the recorded data in the same application.</p>
+            <button type="button" onClick={onOpenOne}
+              className="mt-2 text-sm font-semibold text-[#c95a10] hover:underline">Explore the DynaDAQ ONE software →</button>
             <ul className="mt-4 space-y-3">
               {platform.map(([label, text]) => (
                 <li key={label} className="border-l-2 border-[#f37421] pl-3 text-sm leading-relaxed text-neutral-600">

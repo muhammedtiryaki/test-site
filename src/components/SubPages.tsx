@@ -190,7 +190,7 @@ export function SubPages({
   if (page === 'product-vr' || page === 'specifications-vr' || page === 'compare-vr') {
     return (
       <VrProductPage onCompare={() => onNavigate('compare-vr')}
-        onOverview={(id) => openProductSection('product-vr', id)} onSpecifications={() => onNavigate('specifications-vr')}
+        onOverview={(id) => openProductSection('product-vr', id)} onSpecifications={() => onNavigate('specifications-vr')} onOpenOne={() => onNavigate('software')}
         view={page === 'compare-vr' ? 'compare' : page === 'specifications-vr' ? 'specifications' : 'overview'} />
     );
   }
