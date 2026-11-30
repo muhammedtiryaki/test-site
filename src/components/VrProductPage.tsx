@@ -21,7 +21,7 @@ const features = [
   ['Online monitoring', 'Watch measurements remotely while the device is running, in addition to recording to onboard storage.'],
   ['Works with DynaDAQ ONE', 'Configure, monitor and analyze VR data in the same DynaDAQ ONE workflow used across the DynaDAQ platform.'],
   ['Onboard storage and battery', 'Choose 16 or 32 GB storage and an 800 or 1,600 mAh battery for long, unattended recordings.'],
-  ['USB Type-C and VR STUDIO', 'Configure, charge and transfer data over USB. Inspect recordings and export as CSV, TXT or MAT.'],
+  ['USB Type-C and DynaDAQ ONE', 'Configure, charge and transfer data over USB. Inspect recordings in DynaDAQ ONE and export as CSV, TXT or MAT.'],
   ['Compact and ready to use', 'Aluminum enclosure (IP20) mounted with adhesive or M3 screws. Factory-calibrated, with the calibration certificate stored on the device.'],
 ];
 
@@ -47,7 +47,7 @@ const detailGroups: SpecificationGroup[] = [
     ['Recording modes', 'Continuous or acceleration-triggered'],
     ['Storage', '16 GB or 32 GB internal storage'],
     ['File handling', 'Numbered recording projects with approximately 1 GB parts for long recordings'],
-    ['Analysis and export', 'VR STUDIO · CSV, TXT and MAT'],
+    ['Analysis and export', 'DynaDAQ ONE · CSV, TXT and MAT'],
   ] },
   { title: 'Power and recording time', entries: [
     ['Battery options', '800 mAh or 1,600 mAh rechargeable battery'],
