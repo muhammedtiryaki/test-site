@@ -29,7 +29,7 @@ interface ProductPageLayoutProps {
   children: ReactNode;
 }
 
-const itemClass = 'w-full rounded px-2 py-2 text-left text-sm text-neutral-700 hover:bg-neutral-100 hover:text-[#111315] focus-visible:outline-[#f37421]';
+const itemClass = 'w-full rounded px-2 py-2 text-left text-sm text-neutral-700 hover:bg-[#f37421]/10 hover:text-[#c95a10] focus-visible:outline-[#f37421]';
 
 export function jumpToSection(id: string) {
   const section = document.getElementById(id);
@@ -59,7 +59,7 @@ export function ProductPageLayout({ title, subtitle, onBack, navigationLabel, se
                 <li key={id}>
                   <button type="button" onClick={action ?? (() => jumpToSection(id))}
                     aria-current={currentSection === id ? 'page' : undefined}
-                    className={itemClass + (currentSection === id ? ' bg-neutral-100 font-semibold text-[#111315]' : ' font-medium')}>
+                    className={itemClass + (currentSection === id ? ' bg-[#f37421]/10 font-semibold text-[#c95a10] shadow-[inset_2px_0_0_#f37421]' : ' font-medium')}>
                     {label}
                   </button>
                 </li>

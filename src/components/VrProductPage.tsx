@@ -116,15 +116,11 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           <p>Choose a digital capacitive or piezoelectric configuration to suit the motion and frequencies you need to capture. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
         </ProductOverviewIntro>
         <ProductSpecSummary items={[
-          ['Digital capacitive · range / rate', '±10 to ±40 g · 4,000 Hz'],
-          ['Piezoelectric · range / rate', '±25 to ±2,000 g · 21,333 Hz'],
+          ['Digital capacitive', '±10–40 g · 4 kHz'],
+          ['Piezoelectric', '±25–2,000 g · 21.3 kHz'],
           ['Onboard storage', '16 / 32 GB'],
           ['Battery options', '800 / 1,600 mAh'],
         ]} />
-        <div className="mt-5 flex justify-center overflow-hidden rounded-xl bg-[#F7F7F7] p-3 outline-1 -outline-offset-1 outline-black/10">
-          <SmartImage src={DYNADAQ_IMAGES.heroVrFamily} alt="Two DynaDAQ VR recorders showing the sensor face and USB Type-C port"
-            className="h-44 w-auto max-w-full object-contain sm:h-52" />
-        </div>
         <div className="mt-7 border-t border-neutral-200 pt-7">
           <h3 className="text-xl font-semibold tracking-tight">Features</h3>
           <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-600 marker:text-[#f37421]">
