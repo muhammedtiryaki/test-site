@@ -24,16 +24,7 @@ export function VrGallery() {
 
   return (
     <div role="group" aria-label="VR photos" onKeyDown={onKeyDown}>
-      <div role="radiogroup" aria-label="Battery version" className="inline-flex rounded-lg border border-neutral-200 p-0.5 text-xs">
-        {models.map(({ id, label }) => (
-          <button key={id} type="button" role="radio" aria-checked={id === modelId}
-            onClick={() => { setModelId(id); setIndex(0); }}
-            className={'rounded-md px-3 py-1.5 font-semibold transition-colors ' + (id === modelId ? 'bg-[#f37421] text-white' : 'text-neutral-700 hover:bg-[#f37421]/10')}>
-            {label}
-          </button>
-        ))}
-      </div>
-      <div className="mt-2 flex flex-col-reverse gap-2 sm:flex-row-reverse sm:gap-3">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row-reverse sm:gap-3">
         <ul className="grid grid-cols-4 gap-2 sm:flex sm:w-14 sm:shrink-0 sm:flex-col">
           {model.images.map((src, i) => (
             <li key={src}>
@@ -51,6 +42,15 @@ export function VrGallery() {
             <button type="button" aria-label="Next photo" onClick={() => go(index + 1)} className={arrow}><ChevronRight className="size-4" /></button>
           </div>
         </div>
+      </div>
+      <div role="radiogroup" aria-label="Battery version" className="mt-2 ml-auto flex w-fit rounded-lg border border-neutral-200 p-0.5 text-xs">
+        {models.map(({ id, label }) => (
+          <button key={id} type="button" role="radio" aria-checked={id === modelId}
+            onClick={() => { setModelId(id); setIndex(0); }}
+            className={'rounded-md px-3 py-1.5 font-semibold transition-colors ' + (id === modelId ? 'bg-[#f37421] text-white' : 'text-neutral-700 hover:bg-[#f37421]/10')}>
+            {label}
+          </button>
+        ))}
       </div>
     </div>
   );
