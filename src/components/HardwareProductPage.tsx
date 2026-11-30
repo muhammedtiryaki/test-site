@@ -212,7 +212,7 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
         <div className={productOverviewBlock}>
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Applications</h3>
-            <ul className="mt-4 list-disc gap-x-10 space-y-2.5 pl-5 text-sm text-neutral-700 marker:text-[#f37421] sm:columns-2">
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm text-neutral-700 marker:text-[#f37421]">
               {product.applications.map((application) => <li key={application}>{application}</li>)}
             </ul>
           </div>
