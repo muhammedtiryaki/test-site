@@ -4,6 +4,7 @@ import { SmartImage } from './SmartImage';
 import { SpecificationGroups, type SpecificationGroup } from './SpecificationGroups';
 import { VrSpecificationsTable } from './VrSpecificationsTable';
 import { VrComparison } from './VrComparison';
+import { VrGallery } from './VrGallery';
 import { ProductSpecSummary } from './ProductSpecSummary';
 
 const datasheet = DOWNLOAD_ITEMS.find(({ id }) => id === 'vr-datasheet')?.href;
@@ -127,11 +128,21 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           ['Onboard storage', '16 / 32 GB'],
           ['Battery options', '800 / 1,600 mAh'],
         ]} />
-        <div className="mt-7 border-t border-neutral-200 pt-7">
-          <h3 className="text-xl font-semibold tracking-tight">Features</h3>
-          <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-600 marker:text-[#f37421]">
-            {features.map(([label, text]) => <li key={label}><strong className="text-[#111315]">{label}.</strong> {text}</li>)}
-          </ul>
+        <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center'}>
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight">Features</h3>
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-600 marker:text-[#f37421]">
+              {features.map(([label, text]) => <li key={label}><strong className="text-[#111315]">{label}.</strong> {text}</li>)}
+            </ul>
+          </div>
+          <figure className="rounded-xl bg-[#F7F7F7] p-4 outline-1 -outline-offset-1 outline-black/10">
+            <SmartImage src={DYNADAQ_IMAGES.vr800Face} alt="DynaDAQ VR top face with the X, Y and Z axis markings" className="mx-auto h-64 w-auto max-w-full object-contain" />
+            <figcaption className="mt-2 text-center text-xs text-neutral-600">VR · 800 mAh version</figcaption>
+          </figure>
+        </div>
+        <div className={productOverviewBlock}>
+          <h3 className="text-xl font-semibold tracking-tight">Photos</h3>
+          <VrGallery />
         </div>
         <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center'}>
           <div>
@@ -157,7 +168,8 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           </div>
         </div>
         <div className={productOverviewBlock}>
-          <div>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center">
+            <div>
             <h3 className="text-xl font-semibold tracking-tight">Power and recording time</h3>
             <dl className="mt-4 divide-y divide-neutral-200 text-sm">
               {detailGroups[1].entries.map(([label, value]) => (
@@ -167,6 +179,15 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
                 </div>
               ))}
             </dl>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {[[DYNADAQ_IMAGES.vr800Side, '800 mAh', '22 mm high'], [DYNADAQ_IMAGES.vr1600Side, '1,600 mAh', '30 mm high']].map(([src, label, height]) => (
+                <figure key={label} className="rounded-xl bg-[#F7F7F7] p-3 outline-1 -outline-offset-1 outline-black/10">
+                  <SmartImage src={src} alt={`DynaDAQ VR ${label} side view`} className="mx-auto h-28 w-auto max-w-full object-contain sm:h-36" />
+                  <figcaption className="mt-2 text-center text-xs text-neutral-600"><strong className="text-[#111315]">{label}</strong> · {height}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
           <div className="mt-7 border-t border-neutral-200 pt-7">
             <h3 className="text-xl font-semibold tracking-tight">Sensor specifications</h3>
