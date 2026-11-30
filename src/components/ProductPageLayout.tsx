@@ -41,14 +41,14 @@ export function ProductPageLayout({ title, subtitle, onBack, navigationLabel, se
   return (
     <div className="bg-white">
       <header className="border-b border-neutral-200 bg-[#F7F7F7]">
-        <div className={productPageWidth + ' py-7 sm:py-9'}>
+        <div className={productPageWidth + ' py-5 sm:py-6'}>
           {onBack && (
             <button type="button" onClick={onBack} className="mb-4 inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-[#111315]">
               <ArrowLeft className="size-4 text-[#f37421]" /> All products
             </button>
           )}
-          <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">{title}</h1>
-          <p className="mt-2 text-sm text-neutral-600 sm:text-base">{subtitle}</p>
+          <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-[34px]">{title}</h1>
+          <p className="mt-1.5 text-sm text-neutral-600">{subtitle}</p>
         </div>
       </header>
       <div className={productPageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>
