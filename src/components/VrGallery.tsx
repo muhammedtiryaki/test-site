@@ -6,8 +6,8 @@ const base = import.meta.env.BASE_URL + 'dynadaq/';
 const views = ['Angled view', 'Angled view, USB side', 'Side view with USB Type-C', 'Top face with axes'];
 
 const models = [
-  { id: '800', label: '800 mAh', size: '48 × 48 × 22 mm', images: [1, 2, 3, 4].map((n) => base + `vr-800mah-${n}.webp`) },
-  { id: '1600', label: '1,600 mAh', size: '48 × 48 × 30 mm', images: [1, 2, 3, 4].map((n) => base + `vr-1600mah-${n}.webp`) },
+  { id: '800', label: '800 mAh', images: [1, 2, 3, 4].map((n) => base + `vr-800mah-${n}.webp`) },
+  { id: '1600', label: '1,600 mAh', images: [1, 2, 3, 4].map((n) => base + `vr-1600mah-${n}.webp`) },
 ];
 
 export function VrGallery() {
@@ -33,7 +33,7 @@ export function VrGallery() {
           </button>
         ))}
       </div>
-      <div className="mt-2 flex flex-col-reverse gap-2 sm:flex-row sm:gap-3">
+      <div className="mt-2 flex flex-col-reverse gap-2 sm:flex-row-reverse sm:gap-3">
         <ul className="grid grid-cols-4 gap-2 sm:flex sm:w-14 sm:shrink-0 sm:flex-col">
           {model.images.map((src, i) => (
             <li key={src}>
@@ -46,7 +46,6 @@ export function VrGallery() {
         </ul>
         <div className="relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-3 pb-12">
           <SmartImage src={model.images[index]} alt={`DynaDAQ VR ${model.label} – ${views[index]}`} className="h-52 w-auto max-w-full object-contain sm:h-64" />
-          <p className="absolute left-3 bottom-3 text-xs text-neutral-600">{model.size}</p>
           <div className="absolute right-3 bottom-3 flex gap-2">
             <button type="button" aria-label="Previous photo" onClick={() => go(index - 1)} className={arrow}><ChevronLeft className="size-4" /></button>
             <button type="button" aria-label="Next photo" onClick={() => go(index + 1)} className={arrow}><ChevronRight className="size-4" /></button>
