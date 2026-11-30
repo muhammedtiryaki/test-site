@@ -160,7 +160,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
             </dl>
             </div>
             <figure className="rounded-xl bg-[#F7F7F7] p-4 outline-1 -outline-offset-1 outline-black/10">
-              <SmartImage src={DYNADAQ_IMAGES.heroVrFamily} alt="DynaDAQ VR 800 mAh and 1,600 mAh recorders side by side"
+              <SmartImage src={DYNADAQ_IMAGES.vrFamilyPhoto} alt="DynaDAQ VR 800 mAh and 1,600 mAh recorders side by side"
                 className="mx-auto h-44 w-auto max-w-full object-contain sm:h-52" />
               <figcaption className="mt-2 text-center text-xs text-neutral-600"><strong className="text-[#111315]">800 mAh</strong> · 22 mm high &nbsp;|&nbsp; <strong className="text-[#111315]">1,600 mAh</strong> · 30 mm high</figcaption>
             </figure>

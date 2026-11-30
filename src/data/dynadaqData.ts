@@ -84,9 +84,10 @@ const mediaUrl = (filename: string) => `${import.meta.env.BASE_URL}dynadaq/${fil
 
 export const DYNADAQ_IMAGES = {
   heroStandalone: mediaUrl('hero-device-lineup-v2.jpg'),
-  heroVrFamily: mediaUrl('vr-family-photo.webp'),
+  heroVrFamily: mediaUrl('vr-family-catalog-transparent.webp'),
+  vrFamilyPhoto: mediaUrl('vr-family-photo.webp'),
   softwareDesk: mediaUrl('software-desk.png'),
-  prodVr: mediaUrl('vr-family-photo.webp'),
+  prodVr: mediaUrl('prod-vr-transparent.webp'),
   prodVr800: mediaUrl('vr-800mah-1.webp'),
   prodVr1600: mediaUrl('vr-1600mah-1.webp'),
   vr800Angled: mediaUrl('vr-800mah-2.webp'),
