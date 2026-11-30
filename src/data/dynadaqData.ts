@@ -84,12 +84,12 @@ const mediaUrl = (filename: string) => `${import.meta.env.BASE_URL}dynadaq/${fil
 
 export const DYNADAQ_IMAGES = {
   heroStandalone: mediaUrl('hero-device-lineup-v2.jpg'),
-  heroVrFamily: mediaUrl('vr-family-catalog-transparent.webp'),
+  heroVrFamily: mediaUrl('vr-family-photo.webp'),
   softwareDesk: mediaUrl('software-desk.png'),
-  prodVr: mediaUrl('prod-vr-transparent.webp'),
+  prodVr: mediaUrl('vr-family-photo.webp'),
   prodVr800: mediaUrl('vr-800mah-photo.webp'),
   prodVr1600: mediaUrl('vr-1600mah-photo.webp'),
-  signatureProductVr: mediaUrl('vr-signature-catalog.webp'),
+  signatureProductVr: mediaUrl('vr-800mah-photo.webp'),
   prodBps: mediaUrl('prod-bps-transparent.webp'),
   prodVdl: mediaUrl('prod-vdl-transparent.webp'),
   shopBps: mediaUrl('shop-bps-transparent.webp'),
@@ -107,7 +107,6 @@ export const DYNADAQ_IMAGES = {
   news2: mediaUrl('news-2.png'),
   paymentCards: mediaUrl('payment-cards.webp'),
   isoCertificate: mediaUrl('iso-9001-certificate.png'),
-  vrStudioUnit: mediaUrl('vr-studio-unit-transparent.webp'),
   bpsStudioUnit: mediaUrl('bps-studio-unit-transparent.webp'),
   vdlStudioUnit: mediaUrl('vdl-studio-unit-transparent.webp'),
   oneAnalyzeFft1: mediaUrl('one-analyze-fft-1.png'),

@@ -117,7 +117,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
       )}
       {view === 'overview' && <>
       <section id="vr-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
-        <ProductOverviewIntro image={DYNADAQ_IMAGES.signatureProductVr} alt="DynaDAQ VR vibration recorder">
+        <ProductOverviewIntro image={DYNADAQ_IMAGES.heroVrFamily} alt="DynaDAQ VR vibration recorder">
           <p>Mount the self-contained DynaDAQ VR directly on machinery, a vehicle or a shipment to measure vibration and shock under real operating conditions. The recorder saves data to onboard storage for analysis after the test.</p>
           <p>Choose a digital capacitive or piezoelectric configuration to suit the motion and frequencies you need to capture. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
         </ProductOverviewIntro>
