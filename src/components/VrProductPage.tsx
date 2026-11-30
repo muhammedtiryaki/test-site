@@ -136,21 +136,6 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
             </ul>
           </div>
         </div>
-        <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center'}>
-          <div>
-            <h3 className="text-xl font-semibold tracking-tight">Record, monitor and analyze with DynaDAQ ONE</h3>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-600">One workflow from setup to results. Configure the VR, watch it live and analyze the recorded data in the same application.</p>
-            <ul className="mt-4 space-y-3">
-              {platform.map(([label, text]) => (
-                <li key={label} className="border-l-2 border-[#f37421] pl-3 text-sm leading-relaxed text-neutral-600">
-                  <strong className="block text-[#111315]">{label}</strong>{text}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <SmartImage src={DYNADAQ_IMAGES.oneMeasureCombined} alt="DynaDAQ ONE measuring vibration with a live time signal and FFT"
-            className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
-        </div>
         <div className={productOverviewBlock}>
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Applications</h3>
@@ -205,6 +190,21 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
             <button type="button" onClick={onSpecifications}
               className="mt-3 text-sm font-semibold text-[#c95a10] hover:underline">Full specifications →</button>
           </div>
+        </div>
+        <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center'}>
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight">Record, monitor and analyze with DynaDAQ ONE</h3>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-600">One workflow from setup to results. Configure the VR, watch it live and analyze the recorded data in the same application.</p>
+            <ul className="mt-4 space-y-3">
+              {platform.map(([label, text]) => (
+                <li key={label} className="border-l-2 border-[#f37421] pl-3 text-sm leading-relaxed text-neutral-600">
+                  <strong className="block text-[#111315]">{label}</strong>{text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <SmartImage src={DYNADAQ_IMAGES.oneMeasureCombined} alt="DynaDAQ ONE measuring vibration with a live time signal and FFT"
+            className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
         </div>
       </section>
 
