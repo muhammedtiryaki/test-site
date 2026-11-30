@@ -156,7 +156,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
             </ul>
           </div>
         </div>
-        <div className={productOverviewBlock + ' lg:gap-8'}>
+        <div className={productOverviewBlock}>
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Power and recording time</h3>
             <dl className="mt-4 divide-y divide-neutral-200 text-sm">
@@ -168,7 +168,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
               ))}
             </dl>
           </div>
-          <div>
+          <div className="mt-7 border-t border-neutral-200 pt-7">
             <h3 className="text-xl font-semibold tracking-tight">Sensor specifications</h3>
             <div role="region" aria-label="Sensor specifications summary" tabIndex={0} className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[26rem] text-left text-sm">
