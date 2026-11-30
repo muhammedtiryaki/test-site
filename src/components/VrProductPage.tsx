@@ -42,6 +42,12 @@ const applications = [
   'Sensor and location selection before a wired system is installed',
 ];
 
+const sensorSummary = [
+  ['Digital capacitive', '±10, ±20, ±40 g', 'Up to 4,000 Hz', '20-bit'],
+  ['Piezoelectric', '±25 to ±2,000 g', 'Up to 21,333 Hz', '16-bit'],
+  ['IMU', '±16 g · 125–2,000 °/s', '100 Hz (fixed)', '14-bit'],
+];
+
 const detailGroups: SpecificationGroup[] = [
   { title: 'Recording and files', entries: [
     ['Recording modes', 'Continuous or acceleration-triggered'],
@@ -148,6 +154,46 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
             <ul className="mt-4 list-disc gap-x-10 space-y-2.5 pl-5 text-sm text-neutral-700 marker:text-[#f37421] sm:columns-2">
               {applications.map((application) => <li key={application}>{application}</li>)}
             </ul>
+          </div>
+        </div>
+        <div className={productOverviewBlock + ' md:grid-cols-2'}>
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight">Power and recording time</h3>
+            <dl className="mt-4 divide-y divide-neutral-200 text-sm">
+              {detailGroups[1].entries.map(([label, value]) => (
+                <div key={label} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-3 py-2.5">
+                  <dt className="font-medium text-[#111315]">{label}</dt>
+                  <dd className="text-neutral-700">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight">Sensor specifications</h3>
+            <div role="region" aria-label="Sensor specifications summary" tabIndex={0} className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[26rem] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-neutral-200 text-xs text-neutral-600">
+                    <th scope="col" className="py-2 pr-3 font-medium">Sensor</th>
+                    <th scope="col" className="py-2 pr-3 font-medium">Range</th>
+                    <th scope="col" className="py-2 pr-3 font-medium">Max. rate</th>
+                    <th scope="col" className="py-2 font-medium">Resolution</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-neutral-200 text-neutral-700">
+                  {sensorSummary.map(([sensor, range, rate, resolution]) => (
+                    <tr key={sensor}>
+                      <th scope="row" className="py-2.5 pr-3 font-medium text-[#111315]">{sensor}</th>
+                      <td className="py-2.5 pr-3">{range}</td>
+                      <td className="py-2.5 pr-3">{rate}</td>
+                      <td className="py-2.5">{resolution}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <button type="button" onClick={onSpecifications}
+              className="mt-3 text-sm font-semibold text-[#c95a10] hover:underline">Full specifications →</button>
           </div>
         </div>
       </section>
