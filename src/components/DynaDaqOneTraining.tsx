@@ -199,6 +199,19 @@ function LessonPage({
         )}
       </header>
 
+      {details && (
+        <section className="max-w-3xl space-y-3">
+          <h3 className="font-display text-xl font-semibold text-[#111315]">
+            {guide.clip ? 'About this lesson' : 'About this page'}
+          </h3>
+          {details.about.map((text) => (
+            <p key={text} className="leading-relaxed text-neutral-700">
+              {text}
+            </p>
+          ))}
+        </section>
+      )}
+
       <div className={portrait ? 'grid items-start gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]' : 'space-y-8'}>
         {guide.clip && (
           <div className={portrait ? 'mx-auto w-full max-w-[22rem]' : ''}>
@@ -212,19 +225,6 @@ function LessonPage({
         )}
 
         <div className="max-w-3xl space-y-7">
-          {details && (
-            <section className="space-y-3">
-              <h3 className="font-display text-xl font-semibold text-[#111315]">
-                {guide.clip ? 'About this lesson' : 'About this page'}
-              </h3>
-              {details.about.map((text) => (
-                <p key={text} className="leading-relaxed text-neutral-700">
-                  {text}
-                </p>
-              ))}
-            </section>
-          )}
-
           {lesson.reference?.map((group) => (
             <section key={group.title} className="space-y-3">
               <h3 className="font-display text-xl font-semibold text-[#111315]">{group.title}</h3>
