@@ -3,7 +3,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { SmartImage } from './SmartImage';
 
 export const productPageWidth = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8';
-export const productPageAction = 'inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm font-semibold hover:border-[#f37421]';
+export const productPageAction = 'inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm font-semibold transition-[border-color,transform] hover:border-[#f37421] active:scale-[0.96]';
 export const productSectionHeading = 'text-2xl font-semibold tracking-tight md:text-[28px]';
 export const productSectionBlock = 'scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9';
 export const productOverviewBlock = 'mt-7 grid gap-5 border-t border-neutral-200 pt-7 lg:gap-10';

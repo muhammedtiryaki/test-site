@@ -15,7 +15,7 @@ export function StoreBadgeButton({ href, platform, eyebrow, label }: StoreBadgeP
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-2.5 bg-white hover:bg-[#FFF7F2] text-[#111315] border border-neutral-300 hover:border-[#f37421] rounded-lg px-3.5 py-2 shadow-xs transition-all hover:scale-[1.02] whitespace-nowrap shrink-0"
+      className="inline-flex items-center gap-2.5 bg-white hover:bg-[#FFF7F2] text-[#111315] border border-neutral-300 hover:border-[#f37421] rounded-lg px-3.5 py-2 shadow-xs transition-[background-color,border-color,transform] hover:scale-[1.02] active:scale-[0.96] whitespace-nowrap shrink-0"
     >
       {isWindows ? (
         <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">

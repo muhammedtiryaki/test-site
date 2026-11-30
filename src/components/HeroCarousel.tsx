@@ -8,7 +8,7 @@ interface HeroCarouselProps {
   onNavigate: (page: PageId, options?: { shopFamily?: ProductFamily }) => void;
 }
 
-const arrowClassName = 'pointer-events-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#111315] transition-colors hover:border-[#f37421] hover:text-[#a4430b] cursor-pointer';
+const arrowClassName = 'pointer-events-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#111315] transition-[border-color,color,transform] hover:border-[#f37421] hover:text-[#a4430b] active:scale-[0.96] cursor-pointer';
 
 export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarouselProps) {
   const total = HERO_SLIDES.length;
@@ -57,7 +57,7 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
                     <button
                       type="button"
                       onClick={() => onNavigate(slide.targetPage, { shopFamily: slide.shopFamily })}
-                      className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-lg bg-[#f37421] px-4 py-2.5 text-sm font-semibold text-white transition-shadow hover:shadow-sm cursor-pointer"
+                      className="mt-5 inline-flex min-h-11 items-center gap-2 self-start rounded-lg bg-[#f37421] px-4 py-2.5 text-sm font-semibold text-white transition-[box-shadow,transform] hover:shadow-sm active:scale-[0.96] cursor-pointer"
                     >
                       {slide.cta}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -80,9 +80,9 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
                   onClick={() => onSelect(index)}
                   aria-label={`Slide ${index + 1}: ${slide.title}`}
                   aria-pressed={activeIndex === index}
-                  className="inline-flex h-10 w-9 items-center justify-center rounded-md cursor-pointer"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-md cursor-pointer"
                 >
-                  <span className={`h-1.5 rounded-full transition-all ${activeIndex === index ? 'w-6 bg-[#f37421]' : 'w-2 bg-neutral-300'}`} />
+                  <span className={`h-1.5 rounded-full transition-[width,background-color] ${activeIndex === index ? 'w-6 bg-[#f37421]' : 'w-2 bg-neutral-300'}`} />
                 </button>
               ))}
             </div>

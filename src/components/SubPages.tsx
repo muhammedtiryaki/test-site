@@ -607,7 +607,7 @@ export function SubPages({
                 </div>
 
                 <div className="px-5 py-4 bg-white border-t border-neutral-200 flex items-center justify-between gap-2">
-                  <span className="tabular-nums text-base font-semibold text-[#111315] tabular-nums">
+                  <span className="tabular-nums text-base font-semibold text-[#111315]">
                     €{product.priceEur.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                   </span>
                   <button

@@ -130,7 +130,7 @@ export function CartDrawer({
                         {product.code}
                       </div>
                       <div className="text-xs text-neutral-500 truncate">{product.familyLabel}</div>
-                      <div className="text-xs tabular-nums text-[#111315] tabular-nums mt-1">
+                      <div className="text-xs tabular-nums text-[#111315] mt-1">
                         €{(product.priceEur * quantity).toLocaleString('en-US', { minimumFractionDigits: 2 })}
                       </div>
                     </div>
@@ -143,7 +143,7 @@ export function CartDrawer({
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="w-6 text-center text-xs tabular-nums tabular-nums">
+                      <span className="w-6 text-center text-xs tabular-nums">
                         {quantity}
                       </span>
                       <button
@@ -169,7 +169,7 @@ export function CartDrawer({
 
               <div className="flex items-center justify-between py-2">
                 <span className="text-sm font-medium text-neutral-600">Subtotal</span>
-                <span className="tabular-nums text-xl font-semibold text-[#111315] tabular-nums">
+                <span className="tabular-nums text-xl font-semibold text-[#111315]">
                   €{subtotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </span>
               </div>

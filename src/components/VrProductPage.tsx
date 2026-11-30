@@ -109,7 +109,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           ['Onboard storage', '16 / 32 GB'],
           ['Battery options', '800 / 1,600 mAh'],
         ]} />
-        <div className="mt-5 overflow-hidden rounded-xl border border-neutral-200 bg-[#F7F7F7]">
+        <div className="mt-5 overflow-hidden rounded-xl bg-[#F7F7F7] outline-1 -outline-offset-1 outline-black/10">
           <SmartImage src={DYNADAQ_IMAGES.heroVrFamily} alt="Two DynaDAQ VR recorders showing the sensor face and USB Type-C port"
             className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
         </div>

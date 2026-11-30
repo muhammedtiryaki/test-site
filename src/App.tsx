@@ -476,7 +476,7 @@ export default function App() {
                           <div
                             key={`${trackIdx}-${partner.name}`}
                             title={partner.name}
-                            className="flex items-center justify-center px-2 py-2 transition-all duration-300 grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 shrink-0"
+                            className="flex items-center justify-center px-2 py-2 transition-[opacity,filter,transform] duration-300 grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 shrink-0"
                           >
                             <SmartImage
                               src={partner.src}

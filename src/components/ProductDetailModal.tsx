@@ -92,7 +92,7 @@ export function ProductDetailModal({
                       <span className="col-span-2 text-neutral-500 font-medium">
                         {spec.label}
                       </span>
-                      <span className="col-span-3 tabular-nums text-[#111315] tabular-nums text-right">
+                      <span className="col-span-3 tabular-nums text-[#111315] text-right">
                         {spec.value}
                       </span>
                     </div>
@@ -104,7 +104,7 @@ export function ProductDetailModal({
             <div className="pt-4 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="text-xs text-neutral-500">Price</div>
-                <div className="tabular-nums text-2xl font-semibold text-[#111315] tabular-nums">
+                <div className="tabular-nums text-2xl font-semibold text-[#111315]">
                   €{product.priceEur.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </div>
               </div>
