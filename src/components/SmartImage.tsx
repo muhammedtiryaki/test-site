@@ -5,9 +5,13 @@ interface SmartImageProps {
   src: string;
   alt: string;
   className?: string;
+  /** Intrinsic size; reserves the space before a lazy image loads. */
+  width?: number;
+  height?: number;
+  loading?: 'lazy' | 'eager';
 }
 
-export function SmartImage({ src, alt, className = '' }: SmartImageProps) {
+export function SmartImage({ src, alt, className = '', width, height, loading }: SmartImageProps) {
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {
@@ -27,8 +31,11 @@ export function SmartImage({ src, alt, className = '' }: SmartImageProps) {
 
   return (
     <img
+      loading={loading}
       src={src}
       alt={alt}
+      width={width}
+      height={height}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

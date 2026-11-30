@@ -28,6 +28,7 @@ const hardware = {
     ],
     oneImage: DYNADAQ_IMAGES.oneBpsMeasure,
     oneAlt: 'DynaDAQ ONE showing BPS position, speed and heading on a map',
+    oneNote: 'Simulated data.',
     oneSteps: [
       ['Configure', 'Set up the BPS from the Setup screen in DynaDAQ ONE.'],
       ['Monitor online', 'Follow position, speed, heading, altitude and distance live on a map.'],
@@ -72,6 +73,7 @@ const hardware = {
     ],
     oneImage: DYNADAQ_IMAGES.oneAnalyzeOverview,
     oneAlt: 'DynaDAQ ONE analyzing recorded data',
+    oneNote: 'Example: a DynaDAQ-VR recording.',
     oneSteps: [
       ['Configure', 'Set up the VDL from the Setup screen in DynaDAQ ONE.'],
       ['Analyze', 'Open the synchronized GPS, CAN and acceleration recordings in DynaDAQ ONE and export them for further analysis.'],
@@ -258,7 +260,10 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
               ))}
             </ul>
           </div>
-          <SmartImage src={product.oneImage} alt={product.oneAlt} className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
+          <figure>
+            <SmartImage src={product.oneImage} alt={product.oneAlt} className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
+            <figcaption className="mt-2 text-xs text-neutral-500">{product.oneNote}</figcaption>
+          </figure>
         </div>
       </section>
       <section id="product-options" tabIndex={-1} className={productSectionBlock}>

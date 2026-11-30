@@ -207,8 +207,11 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
               ))}
             </ul>
           </div>
-          <SmartImage src={DYNADAQ_IMAGES.oneMeasureCombined} alt="DynaDAQ ONE measuring vibration with a live time signal and FFT"
-            className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
+          <figure>
+            <SmartImage src={DYNADAQ_IMAGES.oneMeasureCombined} alt="DynaDAQ ONE measuring vibration with a live time signal and FFT"
+              className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
+            <figcaption className="mt-2 text-xs text-neutral-500">Replayed recording.</figcaption>
+          </figure>
         </div>
       </section>
 

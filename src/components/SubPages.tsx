@@ -144,7 +144,7 @@ export function SubPages({
                   className="block w-full aspect-[4/3] bg-white border-b border-neutral-200 overflow-hidden cursor-pointer"
                 >
                   <SmartImage
-                    src={DYNADAQ_IMAGES.oneAnalyzeFft1}
+                    src={DYNADAQ_IMAGES.oneAnalyzeFft}
                     alt="DynaDAQ ONE - Software"
                     className="w-full h-full object-cover"
                   />

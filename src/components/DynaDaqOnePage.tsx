@@ -1,6 +1,7 @@
 import { useState, useRef, MouseEvent, TouchEvent } from 'react';
 import { ArrowRight, Maximize2, X } from 'lucide-react';
 import { DYNADAQ_IMAGES, DYNADAQ_ONE_DOWNLOADS, PageId } from '../data/dynadaqData';
+import { DemoVideo } from './DemoVideo';
 import { SmartImage } from './SmartImage';
 import { StoreBadgeButton } from './DownloadBadges';
 import { ProductPageLayout } from './ProductPageLayout';
@@ -75,7 +76,7 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
               type="button"
               onClick={() =>
                 openZoom(
-                  DYNADAQ_IMAGES.oneAnalyzeFft1,
+                  DYNADAQ_IMAGES.oneAnalyzeFft,
                   'DynaDAQ One Analyze screen showing impact events selected with C1–C2 cursors and FFT spectrum',
                   'Analyze — A real recording taken with DynaDAQ-VR. Impact events selected with C1–C2; range statistics on the right, range FFT below.'
                 )
@@ -83,7 +84,9 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
               className="group relative block w-full text-left cursor-zoom-in"
             >
               <SmartImage
-                src={DYNADAQ_IMAGES.oneAnalyzeFft1}
+                width={1582}
+                height={991}
+                src={DYNADAQ_IMAGES.oneAnalyzeFft}
                 alt="DynaDAQ One Analysis and FFT"
                 className="w-full h-auto object-contain"
               />
@@ -202,13 +205,16 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
                   openZoom(
                     DYNADAQ_IMAGES.oneSetupDevice,
                     'DynaDAQ One Setup Device',
-                    'Setup · Device, example: DynaDAQ-VR (digital 40 g + piezo 200 g).'
+                    'Setup · Device, example: DynaDAQ-VR (digital 40 g + piezo 200 g). Simulated device.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
-                  src={DYNADAQ_IMAGES.oneSetupDevice}
+                  loading="lazy"
+                  width={1040}
+                  height={785}
+                  src={DYNADAQ_IMAGES.oneSetupDeviceCrop}
                   alt="DynaDAQ One Setup Device"
                   className="w-full h-auto object-contain"
                 />
@@ -219,7 +225,7 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
                 <strong className="text-[#f37421] font-semibold">Setup ·</strong> Device, example:
-                DynaDAQ-VR (digital 40 g + piezo 200 g).
+                DynaDAQ-VR (digital 40 g + piezo 200 g). Simulated device.
               </figcaption>
             </figure>
           </div>
@@ -231,15 +237,18 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
                 type="button"
                 onClick={() =>
                   openZoom(
-                    DYNADAQ_IMAGES.oneSetupTrigger,
+                    DYNADAQ_IMAGES.oneSetupRecording,
                     'DynaDAQ One SD Card Recording Settings',
-                    'Setup · Recording (SD card): rate per sensor, Trigger mode and threshold.'
+                    'Setup · Recording (SD card): rate per sensor and log mode. Simulated device.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
-                  src={DYNADAQ_IMAGES.oneSetupTrigger}
+                  loading="lazy"
+                  width={1100}
+                  height={620}
+                  src={DYNADAQ_IMAGES.oneSetupRecordingCrop}
                   alt="DynaDAQ One SD Card Recording Settings"
                   className="w-full h-auto object-contain"
                 />
@@ -250,7 +259,7 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
                 <strong className="text-[#f37421] font-semibold">Setup ·</strong> Recording (SD
-                card): rate per sensor, Trigger mode and threshold.
+                card): rate per sensor and log mode. Simulated device.
               </figcaption>
             </figure>
 
@@ -331,22 +340,25 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
                 onClick={() =>
                   openZoom(
                     measureView === 'separated'
-                      ? DYNADAQ_IMAGES.oneMeasureFft2
+                      ? DYNADAQ_IMAGES.oneMeasureSeparated
                       : DYNADAQ_IMAGES.oneMeasureCombined,
                     measureView === 'separated'
                       ? 'Measure, separated channels with live FFT'
                       : 'Combined view with live FFT',
                     measureView === 'separated'
-                      ? 'Measure · Separated: each axis on its own plot and scale.'
-                      : 'Measure · Combined: all axes overlaid on one plot with live FFT.'
+                      ? 'Measure · Separated: each axis on its own plot and scale. Replayed recording.'
+                      : 'Measure · Combined: all axes overlaid on one plot with live FFT. Replayed recording.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
+                  loading="lazy"
+                  width={1582}
+                  height={991}
                   src={
                     measureView === 'separated'
-                      ? DYNADAQ_IMAGES.oneMeasureFft2
+                      ? DYNADAQ_IMAGES.oneMeasureSeparated
                       : DYNADAQ_IMAGES.oneMeasureCombined
                   }
                   alt={
@@ -364,22 +376,31 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
                 <strong className="text-[#f37421] font-semibold">Measure ·</strong>{' '}
                 {measureView === 'separated'
-                  ? 'Separated: each axis on its own plot and scale.'
-                  : 'Combined: all axes overlaid on one time axis with live FFT spectrum.'}
+                  ? 'Separated: each axis on its own plot and scale. Replayed recording.'
+                  : 'Combined: all axes overlaid on one time axis with live FFT spectrum. Replayed recording.'}
               </figcaption>
             </figure>
           </div>
 
-          {/* Live FFT & Recording Block (5fr / 7fr) */}
-          <div className="pt-10 border-t border-neutral-200 grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-5 space-y-6">
-              <div className="space-y-3">
-                <h3 className="font-display text-2xl font-semibold text-[#111315]">Live FFT</h3>
-                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                  The spectrum updates while you measure and the peak frequency shows in a meter.
-                  Zoom the frequency axis on the plot or change parameters directly from the
-                  toolbar.
-                </p>
+          {/* Live FFT & Recording: text columns, then the clip at full width */}
+          <div className="pt-10 border-t border-neutral-200 space-y-8">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+              <div className="space-y-6">
+                <div className="space-y-3">
+                  <h3 className="font-display text-2xl font-semibold text-[#111315]">Live FFT</h3>
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                    The spectrum updates while you measure and the peak frequency shows in a meter.
+                    Zoom the frequency axis on the plot or change parameters in Properties.
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display text-2xl font-semibold text-[#111315]">Recording</h3>
+                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                    Record writes every connected device in the session together into a single{' '}
+                    <span className="font-semibold text-[#111315]">.dqrec</span> file so multi-sensor
+                    runs remain time-aligned.
+                  </p>
+                </div>
               </div>
 
               <div className="border-t border-neutral-200 divide-y divide-neutral-200 text-sm">
@@ -394,44 +415,18 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
                   </div>
                 ))}
               </div>
-
-              <div className="space-y-2 pt-2">
-                <h3 className="font-display text-2xl font-semibold text-[#111315]">Recording</h3>
-                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                  Record writes every connected device in the session together into a single{' '}
-                  <span className="font-semibold text-[#111315]">.dqrec</span> file so multi-sensor
-                  runs remain time-aligned.
-                </p>
-              </div>
             </div>
 
-            <figure className="lg:col-span-7 rounded-xl overflow-hidden border border-neutral-200 bg-white shadow-sm">
-              <button
-                type="button"
-                onClick={() =>
-                  openZoom(
-                    DYNADAQ_IMAGES.oneMeasureCombined,
-                    'DynaDAQ One Combined View with Live FFT',
-                    'Combined view with live FFT (zoomed to 0–650 Hz). Example: DynaDAQ-VR digital accelerometer.'
-                  )
-                }
-                className="group relative block w-full text-left cursor-zoom-in"
-              >
-                <SmartImage
-                  src={DYNADAQ_IMAGES.oneMeasureCombined}
-                  alt="DynaDAQ One Combined View with Live FFT"
-                  className="w-full h-auto object-contain"
-                />
-                <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 text-[#111315] text-xs font-medium border border-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
-                  <Maximize2 className="w-3.5 h-3.5 text-[#f37421]" />
-                  Zoom
-                </span>
-              </button>
-              <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                Combined view with live FFT (zoomed to 0–650 Hz). Example: DynaDAQ-VR digital
-                accelerometer.
-              </figcaption>
-            </figure>
+            <DemoVideo
+              title="Live signal and FFT in Measure"
+              desktop={{
+                src: DYNADAQ_IMAGES.oneMeasureLiveFftVideo,
+                poster: DYNADAQ_IMAGES.oneMeasureSeparated,
+                width: 1582,
+                height: 990,
+              }}
+              caption="Impacts appear in the signal and the FFT updates. Replayed recording."
+            />
           </div>
         </div>
       </section>
@@ -453,17 +448,20 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
             </p>
           </div>
 
-          {/* Analyze Block 1: Copy (5 cols) + Big Overview Screenshot (7 cols) */}
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-5 space-y-5">
-              <h3 className="font-display text-2xl font-semibold text-[#111315]">
-                Recording list and C1–C2 statistics
-              </h3>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                Select any range between C1 and C2 to compute statistics and FFT on that exact
-                slice. Import SD card folders (<span className="font-semibold text-[#111315]">.dqconf</span>)
-                with one click.
-              </p>
+          {/* Analyze Block 1: text columns, then the clip at full width */}
+          <div className="space-y-8">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+              <div className="space-y-5">
+                <h3 className="font-display text-2xl font-semibold text-[#111315]">
+                  C1–C2 statistics and FFT
+                </h3>
+                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                  Select any range between C1 and C2 to compute statistics and FFT on that exact
+                  slice. Import SD card folders (
+                  <span className="font-semibold text-[#111315]">.dqconf</span>) with one click.
+                </p>
+              </div>
+
               <div className="border-t border-neutral-200 divide-y divide-neutral-200 text-sm">
                 {[
                   ['Statistics', 'RMS, Mean, Min, Max, Peak-peak, Δt over C1–C2'],
@@ -478,33 +476,23 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
               </div>
             </div>
 
-            <figure className="lg:col-span-7 rounded-xl overflow-hidden border border-neutral-200 bg-white shadow-sm">
-              <button
-                type="button"
-                onClick={() =>
-                  openZoom(
-                    DYNADAQ_IMAGES.oneAnalyzeOverview,
-                    'DynaDAQ One Analyze Recording List and Statistics',
-                    'Analyze · Recording list and a VR recording imported from the SD card.'
-                  )
-                }
-                className="group relative block w-full text-left cursor-zoom-in"
-              >
-                <SmartImage
-                  src={DYNADAQ_IMAGES.oneAnalyzeOverview}
-                  alt="DynaDAQ One Analyze Recording List and Statistics"
-                  className="w-full h-auto object-contain"
-                />
-                <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 text-[#111315] text-xs font-medium border border-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
-                  <Maximize2 className="w-3.5 h-3.5 text-[#f37421]" />
-                  Zoom
-                </span>
-              </button>
-              <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                <strong className="text-[#f37421] font-semibold">Analyze ·</strong> recording list
-                and a VR recording imported from the SD card.
-              </figcaption>
-            </figure>
+            <DemoVideo
+              title="Range statistics and FFT in Analyze"
+              desktop={{
+                src: DYNADAQ_IMAGES.oneAnalyzeRangeVideo,
+                poster: DYNADAQ_IMAGES.oneAnalyzeFft,
+                width: 1582,
+                height: 990,
+              }}
+              mobile={{
+                src: DYNADAQ_IMAGES.oneAnalyzeRangeTabletVideo,
+                poster: DYNADAQ_IMAGES.oneAndroidFft,
+                width: 800,
+                height: 1300,
+              }}
+              caption="Select a range to update the statistics, then open its FFT. DynaDAQ-VR recording."
+              mobileCaption="Android tablet: select a range, then open its FFT. DynaDAQ-VR recording."
+            />
           </div>
 
           {/* Analyze Block 2: Big Filtered Screenshot (7 cols) + Filters Copy & Dialog Screenshot (5 cols) */}
@@ -522,6 +510,9 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
+                  loading="lazy"
+                  width={1582}
+                  height={991}
                   src={DYNADAQ_IMAGES.oneAnalyzeFiltered}
                   alt="DynaDAQ One Analyze After Band-pass Filtering"
                   className="w-full h-auto object-contain"
@@ -557,7 +548,10 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
                   className="group relative block w-full text-left cursor-zoom-in"
                 >
                   <SmartImage
-                    src={DYNADAQ_IMAGES.oneAnalyzeFilterDialog}
+                    loading="lazy"
+                    width={600}
+                    height={500}
+                    src={DYNADAQ_IMAGES.oneAnalyzeFilterDialogCrop}
                     alt="DynaDAQ One Band-pass Filter Settings"
                     className="w-full h-auto object-contain"
                   />
@@ -633,7 +627,10 @@ time_s,X_g,Y_g,Z_g
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
-                  src={DYNADAQ_IMAGES.oneAnalyzeExport}
+                  loading="lazy"
+                  width={960}
+                  height={600}
+                  src={DYNADAQ_IMAGES.oneAnalyzeExportCrop}
                   alt="DynaDAQ One CSV and MATLAB Export"
                   className="w-full h-auto object-contain"
                 />
@@ -679,6 +676,9 @@ time_s,X_g,Y_g,Z_g
           >
             {/* Base (Light Theme) */}
             <SmartImage
+              loading="lazy"
+              width={1582}
+              height={991}
               src={DYNADAQ_IMAGES.oneAnalyzeFilteredLight}
               alt="DynaDAQ One Light Theme"
               className="block w-full h-auto pointer-events-none"
@@ -689,6 +689,9 @@ time_s,X_g,Y_g,Z_g
               style={{ clipPath: `inset(0 ${100 - themeSplit}% 0 0)` }}
             >
               <SmartImage
+                loading="lazy"
+                width={1582}
+                height={991}
                 src={DYNADAQ_IMAGES.oneAnalyzeFiltered}
                 alt="DynaDAQ One Dark Theme"
                 className="block w-full h-auto"
@@ -779,12 +782,15 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneAccMeasure,
                     'DynaDAQ One Piezo Accelerometer Measurement',
-                    'One piezo accelerometer: road vibration in a vehicle and a pothole impact.'
+                    'One piezo accelerometer: three axes live. Simulated data.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
+                  loading="lazy"
+                  width={1582}
+                  height={991}
                   src={DYNADAQ_IMAGES.oneAccMeasure}
                   alt="DynaDAQ One Piezo Accelerometer Measurement"
                   className="w-full h-auto object-contain"
@@ -795,7 +801,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                One piezo accelerometer: road vibration in a vehicle and a pothole impact.
+                One piezo accelerometer: three axes live. Simulated data.
               </figcaption>
             </figure>
           </div>
@@ -809,12 +815,15 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneBpsMeasure,
                     'DynaDAQ One BPS GNSS Measurement',
-                    'BPS only: map, position, speed, heading, altitude and distance.'
+                    'BPS only: map, position, speed, heading, altitude and distance. Simulated data.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
+                  loading="lazy"
+                  width={1582}
+                  height={991}
                   src={DYNADAQ_IMAGES.oneBpsMeasure}
                   alt="DynaDAQ One BPS GNSS Measurement"
                   className="w-full h-auto object-contain"
@@ -825,7 +834,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                BPS only: map, position, speed, heading, altitude and distance.
+                BPS only: map, position, speed, heading, altitude and distance. Simulated data.
               </figcaption>
             </figure>
 
@@ -863,7 +872,8 @@ time_s,X_g,Y_g,Z_g
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 Vibration recorder with digital and piezo accelerometers depending on the model.
                 Watch it live over USB; it records to its SD card when running without a computer.
-                The Setup, Measure and Analyze examples on this page were taken with a VR.
+                The Analyze examples use a real VR recording; Measure replays it through a
+                simulated VR.
               </p>
               <div className="border-t border-neutral-200 divide-y divide-neutral-200 text-sm">
                 {[
@@ -883,15 +893,18 @@ time_s,X_g,Y_g,Z_g
                 type="button"
                 onClick={() =>
                   openZoom(
-                    DYNADAQ_IMAGES.oneMeasureFft2,
+                    DYNADAQ_IMAGES.oneMeasureSeparated,
                     'DynaDAQ-VR Digital Accelerometer with Live FFT',
-                    'VR only: digital accelerometer with live FFT.'
+                    'VR only: digital accelerometer with live FFT. Replayed recording.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
-                  src={DYNADAQ_IMAGES.oneMeasureFft2}
+                  loading="lazy"
+                  width={1582}
+                  height={991}
+                  src={DYNADAQ_IMAGES.oneMeasureSeparated}
                   alt="DynaDAQ-VR Digital Accelerometer with Live FFT"
                   className="w-full h-auto object-contain"
                 />
@@ -901,7 +914,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                VR only: digital accelerometer with live FFT.
+                VR only: digital accelerometer with live FFT. Replayed recording.
               </figcaption>
             </figure>
           </div>
@@ -920,33 +933,16 @@ time_s,X_g,Y_g,Z_g
               one <span className="font-semibold text-[#111315]">.dqrec</span> file, so Analyze
               shows vibration next to the speed and map position of the same moment.
             </p>
-            <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">
-              <button
-                type="button"
-                onClick={() =>
-                  openZoom(
-                    DYNADAQ_IMAGES.oneAllMeasure,
-                    'DynaDAQ One Accelerometer VR and BPS synchronized measurement',
-                    'Accelerometer + VR + BPS: vibration, speed, heading, altitude and map at the same moment.'
-                  )
-                }
-                className="group relative block w-full text-left cursor-zoom-in"
-              >
-                <SmartImage
-                  src={DYNADAQ_IMAGES.oneAllMeasure}
-                  alt="DynaDAQ One Accelerometer VR and BPS synchronized measurement"
-                  className="w-full h-auto object-contain"
-                />
-                <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 text-[#111315] text-xs font-medium border border-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
-                  <Maximize2 className="w-3.5 h-3.5 text-[#f37421]" />
-                  Zoom
-                </span>
-              </button>
-              <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                Accelerometer + VR + BPS: vibration, speed, heading, altitude and map at the same
-                moment.
-              </figcaption>
-            </figure>
+            <DemoVideo
+              title="Accelerometer, VR and BPS measured together"
+              desktop={{
+                src: DYNADAQ_IMAGES.oneAllTogetherVideo,
+                poster: DYNADAQ_IMAGES.oneAllMeasure,
+                width: 1582,
+                height: 990,
+              }}
+              caption="Vibration, speed and map position on one time axis. Simulated data."
+            />
           </div>
         </div>
       </section>
@@ -988,12 +984,15 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneAndroidAnalyze,
                     'DynaDAQ One Android Analyze',
-                    'Tablet · Analyze: 2 accelerometers + BPS drive.'
+                    'Tablet · Analyze: 2 accelerometers + BPS. Simulated data.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
+                  loading="lazy"
+                  width={800}
+                  height={1300}
                   src={DYNADAQ_IMAGES.oneAndroidAnalyze}
                   alt="DynaDAQ One Android Analyze"
                   className="w-full h-auto object-contain"
@@ -1003,7 +1002,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs text-neutral-600">
-                Tablet · Analyze: 2 accelerometers + BPS drive.
+                Tablet · Analyze: 2 accelerometers + BPS. Simulated data.
               </figcaption>
             </figure>
 
@@ -1014,12 +1013,15 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneAndroidMap,
                     'DynaDAQ One Android Map',
-                    'Tablet · The same recording’s track on the map.'
+                    'Tablet · The same recording’s track on the map. Simulated data.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
               >
                 <SmartImage
+                  loading="lazy"
+                  width={800}
+                  height={1300}
                   src={DYNADAQ_IMAGES.oneAndroidMap}
                   alt="DynaDAQ One Android Map"
                   className="w-full h-auto object-contain"
@@ -1029,7 +1031,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs text-neutral-600">
-                Tablet · The same recording’s track on the map.
+                Tablet · The same recording’s track on the map. Simulated data.
               </figcaption>
             </figure>
           </div>
