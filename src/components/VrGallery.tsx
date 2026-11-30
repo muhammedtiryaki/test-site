@@ -35,9 +35,9 @@ export function VrGallery() {
             </li>
           ))}
         </ul>
-        <div className="relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-3 pb-12">
-          <SmartImage src={model.images[index]} alt={`DynaDAQ VR ${model.label} – ${views[index]}`} className="h-auto max-h-60 w-56 max-w-full object-contain" />
-          <div className="absolute right-3 bottom-3 flex gap-2">
+        <div className="relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-1">
+          <SmartImage src={model.images[index]} alt={`DynaDAQ VR ${model.label} – ${views[index]}`} className="h-auto max-h-64 w-80 max-w-full object-contain" />
+          <div className="absolute right-2 bottom-2 flex gap-2">
             <button type="button" aria-label="Previous photo" onClick={() => go(index - 1)} className={arrow}><ChevronLeft className="size-4" /></button>
             <button type="button" aria-label="Next photo" onClick={() => go(index + 1)} className={arrow}><ChevronRight className="size-4" /></button>
           </div>
