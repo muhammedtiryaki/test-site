@@ -25,11 +25,10 @@ const features = [
   ['Compact and ready to use', 'Aluminum enclosure (IP20) mounted with adhesive or M3 screws. Factory-calibrated, with the calibration certificate stored on the device.'],
 ];
 
-const workflow = [
-  ['Configure', 'Set sampling rate, range and trigger mode over USB with VR STUDIO or DynaDAQ ONE.'],
-  ['Mount', 'Attach the recorder to the machine, vehicle or shipment with adhesive tape or the four mounting holes.'],
-  ['Record or monitor', 'Press the button to record to onboard storage, or follow the measurement online.'],
-  ['Analyze', 'Review the data, view charts and export CSV, TXT or MAT for further analysis.'],
+const platform = [
+  ['Record', 'Log standalone to onboard storage, continuously or on an acceleration trigger.'],
+  ['Monitor', 'Follow live measurements online while the recorder is running.'],
+  ['Analyze', 'Open the data in DynaDAQ ONE to view time signals and FFT, filter and export CSV, TXT or MAT.'],
 ];
 
 const applications = [
@@ -117,14 +116,14 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           <p>Choose a digital capacitive or piezoelectric configuration to suit the motion and frequencies you need to capture. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
         </ProductOverviewIntro>
         <ProductSpecSummary items={[
-          ['Digital capacitive sampling', 'Up to 4,000 Hz'],
-          ['Piezoelectric measurement range', 'Up to ±2,000 g'],
+          ['Digital capacitive · range / rate', '±10 to ±40 g · 4,000 Hz'],
+          ['Piezoelectric · range / rate', '±25 to ±2,000 g · 21,333 Hz'],
           ['Onboard storage', '16 / 32 GB'],
           ['Battery options', '800 / 1,600 mAh'],
         ]} />
-        <div className="mt-5 grid h-44 place-items-center overflow-hidden rounded-xl bg-[#F7F7F7] outline-1 -outline-offset-1 outline-black/10 sm:h-52 lg:h-56">
+        <div className="mt-5 flex justify-center overflow-hidden rounded-xl bg-[#F7F7F7] p-3 outline-1 -outline-offset-1 outline-black/10">
           <SmartImage src={DYNADAQ_IMAGES.heroVrFamily} alt="Two DynaDAQ VR recorders showing the sensor face and USB Type-C port"
-            className="h-full w-full object-contain p-2" />
+            className="h-44 w-auto max-w-full object-contain sm:h-52" />
         </div>
         <div className="mt-7 border-t border-neutral-200 pt-7">
           <h3 className="text-xl font-semibold tracking-tight">Features</h3>
@@ -132,17 +131,20 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
             {features.map(([label, text]) => <li key={label}><strong className="text-[#111315]">{label}.</strong> {text}</li>)}
           </ul>
         </div>
-        <div className="mt-7 border-t border-neutral-200 pt-7">
-          <h3 className="text-xl font-semibold tracking-tight">How it works</h3>
-          <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {workflow.map(([label, text], index) => (
-              <li key={label} className="text-sm leading-relaxed text-neutral-600">
-                <span className="text-xs font-semibold text-[#f37421]">0{index + 1}</span>
-                <strong className="mt-1 block text-[#111315]">{label}</strong>
-                {text}
-              </li>
-            ))}
-          </ol>
+        <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center'}>
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight">Record, monitor and analyze with DynaDAQ ONE</h3>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-600">One workflow from setup to results. Configure the VR, watch it live and analyze the recorded data in the same application.</p>
+            <ul className="mt-4 space-y-3">
+              {platform.map(([label, text]) => (
+                <li key={label} className="border-l-2 border-[#f37421] pl-3 text-sm leading-relaxed text-neutral-600">
+                  <strong className="block text-[#111315]">{label}</strong>{text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <SmartImage src={DYNADAQ_IMAGES.oneMeasureCombined} alt="DynaDAQ ONE measuring vibration with a live time signal and FFT"
+            className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
         </div>
         <div className={productOverviewBlock + ' sm:grid-cols-2 sm:items-center'}>
           <div>
