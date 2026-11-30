@@ -4,8 +4,11 @@ import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productS
 import { SmartImage } from './SmartImage';
 import { SpecificationGroups, type SpecificationGroup } from './SpecificationGroups';
 import { ProductSpecSummary } from './ProductSpecSummary';
+import { ProductGallery } from './ProductGallery';
 
 type HardwareFamily = 'bps' | 'vdl';
+const photoBase = import.meta.env.BASE_URL + 'dynadaq/';
+const photos = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${photoBase}${prefix}-photo-${i + 1}.webp`);
 const bpsDatasheet = DOWNLOAD_ITEMS.find(({ id }) => id === 'bps-datasheet')?.href;
 
 const hardware = {
@@ -18,6 +21,18 @@ const hardware = {
     applicationImage: DYNADAQ_IMAGES.appTransport,
     applicationAlt: 'Transport and logistics operations',
     introduction: 'Update rates and positioning performance by BPS model.',
+    photos: photos('bps', 4),
+    paragraphs: [
+      'The BPS receives GPS, GLONASS and Galileo signals and reports distance, speed, heading, altitude and position in real time. Heading accuracy is 0.3° and horizontal accuracy ranges from 1.7 to 2.5 m depending on the model.',
+      'Choose BPS-10, BPS-25 or BPS-50 for 10, 25 or 50 Hz update rates. An external GNSS antenna and a USB cable are included, and the BPS works with DynaDAQ ONE on Windows and Android.',
+    ],
+    oneImage: DYNADAQ_IMAGES.oneBpsMeasure,
+    oneAlt: 'DynaDAQ ONE showing BPS position, speed and heading on a map',
+    oneSteps: [
+      ['Configure', 'Set up the BPS from the Setup screen in DynaDAQ ONE.'],
+      ['Monitor online', 'Follow position, speed, heading, altitude and distance live on a map.'],
+      ['Analyze', 'Review the collected data in DynaDAQ ONE and export it for further analysis.'],
+    ],
     summary: [
       ['GNSS update rates', '10 / 25 / 50 Hz'],
       ['Horizontal accuracy by model', '1.7–2.5 m'],
@@ -50,6 +65,17 @@ const hardware = {
     applicationImage: DYNADAQ_IMAGES.appVibration,
     applicationAlt: 'Automotive test and inspection work',
     introduction: 'GPS, CAN bus, accelerometer and storage specifications.',
+    photos: photos('vdl', 5),
+    paragraphs: [
+      'A GPS receiver with 25 Hz NMEA output, two independent CAN 2.0 / CAN FD inputs and a built-in ±8 g three-axis accelerometer all log into one synchronized recording. Configurable CAN ID filtering keeps only the messages you need.',
+      'Recordings are saved to a removable SD card for offline analysis. Power the logger from a 12 V vehicle supply or USB, and set it up and analyze the data with DynaDAQ ONE.',
+    ],
+    oneImage: DYNADAQ_IMAGES.oneAnalyzeOverview,
+    oneAlt: 'DynaDAQ ONE analyzing recorded data',
+    oneSteps: [
+      ['Configure', 'Set up the VDL from the Setup screen in DynaDAQ ONE.'],
+      ['Analyze', 'Open the synchronized GPS, CAN and acceleration recordings in DynaDAQ ONE and export them for further analysis.'],
+    ],
     summary: [
       ['GPS update rate', '25 Hz'],
       ['CAN / CAN FD inputs', '2 channels'],
@@ -156,11 +182,12 @@ interface HardwareProductPageProps {
   onCompare?: () => void;
   onOverview: (sectionId: string) => void;
   onSpecifications: () => void;
+  onOpenOne: () => void;
   view: ProductView;
   children?: ReactNode;
 }
 
-export function HardwareProductPage({ family, onCompare, onOverview, onSpecifications, view, children }: HardwareProductPageProps) {
+export function HardwareProductPage({ family, onCompare, onOverview, onSpecifications, onOpenOne, view, children }: HardwareProductPageProps) {
   const product = hardware[family];
   const name = family.toUpperCase();
   const compareLink = onCompare ? [['compare', 'Compare models', onCompare] as const] : [];
@@ -196,18 +223,18 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
       )}
       {view === 'overview' && <>
       <section id="product-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
-        <ProductOverviewIntro image={product.featureImage} alt={'Side view of the DynaDAQ ' + name}>
+        <ProductOverviewIntro image={product.featureImage} alt={'Side view of the DynaDAQ ' + name} media={<ProductGallery name={name} variants={[{ id: family, label: name, images: product.photos }]} />}>
           <p>{product.description}</p>
+          {product.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </ProductOverviewIntro>
         <ProductSpecSummary items={product.summary} />
-        <div className="mt-5 grid h-52 place-items-center overflow-hidden rounded-xl bg-[#F7F7F7] outline-1 -outline-offset-1 outline-black/10 sm:h-64 lg:h-72">
-          <SmartImage src={product.image} alt={product.title} className="h-full w-full object-contain mix-blend-multiply p-3 sm:p-4" />
-        </div>
-        <div className="mt-7 border-t border-neutral-200 pt-7">
-          <h3 className="text-xl font-semibold tracking-tight">Features</h3>
-          <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-700 marker:text-[#f37421]">
-            {product.features.map((feature) => <li key={feature}>{feature}</li>)}
-          </ul>
+        <div className={productOverviewBlock}>
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight">Features</h3>
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-600 marker:text-[#f37421]">
+              {product.features.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+          </div>
         </div>
         <div className={productOverviewBlock}>
           <div>
@@ -216,6 +243,22 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
               {product.applications.map((application) => <li key={application}>{application}</li>)}
             </ul>
           </div>
+        </div>
+        <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center'}>
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight">{product.oneSteps.map(([label]) => label).join(', ').replace(/, ([^,]*)$/, ' and $1')} with DynaDAQ ONE</h3>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-600">One workflow from setup to results in the same application.</p>
+            <button type="button" onClick={onOpenOne}
+              className="mt-2 text-sm font-semibold text-[#f37421] hover:underline">Explore the DynaDAQ ONE software →</button>
+            <ul className="mt-4 space-y-3">
+              {product.oneSteps.map(([label, text]) => (
+                <li key={label} className="border-l-2 border-[#f37421] pl-3 text-sm leading-relaxed text-neutral-600">
+                  <strong className="block text-[#111315]">{label}</strong>{text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <SmartImage src={product.oneImage} alt={product.oneAlt} className="w-full rounded-xl outline-1 -outline-offset-1 outline-black/10" />
         </div>
       </section>
       <section id="product-options" tabIndex={-1} className={productSectionBlock}>

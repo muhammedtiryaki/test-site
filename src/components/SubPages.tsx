@@ -200,7 +200,7 @@ export function SubPages({
     const bpsModels = PRODUCTS.filter((p) => p.family === 'bps');
     return (
       <HardwareProductPage family="bps" onCompare={() => onNavigate('compare-bps')}
-        onOverview={(id) => openProductSection('product-bps', id)} onSpecifications={() => onNavigate('specifications-bps')}
+        onOverview={(id) => openProductSection('product-bps', id)} onSpecifications={() => onNavigate('specifications-bps')} onOpenOne={() => onNavigate('software')}
         view={page === 'compare-bps' ? 'compare' : page === 'specifications-bps' ? 'specifications' : 'overview'}>
           {/* Available Models */}
           <div className="space-y-6">
@@ -273,7 +273,7 @@ export function SubPages({
     const vdlModel = PRODUCTS.find((p) => p.id === 'vdl') ?? PRODUCTS[0];
     return (
       <HardwareProductPage family="vdl"
-        onOverview={(id) => openProductSection('product-vdl', id)} onSpecifications={() => onNavigate('specifications-vdl')}
+        onOverview={(id) => openProductSection('product-vdl', id)} onSpecifications={() => onNavigate('specifications-vdl')} onOpenOne={() => onNavigate('software')}
         view={page === 'specifications-vdl' ? 'specifications' : 'overview'}>
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
