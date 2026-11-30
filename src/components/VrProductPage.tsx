@@ -136,7 +136,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
             </ul>
           </div>
           <SmartImage src={DYNADAQ_IMAGES.vr800Side} alt="DynaDAQ VR recorder, 800 mAh version, side view with USB Type-C"
-            className="mx-auto h-64 w-auto max-w-full object-contain" />
+            className="mx-auto h-auto w-56 max-w-full object-contain" />
         </div>
         <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center'}>
           <div>
