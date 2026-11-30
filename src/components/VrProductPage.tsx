@@ -27,7 +27,7 @@ const features = [
 ];
 
 const platform = [
-  ['Configure', 'Set up the recorder, including sampling rate, measurement range and trigger mode, from DynaDAQ ONE.'],
+  ['Configure', 'Configure the recorder, including sampling rate, measurement range and trigger mode, from the Setup screen in DynaDAQ ONE.'],
   ['Monitor online', 'Follow live measurements online while the recorder is running.'],
   ['Analyze', 'Analyze the collected data in DynaDAQ ONE: view time signals and FFT, filter and export CSV, TXT or MAT.'],
 ];
