@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, FileText, Mail, MapPin, Phone } from 'lucide-react';
 import {
   APPLICATION_AREAS,
@@ -15,8 +15,12 @@ import {
   QUALITY_POLICY_POINTS,
 } from '../data/dynadaqData';
 import { SmartImage } from './SmartImage';
+import { ProductFamilyPhoto } from './ProductFamilyPhoto';
 import { DynaDaqOnePage } from './DynaDaqOnePage';
 import { StoreBadgeButton } from './DownloadBadges';
+import { HardwareProductPage } from './HardwareProductPage';
+import { jumpToSection } from './ProductPageLayout';
+import { VrProductPage } from './VrProductPage';
 
 interface SubPagesProps {
   page: Exclude<PageId, 'home'>;
@@ -45,10 +49,22 @@ export function SubPages({
   const [contactPhone, setContactPhone] = useState('');
   const [contactComment, setContactComment] = useState('');
   const [contactStatus, setContactStatus] = useState<'idle' | 'error' | 'sent'>('idle');
+  const pendingSection = useRef<{ page: PageId; id: string } | null>(null);
 
   useEffect(() => {
     setShopFilter(initialShopFilter);
   }, [initialShopFilter]);
+
+  useEffect(() => {
+    const target = pendingSection.current;
+    pendingSection.current = null;
+    if (target?.page === page) jumpToSection(target.id);
+  }, [page]);
+
+  function openProductSection(product: PageId, id: string) {
+    pendingSection.current = { page: product, id };
+    onNavigate(product);
+  }
 
   const handleContactSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -88,11 +104,7 @@ export function SubPages({
                     onClick={() => onNavigate(family.targetPage)}
                     className="block w-full aspect-[4/3] bg-white border-b border-neutral-200 overflow-hidden cursor-pointer"
                   >
-                    <SmartImage
-                      src={family.image}
-                      alt={family.title}
-                      className="w-full h-full object-cover"
-                    />
+                    <ProductFamilyPhoto family={family} />
                   </button>
                   <div className="p-5 space-y-2.5">
                     <h2 className="font-display text-lg font-semibold text-[#111315]">
@@ -175,417 +187,21 @@ export function SubPages({
     return <DynaDaqOnePage onNavigate={onNavigate} />;
   }
 
-  if (page === 'product-vr') {
-    const vrModels = PRODUCTS.filter((p) => p.family === 'vr');
+  if (page === 'product-vr' || page === 'specifications-vr' || page === 'compare-vr') {
     return (
-      <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {/* Hero */}
-          <div className="grid lg:grid-cols-12 gap-10 items-center border-b border-neutral-200 pb-12">
-            <div className="lg:col-span-6 space-y-4">
-              <p className="text-sm text-[#f37421] font-semibold">
-                Product Family
-              </p>
-              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
-                VR - Vibration Recorder
-              </h1>
-              <p className="text-base font-medium text-[#111315]">
-                Standalone Vibration Recorder with DIGITAL CAPACITIVE (DC), IEPE & IMU Options
-              </p>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                DynaDAQ-VR is a compact and capable vibration data logger designed for shock,
-                vibration, and environmental monitoring. Available with high-resolution DIGITAL
-                CAPACITIVE (DC) (up to ±40 g) or IEPE (up to ±2,000 g) triaxial accelerometers, as
-                well as integrated IMU sensing, enabling standalone recording for vibration analysis,
-                modal testing, shock measurement, and inertial data acquisition.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('shop', { shopFamily: 'vr' })}
-                  className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#f37421] hover:bg-[#dc6314] cursor-pointer"
-                >
-                  Shop now
-                </button>
-                <a
-                  href={DOWNLOAD_ITEMS.find((d) => d.id === 'vr-datasheet')?.href ?? '#'}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-2.5 rounded-lg text-sm font-medium text-[#111315] border border-neutral-300 hover:border-[#f37421] inline-flex items-center gap-2"
-                >
-                  VR Datasheet (PDF)
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-              <div className="sm:col-span-7 rounded-2xl overflow-hidden border border-neutral-200">
-                <SmartImage
-                  src={DYNADAQ_IMAGES.prodVr}
-                  alt="DynaDAQ VR Vibration Recorder in field"
-                  className="w-full aspect-[4/3] object-cover"
-                />
-              </div>
-              <div className="sm:col-span-5 rounded-2xl border border-neutral-200 bg-[#FAFAFA] p-5 flex items-center justify-center">
-                <SmartImage
-                  src={DYNADAQ_IMAGES.vrStudioUnit}
-                  alt="DynaDAQ VR standalone hardware unit"
-                  className="w-full max-w-[200px] h-auto object-contain mix-blend-multiply"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Features & Applications */}
-          <div className="grid lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 border border-neutral-200 rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 bg-[#FAFAFA] border-b border-neutral-200 font-display text-sm font-semibold">
-                Features & Technical Specifications
-              </div>
-              <div className="divide-y divide-neutral-200 text-xs sm:text-sm">
-                {[
-                  [
-                    'Triaxial Accelerometer',
-                    'Digital Capacitive (20-bit) / Piezoelectric (16-bit) + IMU (Accel 14-bit, Gyro 16-bit)',
-                  ],
-                  ['Sample Rate', 'up to 4,000 Hz (DC), up to 20,000 Hz (Piezo), 100 Hz fixed (IMU)'],
-                  ['Measurement Range', '±10–40 g (DC), up to ±2,000 g (Piezo), ±16 g (IMU)'],
-                  ['Frequency Range (3 dB)', 'up to 950 Hz (DC), up to 5,000 Hz (Piezo)'],
-                  ['Housing Material', 'Aluminum / Stainless Steel'],
-                  ['Dimensions', '48 × 48 × 22 mm'],
-                  ['Protection', 'IP20 (custom enclosures available upon request)'],
-                  ['Battery Capacity', '800 mAh or 1,600 mAh'],
-                  ['Storage', '16 GB or 32 GB'],
-                ].map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-5 gap-3 px-5 py-3">
-                    <span className="col-span-2 text-neutral-500 font-medium">{k}</span>
-                    <span className="col-span-3 tabular-nums text-right text-[#111315]">{v}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 space-y-6">
-              <div className="border border-neutral-200 rounded-xl p-6 bg-[#FAFAFA] space-y-4">
-                <h2 className="font-display text-base font-semibold text-[#111315]">
-                  Applications
-                </h2>
-                <ul className="space-y-2.5 text-sm text-neutral-700">
-                  {[
-                    'Vibration Sensing & Recording',
-                    'Shock & Impact Testing',
-                    'Shipping & Transport Monitoring',
-                    'Machine & Structure Health Monitoring',
-                    'Environmental Testing',
-                  ].map((app) => (
-                    <li key={app} className="flex items-center gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#f37421] shrink-0" />
-                      <span>{app}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border border-neutral-200 rounded-xl overflow-hidden">
-                <div className="px-5 py-3.5 bg-[#FAFAFA] border-b border-neutral-200 font-display text-sm font-semibold">
-                  Recording Modes
-                </div>
-                <div className="p-5 space-y-3 text-sm text-neutral-600">
-                  <div className="grid grid-cols-3 gap-2 text-xs font-semibold text-neutral-600 border-b border-neutral-200 pb-2">
-                    <span>Mode</span>
-                    <span>Capacity / Rate</span>
-                    <span className="text-right">Duration</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 tabular-nums text-xs border-b border-neutral-100 pb-2">
-                    <span className="font-medium text-[#111315]">Continuous (Low Rate)</span>
-                    <span>15 Hz</span>
-                    <span className="text-right text-[#111315] font-semibold">Up to 100 days</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 tabular-nums text-xs border-b border-neutral-100 pb-2">
-                    <span className="font-medium text-[#111315]">Continuous (800 / 1600 mAh)</span>
-                    <span>Full rate</span>
-                    <span className="text-right text-[#111315] font-semibold">23 h – 60 h</span>
-                  </div>
-                  <p className="text-xs text-neutral-500 pt-1 leading-relaxed">
-                    Trigger Recording Mode pauses during inactivity and automatically resumes when
-                    motion exceeds the configured g threshold.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Technical Drawing */}
-          <div className="border border-neutral-200 rounded-2xl overflow-hidden bg-white">
-            <div className="px-6 py-4 bg-[#FAFAFA] border-b border-neutral-200 flex items-center justify-between">
-              <h2 className="font-display text-base font-semibold text-[#111315]">
-                Technical Drawing & Mechanical Specifications
-              </h2>
-              <span className="text-xs text-neutral-500 tabular-nums">48 × 48 × 22 mm</span>
-            </div>
-            <div className="p-4 sm:p-6 bg-white">
-              <SmartImage
-                src={DYNADAQ_IMAGES.vrTechDrawing}
-                alt="DynaDAQ VR technical drawing and mechanical specifications"
-                className="w-full h-auto max-h-[520px] object-contain mx-auto"
-              />
-            </div>
-          </div>
-
-          {/* Available Models */}
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-4">
-              <div>
-                <p className="text-sm text-[#f37421] font-semibold">
-                  Order Online
-                </p>
-                <h2 className="font-display text-2xl font-semibold text-[#111315] mt-1">
-                  Available VR Models
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('shop', { shopFamily: 'vr' })}
-                className="text-sm font-semibold text-[#f37421] hover:text-[#dc6314] inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                Open VR Shop
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {vrModels.map((m) => (
-                <article
-                  key={m.id}
-                  className="bg-[#FAFAFA] border border-neutral-200 rounded-xl p-5 flex flex-col justify-between space-y-4 hover:border-[#f37421]/60 transition-colors"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-baseline justify-between">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProduct(m)}
-                        className="font-display text-lg font-semibold text-[#111315] hover:text-[#f37421] cursor-pointer"
-                      >
-                        {m.code}
-                      </button>
-                      <span className="tabular-nums text-base font-semibold text-[#f37421]">
-                        €{m.priceEur.toLocaleString('en-US', { minimumFractionDigits: 2 })}
-                      </span>
-                    </div>
-                    <p className="text-xs text-neutral-600 leading-relaxed">{m.tagline}</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(m)}
-                      className="py-2 text-xs font-medium text-neutral-700 bg-white border border-neutral-300 rounded-lg hover:border-neutral-400 cursor-pointer"
-                    >
-                      Specs
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onAddToCart(m)}
-                      className="py-2 text-xs font-semibold text-white bg-[#f37421] hover:bg-[#dc6314] rounded-lg cursor-pointer"
-                    >
-                      Add to Cart
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          {/* Brand Pillars */}
-          <div className="grid sm:grid-cols-3 gap-6 pt-4 border-t border-neutral-200">
-            {[
-              {
-                title: 'Intentional design',
-                desc: 'We create with intention. Our products solve real problems with clean design and honest materials.',
-              },
-              {
-                title: 'Quality first',
-                desc: 'We obsess over the details and strive to deliver the best products at the best prices, every time.',
-              },
-              {
-                title: 'Customer care',
-                desc: "We're always on your side: keeping our loyal customers happy is our top priority and number one goal.",
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="border border-neutral-200 rounded-xl p-6 bg-[#FAFAFA] space-y-2"
-              >
-                <h3 className="font-display text-base font-semibold text-[#111315]">{item.title}</h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <VrProductPage onCompare={() => onNavigate('compare-vr')}
+        onOverview={(id) => openProductSection('product-vr', id)} onSpecifications={() => onNavigate('specifications-vr')}
+        view={page === 'compare-vr' ? 'compare' : page === 'specifications-vr' ? 'specifications' : 'overview'} />
     );
   }
 
-  if (page === 'product-bps') {
-    const bpsModels = PRODUCTS.filter((p) => p.family === 'bps' || p.family === 'vps');
+
+  if (page === 'product-bps' || page === 'specifications-bps' || page === 'compare-bps') {
+    const bpsModels = PRODUCTS.filter((p) => p.family === 'bps');
     return (
-      <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {/* Hero */}
-          <div className="grid lg:grid-cols-12 gap-10 items-center border-b border-neutral-200 pb-12">
-            <div className="lg:col-span-6 space-y-4">
-              <p className="text-sm text-[#f37421] font-semibold">
-                Product Family
-              </p>
-              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
-                BPS - Basic Performance System
-              </h1>
-              <p className="text-base font-medium text-[#111315]">
-                Compact 10 Hz, 25 Hz & 50 Hz GPS/GLONASS/Galileo Positioning & Speed Module
-              </p>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                The BPS module is the most compact and fundamental member of the family, equipped
-                with a powerful GPS/GLONASS receiver to provide highly accurate positioning data. It
-                supports update rates from 10 Hz up to 50 Hz across three module options. Each
-                package includes a GPS/GNSS antenna and a USB cable for effortless setup and
-                operation.
-              </p>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('shop', { shopFamily: 'bps' })}
-                  className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#f37421] hover:bg-[#dc6314] cursor-pointer"
-                >
-                  Shop now
-                </button>
-                <a
-                  href={DOWNLOAD_ITEMS.find((d) => d.id === 'bps-datasheet')?.href ?? '#'}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-2.5 rounded-lg text-sm font-medium text-[#111315] border border-neutral-300 hover:border-[#f37421] inline-flex items-center gap-2"
-                >
-                  BPS Datasheet (PDF)
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-              <div className="sm:col-span-7 rounded-2xl overflow-hidden border border-neutral-200">
-                <SmartImage
-                  src={DYNADAQ_IMAGES.prodBps}
-                  alt="DynaDAQ BPS - Basic Performance System"
-                  className="w-full aspect-[4/3] object-cover"
-                />
-              </div>
-              <div className="sm:col-span-5 rounded-2xl border border-neutral-200 bg-[#FAFAFA] p-5 flex items-center justify-center">
-                <SmartImage
-                  src={DYNADAQ_IMAGES.bpsStudioUnit}
-                  alt="DynaDAQ BPS hardware module"
-                  className="w-full max-w-[210px] h-auto object-contain mix-blend-multiply"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Features & 10 Applications */}
-          <div className="grid lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-5 space-y-6">
-              <div className="border border-neutral-200 rounded-xl p-6 bg-[#FAFAFA] space-y-4">
-                <h2 className="font-display text-base font-semibold text-[#111315]">Features</h2>
-                <ul className="space-y-2.5 text-sm text-neutral-700">
-                  {[
-                    'Accurate GPS/GLONASS/Galileo data logging (10 Hz / 25 Hz / 50 Hz)',
-                    'Real-time distance, velocity, heading, altitude, and positioning',
-                    'External GPS/GNSS antenna and USB cable included',
-                    'Full integration with DynaDAQ One desktop and Android software',
-                  ].map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#f37421] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border border-neutral-200 rounded-xl overflow-hidden">
-                <div className="px-5 py-3.5 bg-[#FAFAFA] border-b border-neutral-200 font-display text-sm font-semibold">
-                  Shared Hardware Specifications
-                </div>
-                <div className="divide-y divide-neutral-200 text-xs sm:text-sm">
-                  {[
-                    ['Heading Accuracy', '0.3 Degrees'],
-                    ['Operating Temperature', '-40 °C to +85 °C'],
-                    ['Maximum Velocity', '500 m/s'],
-                    ['Interface & Power', 'USB · USB Powered'],
-                    ['Supported Systems', 'GPS, GLONASS, Galileo'],
-                    ['Dimensions', '92.71 × 64.2 × 21.66 mm'],
-                    ['Weight (without cable)', '132 g'],
-                  ].map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-5 gap-3 px-5 py-3">
-                      <span className="col-span-2 text-neutral-500">{k}</span>
-                      <span className="col-span-3 tabular-nums text-right text-[#111315]">{v}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-6">
-              <div className="border border-neutral-200 rounded-xl overflow-hidden">
-                <div className="px-5 py-3.5 bg-[#FAFAFA] border-b border-neutral-200 font-display text-sm font-semibold">
-                  BPS-10 vs BPS-25 vs BPS-50 Comparison
-                </div>
-                <div className="divide-y divide-neutral-200 text-xs sm:text-sm">
-                  <div className="grid grid-cols-4 gap-3 px-5 py-2.5 bg-white text-xs font-semibold text-neutral-600">
-                    <span>Parameter</span>
-                    <span className="text-right">BPS-10</span>
-                    <span className="text-right">BPS-25</span>
-                    <span className="text-right text-[#f37421]">BPS-50</span>
-                  </div>
-                  {[
-                    ['Update Rate', '10 Hz', '25 Hz', '50 Hz'],
-                    ['Velocity Accuracy (RMS)', '0.05 m/s', '0.05 m/s', '0.08 m/s'],
-                    ['Horizontal Accuracy', '2.0 m', '2.0 m', '1.7 m'],
-                    ['Cold Start', '26 sec.', '26 sec.', '25 sec.'],
-                  ].map(([k, v1, v2, v3]) => (
-                    <div key={k} className="grid grid-cols-4 gap-3 px-5 py-3 tabular-nums">
-                      <span className="text-neutral-500 font-medium">{k}</span>
-                      <span className="text-right text-[#111315]">{v1}</span>
-                      <span className="text-right text-[#111315]">{v2}</span>
-                      <span className="text-right font-semibold text-[#111315]">{v3}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="border border-neutral-200 rounded-xl p-6 bg-[#FAFAFA] space-y-4">
-                <h2 className="font-display text-base font-semibold text-[#111315]">
-                  Applications
-                </h2>
-                <div className="grid sm:grid-cols-2 gap-2.5 text-sm text-neutral-700">
-                  {[
-                    'Vehicle tracking and fleet management',
-                    'ADAS and autonomous driving applications',
-                    'Mobile mapping and GIS data collection',
-                    'Industrial asset tracking and IoT solutions',
-                    'Timing and synchronization systems',
-                    'UAV / Drone navigation',
-                    'Sports and outdoor tracking devices',
-                    'Structural health & geophysical research',
-                    'Automotive & high-dynamic test measurements',
-                    'Environmental Testing',
-                  ].map((app) => (
-                    <div key={app} className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#f37421] shrink-0 mt-0.5" />
-                      <span>{app}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
+      <HardwareProductPage family="bps" onCompare={() => onNavigate('compare-bps')}
+        onOverview={(id) => openProductSection('product-bps', id)} onSpecifications={() => onNavigate('specifications-bps')}
+        view={page === 'compare-bps' ? 'compare' : page === 'specifications-bps' ? 'specifications' : 'overview'}>
           {/* Available Models */}
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-4">
@@ -594,7 +210,7 @@ export function SubPages({
                   Order Online
                 </p>
                 <h2 className="font-display text-2xl font-semibold text-[#111315] mt-1">
-                  Available BPS & VPS Models
+                  Available BPS Models
                 </h2>
               </div>
               <button
@@ -602,7 +218,7 @@ export function SubPages({
                 onClick={() => onNavigate('shop', { shopFamily: 'bps' })}
                 className="text-sm font-semibold text-[#f37421] hover:text-[#dc6314] inline-flex items-center gap-1.5 cursor-pointer"
               >
-                Open BPS / VPS Shop
+                Open BPS Shop
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -648,36 +264,17 @@ export function SubPages({
               ))}
             </div>
           </div>
-        </div>
-      </section>
+      </HardwareProductPage>
     );
   }
 
-  if (page === 'product-vdl') {
+
+  if (page === 'product-vdl' || page === 'specifications-vdl') {
     const vdlModel = PRODUCTS.find((p) => p.id === 'vdl') ?? PRODUCTS[0];
     return (
-      <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {/* Hero */}
-          <div className="grid lg:grid-cols-12 gap-10 items-center border-b border-neutral-200 pb-12">
-            <div className="lg:col-span-6 space-y-4">
-              <p className="text-sm text-[#f37421] font-semibold">
-                Product Family
-              </p>
-              <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
-                VDL - Vehicle Data Logger
-              </h1>
-              <p className="text-base font-medium text-[#111315]">
-                VDL combines CAN bus data, GPS tracking, and precision accelerometer recording in
-                one powerful device.
-              </p>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                The VDL module is a compact and advanced data logging device developed for collecting
-                and recording vehicle telemetry. Featuring a 25 Hz GPS data output, two independent
-                CAN / CAN FD channels, configurable CAN ID filtering, and an integrated 3-axis MEMS
-                accelerometer (±8 g), it simultaneously records vehicle dynamics and bus
-                communication onto removable SD card storage for offline analysis.
-              </p>
+      <HardwareProductPage family="vdl"
+        onOverview={(id) => openProductSection('product-vdl', id)} onSpecifications={() => onNavigate('specifications-vdl')}
+        view={page === 'specifications-vdl' ? 'specifications' : 'overview'}>
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
                   type="button"
@@ -691,107 +288,13 @@ export function SubPages({
                   onClick={() => onSelectProduct(vdlModel)}
                   className="px-5 py-2.5 rounded-lg text-sm font-medium text-[#111315] border border-neutral-300 hover:border-[#f37421] cursor-pointer"
                 >
-                  View Full Specs
+                  Product details
                 </button>
               </div>
-            </div>
-
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-              <div className="sm:col-span-7 rounded-2xl overflow-hidden border border-neutral-200">
-                <SmartImage
-                  src={DYNADAQ_IMAGES.prodVdl}
-                  alt="DynaDAQ VDL - Vehicle Data Logger"
-                  className="w-full aspect-[4/3] object-cover"
-                />
-              </div>
-              <div className="sm:col-span-5 rounded-2xl overflow-hidden border border-neutral-200 bg-[#FAFAFA]">
-                <SmartImage
-                  src={DYNADAQ_IMAGES.vdlStudioUnit}
-                  alt="DynaDAQ VDL hardware unit"
-                  className="w-full aspect-[4/3] object-cover"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Features, Applications & Full 16-Row Spec Table */}
-          <div className="grid lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 border border-neutral-200 rounded-xl overflow-hidden">
-              <div className="px-5 py-3.5 bg-[#FAFAFA] border-b border-neutral-200 font-display text-sm font-semibold">
-                VDL Technical Specifications
-              </div>
-              <div className="divide-y divide-neutral-200 text-xs sm:text-sm">
-                {[
-                  ['GPS Update Rate', '25 Hz'],
-                  ['GPS Output Protocol', 'NMEA'],
-                  ['CAN Channels', '2 (CAN1, CAN2)'],
-                  ['Supported CAN Protocols', 'CAN 2.0 / CAN FD'],
-                  ['Maximum CAN Bit Rate', '1 Mbit/s (1000 kbit/s)'],
-                  ['Maximum CAN FD Data Rate', '2 Mbit/s (2000 kbit/s)'],
-                  ['CAN Message Filtering', 'Configurable CAN ID Filtering'],
-                  ['CAN ID Range Filtering', 'Supported'],
-                  ['Accelerometer', '3-Axis MEMS (X, Y, Z)'],
-                  ['Accelerometer Range', '±8 g'],
-                  ['Accelerometer Resolution', '12-bit (Full Resolution Mode)'],
-                  ['Accelerometer Sensitivity', '3.9 mg/LSB (Typical)'],
-                  ['Data Logging', 'GPS, CAN, CAN FD, Accelerometer'],
-                  ['Storage Type', 'Removable SD Card'],
-                  ['Data Analysis', 'Offline Analysis via SD Card'],
-                ].map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-5 gap-3 px-5 py-3">
-                    <span className="col-span-2 text-neutral-500 font-medium">{k}</span>
-                    <span className="col-span-3 tabular-nums text-right text-[#111315]">{v}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 space-y-6">
-              <div className="border border-neutral-200 rounded-xl p-6 bg-[#FAFAFA] space-y-4">
-                <h2 className="font-display text-base font-semibold text-[#111315]">Features</h2>
-                <ul className="space-y-2.5 text-sm text-neutral-700">
-                  {[
-                    '25 Hz GPS Data Output (NMEA)',
-                    '2 independent CAN / CAN FD channels',
-                    'CAN speeds up to 1 Mbit/s · CAN FD up to 2 Mbit/s',
-                    'Configurable CAN ID & ID range filtering',
-                    'Built-in 3-axis accelerometer (±8 g, 12-bit)',
-                    'Simultaneous GPS, CAN/CAN FD & acceleration logging',
-                    'Removable SD card storage for field campaigns',
-                  ].map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#f37421] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="border border-neutral-200 rounded-xl p-6 bg-[#FAFAFA] space-y-4">
-                <h2 className="font-display text-base font-semibold text-[#111315]">
-                  Applications
-                </h2>
-                <ul className="space-y-2.5 text-sm text-neutral-700">
-                  {[
-                    'Automotive testing and validation',
-                    'Vehicle dynamics analysis',
-                    'Vehicle performance analysis',
-                    'Automotive R&D applications',
-                    'Field data acquisition and analysis',
-                  ].map((app) => (
-                    <li key={app} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-[#f37421] shrink-0 mt-0.5" />
-                      <span>{app}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      </HardwareProductPage>
     );
   }
+
 
   if (page === 'applications') {
     const activeApp = selectedAppId
@@ -1043,7 +546,6 @@ export function SubPages({
                   { id: 'all', label: 'All' },
                   { id: 'vr', label: 'VR' },
                   { id: 'bps', label: 'BPS' },
-                  { id: 'vps', label: 'VPS' },
                   { id: 'vdl', label: 'VDL' },
                 ] as const
               ).map((tab) => (

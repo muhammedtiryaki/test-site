@@ -4,6 +4,11 @@ export type PageId =
   | 'product-vr'
   | 'product-bps'
   | 'product-vdl'
+  | 'specifications-vr'
+  | 'specifications-bps'
+  | 'specifications-vdl'
+  | 'compare-vr'
+  | 'compare-bps'
   | 'software'
   | 'applications'
   | 'shop'
@@ -14,14 +19,19 @@ export type PageId =
   | 'news'
   | 'contact';
 
-export type ProductFamily = 'all' | 'vr' | 'bps' | 'vps' | 'vdl';
+export type ProductFamily = 'all' | 'vr' | 'bps' | 'vdl';
 
 export interface HeroSlide {
   id: string;
   image: string;
   alt: string;
+  eyebrow: string;
   title: string;
+  description: string;
+  features?: string[];
+  cta: string;
   targetPage: PageId;
+  shopFamily?: ProductFamily;
 }
 
 export interface ProductFamilyCard {
@@ -73,16 +83,15 @@ export interface NewsArticle {
 const mediaUrl = (filename: string) => `${import.meta.env.BASE_URL}dynadaq/${filename}`;
 
 export const DYNADAQ_IMAGES = {
-  heroStandalone: mediaUrl('hero-standalone.png'),
-  heroVrFamily: mediaUrl('hero-vr-family.png'),
+  heroStandalone: mediaUrl('hero-device-lineup-v2.jpg'),
+  heroVrFamily: mediaUrl('vr-family-catalog-transparent.webp'),
   softwareDesk: mediaUrl('software-desk.png'),
-  prodVr: mediaUrl('prod-vr.jpg'),
-  prodBps: mediaUrl('prod-bps.jpg'),
-  prodVdl: mediaUrl('prod-vdl.jpg'),
-  shopVr: mediaUrl('shop-vr.jpg'),
-  shopBps: mediaUrl('shop-bps.jpg'),
-  shopVps: mediaUrl('shop-vps.png'),
-  shopVdl: mediaUrl('shop-vdl.jpg'),
+  prodVr: mediaUrl('prod-vr-transparent.webp'),
+  signatureProductVr: mediaUrl('vr-signature-catalog.webp'),
+  prodBps: mediaUrl('prod-bps-transparent.webp'),
+  prodVdl: mediaUrl('prod-vdl-transparent.webp'),
+  shopBps: mediaUrl('shop-bps-transparent.webp'),
+  shopVdl: mediaUrl('shop-vdl-transparent.webp'),
   appVibration: mediaUrl('app-vibration.jpg'),
   appShock: mediaUrl('app-shock.png'),
   appTransport: mediaUrl('app-transport.png'),
@@ -91,17 +100,14 @@ export const DYNADAQ_IMAGES = {
   appMl: mediaUrl('app-ml.jpg'),
   videoThumb: mediaUrl('video-thumb.jpg'),
   showcaseVideo: mediaUrl('showcase-video.mp4'),
-  showcaseBanner: mediaUrl('showcase-banner.png'),
-  signatureVr: mediaUrl('signature-vr.jpg'),
-  quoteBg: mediaUrl('quote-bg.jpg'),
+  vrCapabilities: mediaUrl('vr-in-hand-catalog.webp'),
   news1: mediaUrl('news-1.jpg'),
   news2: mediaUrl('news-2.png'),
   paymentCards: mediaUrl('payment-cards.webp'),
   isoCertificate: mediaUrl('iso-9001-certificate.png'),
-  vrStudioUnit: mediaUrl('vr-studio-unit.png'),
-  vrTechDrawing: mediaUrl('vr-tech-drawing.png'),
-  bpsStudioUnit: mediaUrl('bps-studio-unit.png'),
-  vdlStudioUnit: mediaUrl('vdl-studio-unit.jpg'),
+  vrStudioUnit: mediaUrl('vr-studio-unit-transparent.webp'),
+  bpsStudioUnit: mediaUrl('bps-studio-unit-transparent.webp'),
+  vdlStudioUnit: mediaUrl('vdl-studio-unit-transparent.webp'),
   oneAnalyzeFft1: mediaUrl('one-analyze-fft-1.png'),
   oneSetupDevice: mediaUrl('one-setup-device.png'),
   oneSetupTrigger: mediaUrl('one-setup-trigger.png'),
@@ -120,20 +126,43 @@ export const DYNADAQ_IMAGES = {
   oneAnalyzeFilteredLight: mediaUrl('one-analyze-filtered-light.png'),
 };
 
+export const VR_CAPABILITIES = [
+  {
+    title: 'Data Acquisition',
+    description: 'DynaDAQ captures high-precision vibration and motion data with reliable sensors, ensuring accurate measurements for every test scenario.',
+  },
+  {
+    title: 'Data Logger',
+    description: 'The device automatically records all collected data with efficient, adaptive logging modes, providing a seamless and hands-off workflow.',
+  },
+  {
+    title: 'Easy Analyze',
+    description: 'Recorded data is quickly transformed into clear charts and actionable insights through an intuitive analysis interface designed for engineers.',
+  },
+];
+
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'standalone',
     image: DYNADAQ_IMAGES.heroStandalone,
-    alt: 'Measure Every Moment of Motion — Standalone data logging solutions for vibration, shock and motion measurement',
+    alt: 'DynaDAQ VR, BPS and VDL devices beside their carrying case',
+    eyebrow: 'Vibration · Shock · Motion',
     title: 'Measure Every Moment of Motion',
+    description: 'Standalone data logging solutions for vibration, shock and motion measurement.',
+    cta: 'Explore Products',
     targetPage: 'products',
   },
   {
     id: 'vr-family',
     image: DYNADAQ_IMAGES.heroVrFamily,
-    alt: 'DynaDAQ VR Vibration Recorder Family',
+    alt: 'Two DynaDAQ VR recorders shown from the front and USB sides',
+    eyebrow: 'DynaDAQ VR Series',
     title: 'Vibration Recorder Family',
+    description: 'Standalone data logging for vibration and speed, with capacitive and piezoelectric accelerometers for low- and high-frequency applications.',
+    features: ['3-axis accelerometer', 'Up to 2,000 g', '16 or 32 GB storage', '800 or 1,600 mAh battery'],
+    cta: 'Shop VR Models',
     targetPage: 'shop',
+    shopFamily: 'vr',
   },
 ];
 
@@ -172,25 +201,25 @@ export const PRODUCTS: ProductItem[] = [
     familyLabel: 'VR - Vibration Recorder',
     name: 'VR1DA',
     tagline:
-      'Digital Capacitive (DC) 20-bit triaxial vibration recorder with IMU, 16 GB internal memory, and 800 mAh battery.',
+      'Digital capacitive ±10 g triaxial vibration recorder with 16 GB storage and an 800 mAh battery.',
     priceEur: 1750,
-    image: DYNADAQ_IMAGES.shopVr,
+    image: DYNADAQ_IMAGES.prodVr,
     highlights: [
-      'Sample Rate: up to 4,000 Hz (DC) · 100 Hz (IMU)',
-      'Measurement Range: ±10–40 g (DC) · ±16 g (IMU)',
+      'Sample Rate: up to 4,000 Hz',
+      'Measurement Range: ±10 g',
       '16 GB storage · 800 mAh battery · 48 × 48 × 22 mm',
     ],
     specs: [
-      { label: 'Sensor Type', value: 'Digital Capacitive (DC) 20-bit + IMU' },
-      { label: 'Sample Rate', value: 'Up to 4,000 Hz (DC) · 100 Hz (IMU)' },
-      { label: 'Measurement Range', value: '±10–40 g (DC) · ±16 g (IMU)' },
+      { label: 'Sensor Type', value: 'Digital Capacitive (20-bit)' },
+      { label: 'Sample Rate', value: 'Up to 4,000 Hz' },
+      { label: 'Measurement Range', value: '±10 g' },
       { label: 'Frequency Range (3 dB)', value: 'Up to 950 Hz (DC)' },
       { label: 'Housing Material', value: 'Aluminum / Stainless Steel · IP20' },
       { label: 'Dimensions', value: '48 × 48 × 22 mm' },
       { label: 'Battery & Storage', value: '800 mAh · 16 GB' },
     ],
     recordingNote:
-      'Continuous Recording Mode: up to 100 days at 15 Hz. Intelligent trigger recording pauses during inactivity and resumes when motion is detected.',
+      'The hardware guide lists up to 30 hours at 125 Hz or 24 hours at 4,000 Hz on a fully charged 800 mAh battery at approximately 25 °C.',
   },
   {
     id: 'vr1dd',
@@ -201,7 +230,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline:
       'Digital Capacitive ±40 g triaxial vibration and shock logger, 4.0 kHz max sample rate, 16 GB storage, 800 mAh battery.',
     priceEur: 1750,
-    image: DYNADAQ_IMAGES.shopVr,
+    image: DYNADAQ_IMAGES.prodVr,
     highlights: [
       'Sensor Type: Digital Capacitive ±40 g',
       'Max Sample Rate: 4.0 kHz · 16 GB internal memory',
@@ -223,21 +252,21 @@ export const PRODUCTS: ProductItem[] = [
     familyLabel: 'VR - Vibration Recorder',
     name: 'VR2DA',
     tagline:
-      'Extended 1,600 mAh battery and 32 GB internal storage triaxial DC vibration and shock data logger.',
+      'Digital capacitive ±10 g vibration and shock recorder with 16 GB storage and a 1,600 mAh battery.',
     priceEur: 2250,
-    image: DYNADAQ_IMAGES.shopVr,
+    image: DYNADAQ_IMAGES.prodVr,
     highlights: [
       'Sample Rate: up to 4,000 Hz (DC)',
       'Frequency Range (3 dB): up to 950 Hz',
-      '32 GB storage · 1,600 mAh battery · IP20',
+      '16 GB storage · 1,600 mAh battery · IP20',
     ],
     specs: [
-      { label: 'Sensor Type', value: 'Digital Capacitive (DC) 20-bit + IMU' },
-      { label: 'Sample Rate', value: 'Up to 4,000 Hz (DC) · 100 Hz (IMU)' },
-      { label: 'Measurement Range', value: '±10–40 g (DC) · ±16 g (IMU)' },
+      { label: 'Sensor Type', value: 'Digital Capacitive (20-bit)' },
+      { label: 'Sample Rate', value: 'Up to 4,000 Hz' },
+      { label: 'Measurement Range', value: '±10 g' },
       { label: 'Frequency Range (3 dB)', value: 'Up to 950 Hz (DC)' },
-      { label: 'Dimensions & Protection', value: '48 × 48 × 22 mm · IP20' },
-      { label: 'Battery & Storage', value: '1,600 mAh · 32 GB' },
+      { label: 'Dimensions & Protection', value: '48 × 48 × 30 mm · IP20' },
+      { label: 'Battery & Storage', value: '1,600 mAh · 16 GB' },
     ],
   },
   {
@@ -247,19 +276,19 @@ export const PRODUCTS: ProductItem[] = [
     familyLabel: 'VR - Vibration Recorder',
     name: 'VR2DD',
     tagline:
-      'Extended endurance Digital Capacitive ±40 g recorder with 32 GB memory and 1,600 mAh battery.',
+      'Extended endurance Digital Capacitive ±40 g recorder with 16 GB memory and 1,600 mAh battery.',
     priceEur: 2250,
-    image: DYNADAQ_IMAGES.shopVr,
+    image: DYNADAQ_IMAGES.prodVr,
     highlights: [
       'Digital Capacitive ±40 g · 4.0 kHz max sample rate',
-      '32 GB internal memory · 1,600 mAh battery',
+      '16 GB internal memory · 1,600 mAh battery',
       'Trigger mode + single-button operation',
     ],
     specs: [
       { label: 'Sensor Type', value: 'Digital Capacitive' },
       { label: 'Range', value: '±40 g' },
       { label: 'Max. Sample Rate', value: '4.0 kHz' },
-      { label: 'Storage', value: '32 GB' },
+      { label: 'Storage', value: '16 GB' },
       { label: 'Battery Capacity', value: '1,600 mAh' },
     ],
   },
@@ -270,18 +299,18 @@ export const PRODUCTS: ProductItem[] = [
     familyLabel: 'VR - Vibration Recorder',
     name: 'VR3AM',
     tagline:
-      'Dual Digital Capacitive + Piezoelectric (±50 g) high-frequency recorder, 20 kHz sampling, 32 GB, 800 mAh.',
+      'Dual-sensor recorder with ±10 g digital capacitive and ±50 g piezoelectric channels, 32 GB storage, and an 800 mAh battery.',
     priceEur: 2250,
-    image: DYNADAQ_IMAGES.shopVr,
+    image: DYNADAQ_IMAGES.prodVr,
     highlights: [
       'Sensor Type: Digital Capacitive + Piezoelectric',
-      'Range: ±50 g · Max Sample Rate: 20 kHz',
+      'Range: ±10 g (digital) / ±50 g (piezoelectric)',
       '32 GB storage · 800 mAh battery (VR3AN ±100 g available)',
     ],
     specs: [
       { label: 'Sensor Type', value: 'Digital Capacitive + Piezoelectric' },
-      { label: 'Range', value: '±50 g (VR3AN/VR3AV: ±100 g)' },
-      { label: 'Max. Sample Rate', value: '20 kHz' },
+      { label: 'Range', value: '±10 g (digital) / ±50 g (piezoelectric)' },
+      { label: 'Max. Sample Rate', value: '4 kHz (digital) / 20 kHz (piezoelectric)' },
       { label: 'Storage', value: '32 GB' },
       { label: 'Battery Capacity', value: '800 mAh' },
     ],
@@ -293,18 +322,18 @@ export const PRODUCTS: ProductItem[] = [
     familyLabel: 'VR - Vibration Recorder',
     name: 'VR4AM',
     tagline:
-      'Digital Capacitive + Piezoelectric IEPE high-frequency recorder up to 20 kHz, 32 GB storage, 1,600 mAh battery.',
+      'Dual-sensor recorder with ±10 g digital capacitive and ±50 g piezoelectric channels, 32 GB storage, and a 1,600 mAh battery.',
     priceEur: 2750,
-    image: DYNADAQ_IMAGES.shopVr,
+    image: DYNADAQ_IMAGES.prodVr,
     highlights: [
       'Sensor Type: Digital Capacitive + Piezoelectric',
-      'Max Sample Rate: 20 kHz · Up to ±2,000 g IEPE series',
+      'Range: ±10 g (digital) / ±50 g (piezoelectric)',
       '32 GB storage · 1,600 mAh battery (VR4AN/AU/AV variants)',
     ],
     specs: [
       { label: 'Sensor Type', value: 'Digital Capacitive + Piezoelectric (IEPE)' },
-      { label: 'Range', value: '±50 g to ±2,000 g (variant dependent)' },
-      { label: 'Max. Sample Rate', value: '20 kHz' },
+      { label: 'Range', value: '±10 g (digital) / ±50 g (piezoelectric)' },
+      { label: 'Max. Sample Rate', value: '4 kHz (digital) / 20 kHz (piezoelectric)' },
       { label: 'Frequency Range (3 dB)', value: 'Up to 5,000 Hz (Piezo)' },
       { label: 'Storage & Battery', value: '32 GB · 1,600 mAh' },
     ],
@@ -382,70 +411,6 @@ export const PRODUCTS: ProductItem[] = [
     ],
   },
   {
-    id: 'vps-50',
-    code: 'VPS-50',
-    family: 'vps',
-    familyLabel: 'VPS - Vehicle Performance System',
-    name: 'VPS-50',
-    tagline:
-      'GNSS-based measurement device that accurately records the speed, position, and acceleration of vehicles or moving systems at 50 Hz.',
-    priceEur: 1540,
-    image: DYNADAQ_IMAGES.shopVps,
-    highlights: [
-      'Data Update Rate: 50 Hz + Built-in Accelerometer',
-      'CAN Output, PPS Output & Analog Voltage Output',
-      'USB Powered or 12 V Vehicle Power Supply (banana connectors)',
-    ],
-    specs: [
-      { label: 'Data Update Rate', value: '50 Hz' },
-      { label: 'Built-in Accelerometer', value: 'Real-time triaxial acceleration' },
-      { label: 'Outputs', value: 'CAN · PPS (Pulse Per Second) · Analog Speed Voltage' },
-      { label: 'Power Supply', value: 'USB or 12 V Vehicle Power' },
-    ],
-  },
-  {
-    id: 'vps-25',
-    code: 'VPS-25',
-    family: 'vps',
-    familyLabel: 'VPS - Vehicle Performance System',
-    name: 'VPS-25',
-    tagline:
-      '25 Hz GNSS-based measurement device with built-in accelerometer, CAN, PPS, and analog speed output.',
-    priceEur: 1210,
-    image: DYNADAQ_IMAGES.shopVps,
-    highlights: [
-      'Data Update Rate: 25 Hz + Built-in Accelerometer',
-      'CAN, PPS & Analog Speed Output',
-      'USB or 12 V Vehicle Power Supply',
-    ],
-    specs: [
-      { label: 'Data Update Rate', value: '25 Hz' },
-      { label: 'Outputs', value: 'CAN · PPS · Analog Output' },
-      { label: 'Power Supply', value: 'USB or 12 V Vehicle Power' },
-    ],
-  },
-  {
-    id: 'vps-10',
-    code: 'VPS-10',
-    family: 'vps',
-    familyLabel: 'VPS - Vehicle Performance System',
-    name: 'VPS-10',
-    tagline:
-      '10 Hz GNSS-based measurement device with built-in accelerometer, CAN, PPS, and analog speed output.',
-    priceEur: 935,
-    image: DYNADAQ_IMAGES.shopVps,
-    highlights: [
-      'Data Update Rate: 10 Hz + Built-in Accelerometer',
-      'CAN, PPS & Analog Speed Output',
-      'USB or 12 V Vehicle Power Supply',
-    ],
-    specs: [
-      { label: 'Data Update Rate', value: '10 Hz' },
-      { label: 'Outputs', value: 'CAN · PPS · Analog Output' },
-      { label: 'Power Supply', value: 'USB or 12 V Vehicle Power' },
-    ],
-  },
-  {
     id: 'vdl',
     code: 'VDL',
     family: 'vdl',
@@ -520,7 +485,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'The rugged aluminum/stainless-steel enclosure provides enhanced protection in challenging conditions, while its wide operating temperature range ensures consistent, dependable operation during demanding field work and environmental qualification processes.',
     ],
     image: DYNADAQ_IMAGES.appEnvironmental,
-    relatedProductIds: ['vr1da', 'vr2da', 'vps-50', 'bps-50'],
+    relatedProductIds: ['vr1da', 'vr2da', 'bps-50'],
   },
   {
     id: 'machine-health',
@@ -532,7 +497,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'An effective solution for monitoring rotating machines, civil structures, and mechanical systems.',
     ],
     image: DYNADAQ_IMAGES.appMachineHealth,
-    relatedProductIds: ['vr1da', 'vr1dd', 'vr2da', 'vps-50'],
+    relatedProductIds: ['vr1da', 'vr1dd', 'vr2da'],
   },
   {
     id: 'machine-learning',
@@ -544,7 +509,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'This makes DynaDAQ a valuable data source for engineers and researchers developing intelligent monitoring, anomaly detection, and performance assessment systems.',
     ],
     image: DYNADAQ_IMAGES.appMl,
-    relatedProductIds: ['vr1da', 'vr1dd', 'vr2da', 'vps-50'],
+    relatedProductIds: ['vr1da', 'vr1dd', 'vr2da'],
   },
 ];
 
@@ -609,9 +574,17 @@ export const DOWNLOAD_ITEMS = [
   {
     id: 'vr-datasheet',
     category: 'Manuals & Datasheet',
-    title: 'VR Manuals & Datasheet',
+    title: 'VR Datasheet',
     description: 'Full technical specifications, recording durations, and mechanical drawings for DynaDAQ VR.',
     href: 'https://cdn.shopify.com/s/files/1/0616/7255/4551/files/VR_Datasheet.pdf?v=1786608923',
+    actionLabel: 'Open PDF',
+  },
+  {
+    id: 'vr-user-guide',
+    category: 'Manuals & Datasheet',
+    title: 'VR User Guide',
+    description: 'Hardware setup, charging, recording, data transfer, and physical specifications for DynaDAQ VR.',
+    href: mediaUrl('DynaDAQ-VR-User-Guide.pdf'),
     actionLabel: 'Open PDF',
   },
   {

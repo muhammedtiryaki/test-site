@@ -1,0 +1,100 @@
+import type { ReactNode } from 'react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { SmartImage } from './SmartImage';
+
+export const productPageWidth = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8';
+export const productPageAction = 'inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm font-semibold hover:border-[#f37421]';
+export const productSectionHeading = 'text-2xl font-semibold tracking-tight md:text-[28px]';
+export const productSectionBlock = 'scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9';
+export const productOverviewBlock = 'mt-7 grid gap-5 border-t border-neutral-200 pt-7 lg:gap-10';
+
+export type ProductView = 'overview' | 'specifications' | 'compare';
+
+export function productSectionLinks(
+  sections: ReadonlyArray<readonly [string, string]>,
+  view: ProductView,
+  openOverview: (sectionId: string) => void,
+) {
+  return sections.map(([id, label]) => [id, label, view === 'overview' ? undefined : () => openOverview(id)] as const);
+}
+
+interface ProductPageLayoutProps {
+  title: string;
+  subtitle: string;
+  onBack?: () => void;
+  navigationLabel: string;
+  sections: ReadonlyArray<readonly [string, string, (() => void)?]>;
+  currentSection?: string;
+  documents?: ReadonlyArray<{ label: string; url?: string; targetId?: string; action?: () => void }>;
+  children: ReactNode;
+}
+
+const itemClass = 'w-full rounded px-2 py-2 text-left text-sm text-neutral-700 hover:bg-neutral-100 hover:text-[#111315] focus-visible:outline-[#f37421]';
+
+export function jumpToSection(id: string) {
+  const section = document.getElementById(id);
+  section?.focus({ preventScroll: true });
+  section?.scrollIntoView({ block: 'start' });
+}
+
+export function ProductPageLayout({ title, subtitle, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
+  return (
+    <div className="bg-white">
+      <header className="border-b border-neutral-200 bg-[#F7F7F7]">
+        <div className={productPageWidth + ' py-7 sm:py-9'}>
+          {onBack && (
+            <button type="button" onClick={onBack} className="mb-4 inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-[#111315]">
+              <ArrowLeft className="size-4 text-[#f37421]" /> All products
+            </button>
+          )}
+          <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">{title}</h1>
+          <p className="mt-2 text-sm text-neutral-600 sm:text-base">{subtitle}</p>
+        </div>
+      </header>
+      <div className={productPageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>
+        <aside className="min-w-0 self-start md:sticky md:top-24 md:max-h-[calc(100dvh-7rem)] md:overflow-y-auto">
+          <nav aria-label={navigationLabel} className="border-y border-neutral-200 py-3 md:border-y-0 md:border-r md:py-0 md:pr-5">
+            <ul className="grid grid-cols-2 gap-x-3 min-[560px]:grid-cols-3 md:grid-cols-1">
+              {sections.map(([id, label, action]) => (
+                <li key={id}>
+                  <button type="button" onClick={action ?? (() => jumpToSection(id))}
+                    aria-current={currentSection === id ? 'page' : undefined}
+                    className={itemClass + (currentSection === id ? ' bg-neutral-100 font-semibold text-[#111315]' : ' font-medium')}>
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {documents && documents.length > 0 && (
+              <ul className="mt-2 grid grid-cols-2 gap-x-3 border-t border-neutral-200 pt-2 min-[560px]:grid-cols-3 md:grid-cols-1">
+                {documents.map(({ label, url, targetId, action }) => (
+                  <li key={label}>
+                    {url ? (
+                      <a href={url} target="_blank" rel="noreferrer" className={itemClass + ' flex items-center gap-2'}>
+                        <span>{label}</span><ExternalLink className="size-3 shrink-0 text-[#f37421]" />
+                      </a>
+                    ) : action || targetId ? (
+                      <button type="button" onClick={action ?? (() => jumpToSection(targetId!))} className={itemClass}>{label}</button>
+                    ) : (
+                      <span aria-disabled="true" className="block px-2 py-2 text-sm text-neutral-500">{label}<span className="sr-only"> (unavailable)</span></span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </nav>
+        </aside>
+        <article className="min-w-0">{children}</article>
+      </div>
+    </div>
+  );
+}
+
+export function ProductOverviewIntro({ image, alt, children }: { image: string; alt: string; children: ReactNode }) {
+  return (
+    <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(7rem,26%)] sm:gap-6">
+      <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">{children}</div>
+      <SmartImage src={image} alt={alt} className="mx-auto h-36 w-full max-w-52 object-contain lg:h-44" />
+    </div>
+  );
+}

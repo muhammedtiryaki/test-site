@@ -1,10 +1,9 @@
-import { FormEvent, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
+import { FormEvent, useEffect, useState } from 'react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import {
   APPLICATION_AREAS,
   CONTACT_INFO,
   DYNADAQ_IMAGES,
-  HERO_SLIDES,
   NEWS_ARTICLES,
   NewsArticle,
   PageId,
@@ -12,17 +11,26 @@ import {
   ProductFamily,
   ProductItem,
   TRUSTED_LOGOS,
+  VR_CAPABILITIES,
 } from './data/dynadaqData';
 import { Navbar } from './components/Navbar';
+import { HeroCarousel } from './components/HeroCarousel';
 import { SmartImage } from './components/SmartImage';
+import { ProductFamilyPhoto } from './components/ProductFamilyPhoto';
 import { DynaDaqOneWorkbench } from './components/DynaDaqOneWorkbench';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer, CartEntry } from './components/CartDrawer';
 import { ArticleModal } from './components/ArticleModal';
 import { SubPages } from './components/SubPages';
 
+const productRoutes = [
+  'product-vr', 'product-bps', 'product-vdl', 'specifications-vr', 'specifications-bps',
+  'specifications-vdl', 'software', 'compare-vr', 'compare-bps',
+] as const;
+const getProductRoute = () => productRoutes.find((page) => page === window.location.hash.slice(1));
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>('home');
+  const [currentPage, setCurrentPage] = useState<PageId>(() => getProductRoute() ?? 'home');
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   const [shopFilter, setShopFilter] = useState<ProductFamily>('all');
   const [heroIndex, setHeroIndex] = useState(0);
@@ -35,8 +43,15 @@ export default function App() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'error' | 'sent'>('idle');
 
-  const activeSlide = HERO_SLIDES[heroIndex] ?? HERO_SLIDES[0];
   const totalCartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+
+  useEffect(() => {
+    const syncPage = () => {
+      setCurrentPage(getProductRoute() ?? window.history.state?.dynadaqPage ?? 'home');
+    };
+    window.addEventListener('popstate', syncPage);
+    return () => window.removeEventListener('popstate', syncPage);
+  }, []);
 
   const navigateTo = (
     page: PageId,
@@ -48,6 +63,12 @@ export default function App() {
       setSelectedAppId(options.appId);
     }
     if (options?.shopFamily) setShopFilter(options.shopFamily);
+    const url = new URL(window.location.href);
+    url.hash = productRoutes.some((route) => route === page) ? page : '';
+    if (url.href !== window.location.href) {
+      window.history.replaceState({ dynadaqPage: currentPage }, '');
+      window.history.pushState({ dynadaqPage: page }, '', url);
+    }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -139,67 +160,7 @@ export default function App() {
           />
         ) : (
           <>
-            {/* 1. HERO SLIDESHOW WITH MODERN ON-IMAGE CONTROLS (NO BOTTOM BAR) */}
-            <section className="bg-white border-b border-neutral-200">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
-                <div className="relative rounded-2xl overflow-hidden border border-neutral-200 bg-[#F7F7F8] group">
-                  <button
-                    type="button"
-                    onClick={() => navigateTo(activeSlide.targetPage)}
-                    aria-label={activeSlide.title}
-                    className="block w-full cursor-pointer"
-                  >
-                    <SmartImage
-                      src={activeSlide.image}
-                      alt={activeSlide.alt}
-                      className="w-full h-auto block object-contain"
-                    />
-                  </button>
-
-                  {/* Left / Right Modern Overlay Arrows */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setHeroIndex(
-                        (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-                      )
-                    }
-                    aria-label="Previous slide"
-                    className="absolute left-2.5 sm:left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 hover:bg-[#f37421] text-[#111315] hover:text-white shadow-md backdrop-blur-sm inline-flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length)}
-                    aria-label="Next slide"
-                    className="absolute right-2.5 sm:right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/85 hover:bg-[#f37421] text-[#111315] hover:text-white shadow-md backdrop-blur-sm inline-flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-
-                  {/* Modern On-Image Slide Indicators */}
-                  <div className="absolute inset-x-0 bottom-4 px-5 flex items-center justify-center pointer-events-none">
-                    <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/90 backdrop-blur-sm border border-neutral-200/80 shadow-sm">
-                      {HERO_SLIDES.map((slide, idx) => (
-                        <button
-                          key={slide.id}
-                          type="button"
-                          onClick={() => setHeroIndex(idx)}
-                          aria-label={`Slide ${idx + 1}: ${slide.title}`}
-                          className={`h-2 rounded-full transition-all cursor-pointer ${
-                            idx === heroIndex
-                              ? 'w-7 bg-[#f37421]'
-                              : 'w-2.5 bg-neutral-300 hover:bg-neutral-500'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
+            <HeroCarousel activeIndex={heroIndex} onSelect={setHeroIndex} onNavigate={navigateTo} />
 
             {/* 2. SOFTWARE: DYNADAQ ONE */}
             <DynaDaqOneWorkbench onNavigate={navigateTo} />
@@ -238,11 +199,7 @@ export default function App() {
                           onClick={() => navigateTo(family.targetPage)}
                           className="block w-full aspect-[4/3] bg-white overflow-hidden cursor-pointer border-b border-neutral-200"
                         >
-                          <SmartImage
-                            src={family.image}
-                            alt={family.title}
-                            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
-                          />
+                          <ProductFamilyPhoto family={family} />
                         </button>
 
                         <div className="p-6 space-y-3">
@@ -350,9 +307,9 @@ export default function App() {
                   <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center px-6 sm:px-10 lg:px-14 py-12 lg:py-16">
                     <div className="lg:col-span-5 flex items-center justify-center">
                       <SmartImage
-                        src={DYNADAQ_IMAGES.showcaseBanner}
+                        src={DYNADAQ_IMAGES.signatureProductVr}
                         alt="DynaDAQ VR compact triaxial vibration recorder"
-                        className="w-full max-w-[280px] sm:max-w-[320px] h-auto object-contain mix-blend-multiply drop-shadow-sm"
+                        className="w-full max-w-[280px] sm:max-w-[320px] h-auto object-contain drop-shadow-sm"
                       />
                     </div>
 
@@ -381,81 +338,48 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Data Acquisition / Data Logger / Easy Analyze Visual Banner */}
-                <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-white">
+                <section
+                  aria-label="DynaDAQ VR capabilities"
+                  className="relative isolate overflow-hidden rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 lg:px-8 lg:py-12 xl:px-12"
+                >
                   <SmartImage
-                    src={DYNADAQ_IMAGES.signatureVr}
-                    alt="Data Acquisition, Data Logger, and Easy Analyze — DynaDAQ VR"
-                    className="w-full h-auto block object-contain"
+                    src={DYNADAQ_IMAGES.vrCapabilities}
+                    alt="Hand holding a black DynaDAQ VR recorder"
+                    className="mx-auto block h-[clamp(12rem,38vw,18rem)] w-auto max-w-full object-contain object-bottom lg:pointer-events-none lg:absolute lg:inset-y-0 lg:left-[26%] lg:z-10 lg:m-0 lg:h-full lg:w-[26%]"
                   />
-                </div>
-              </div>
-            </section>
-
-            {/* 6. QUOTE BANNER & THEY TRUST US */}
-            <section className="relative bg-neutral-900 text-white border-b border-neutral-200 overflow-hidden">
-              <div className="absolute inset-0">
-                <SmartImage
-                  src={DYNADAQ_IMAGES.quoteBg}
-                  alt=""
-                  className="w-full h-full object-cover opacity-75"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/45 to-black/55" />
-              </div>
-              <div className="relative max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center space-y-5">
-                <blockquote className="font-display text-2xl sm:text-3xl font-medium leading-snug text-white text-balance">
-                  “We develop advanced measurement technologies prepared to your testing needs,
-                  delivering reliable data acquisition, motion insight, and field-ready solutions
-                  engineered for demanding environments.”
-                </blockquote>
-                <div className="text-sm font-semibold text-[#f37421] font-medium">DynaDAQ</div>
-              </div>
-            </section>
-
-            <section className="w-full bg-white py-12 sm:py-16 border-b border-neutral-200 overflow-hidden">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-10 sm:mb-12">
-                  <p className="text-xs tracking-wide uppercase text-neutral-500 font-semibold leading-relaxed">
-                    THEY TRUST US
-                  </p>
-                </div>
-
-                <div className="relative overflow-hidden">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10"
-                  />
-
-                  <div className="animate-marquee items-center py-2">
-                    {[0, 1].map((trackIdx) => (
-                      <div
-                        key={trackIdx}
-                        aria-hidden={trackIdx === 1}
-                        className="flex items-center shrink-0 gap-14 sm:gap-20 md:gap-24 pr-14 sm:pr-20 md:pr-24"
+                  <ul className="space-y-3">
+                    {VR_CAPABILITIES.map(({ title, description }) => (
+                      <li
+                        key={title}
+                        className="space-y-2 rounded-xl border border-neutral-200 bg-[#FAFAFA] px-5 py-4 lg:grid lg:min-h-28 lg:grid-cols-[22%_32%_minmax(0,1fr)] lg:items-center lg:space-y-0 lg:px-6 lg:py-5"
                       >
-                        {TRUSTED_LOGOS.map((partner) => (
-                          <div
-                            key={`${trackIdx}-${partner.name}`}
-                            title={partner.name}
-                            className="flex items-center justify-center px-2 py-2 transition-all duration-300 grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 shrink-0"
-                          >
-                            <SmartImage
-                              src={partner.src}
-                              alt={partner.name}
-                              className="h-8 sm:h-10 md:h-11 w-auto max-w-[160px] object-contain mix-blend-multiply select-none"
-                            />
-                          </div>
-                        ))}
-                      </div>
+                        <h3 className="relative pl-3.5 font-display text-xl font-semibold text-[#111315] before:absolute before:inset-y-1 before:left-0 before:w-[3px] before:rounded-full before:bg-[#f37421] before:content-[''] xl:text-2xl">
+                          {title}
+                        </h3>
+                        <p className="text-base leading-relaxed text-neutral-700 lg:col-start-3">
+                          {description}
+                        </p>
+                      </li>
                     ))}
-                  </div>
-                </div>
+                  </ul>
+                </section>
               </div>
             </section>
+
+            <div className="bg-[#FAFAFA] pt-10 sm:pt-12 lg:pt-14">
+              <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+                <figure className="rounded-2xl border border-neutral-200 bg-white px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
+                  <blockquote className="max-w-4xl border-l-[3px] border-[#f37421] pl-4 font-display text-lg leading-relaxed font-medium text-[#111315] sm:pl-6 sm:text-xl lg:text-2xl">
+                    “We develop advanced measurement technologies prepared to your testing needs,
+                    delivering reliable data acquisition, motion insight, and field-ready solutions
+                    engineered for demanding environments.”
+                  </blockquote>
+                  <figcaption className="mt-3 pl-5 text-sm font-semibold text-neutral-600 sm:pl-7">
+                    DynaDAQ
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
 
             {/* 7. NEWS (EXACT 2 ARTICLES & IMAGES) */}
             <section className="py-20 lg:py-24 bg-[#FAFAFA] border-b border-neutral-200">
@@ -525,6 +449,45 @@ export default function App() {
                       </div>
                     </article>
                   ))}
+                </div>
+              </div>
+            </section>
+
+            <section aria-label="Partners" className="w-full bg-white py-12 sm:py-16 border-b border-neutral-200 overflow-hidden">
+              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="relative overflow-hidden">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10"
+                  />
+
+                  <div className="animate-marquee items-center py-2">
+                    {[0, 1].map((trackIdx) => (
+                      <div
+                        key={trackIdx}
+                        aria-hidden={trackIdx === 1}
+                        className="flex items-center shrink-0 gap-14 sm:gap-20 md:gap-24 pr-14 sm:pr-20 md:pr-24"
+                      >
+                        {TRUSTED_LOGOS.map((partner) => (
+                          <div
+                            key={`${trackIdx}-${partner.name}`}
+                            title={partner.name}
+                            className="flex items-center justify-center px-2 py-2 transition-all duration-300 grayscale opacity-75 hover:grayscale-0 hover:opacity-100 hover:scale-105 shrink-0"
+                          >
+                            <SmartImage
+                              src={partner.src}
+                              alt={partner.name}
+                              className="h-8 sm:h-10 md:h-11 w-auto max-w-[160px] object-contain mix-blend-multiply select-none"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>

@@ -149,7 +149,7 @@ export function Navbar({
           <button
             type="button"
             onClick={() => handleNav('home')}
-            className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#111315] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f37421]"
+            className="font-display text-lg min-[360px]:text-xl sm:text-2xl xl:text-[28px] leading-none font-bold tracking-tight text-[#111315] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f37421]"
           >
             Dyna<span className="text-[#f37421]">DAQ</span>
           </button>
@@ -222,7 +222,8 @@ export function Navbar({
                 type="button"
                 onClick={() => handleNav('products')}
                 className={`inline-flex items-center gap-1 py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  ['products', 'product-vr', 'product-bps', 'product-vdl', 'software'].includes(
+                  ['products', 'product-vr', 'product-bps', 'product-vdl', 'specifications-vr', 'specifications-bps',
+                    'specifications-vdl', 'compare-vr', 'compare-bps', 'software'].includes(
                     currentPage
                   )
                     ? 'text-[#111315] border-[#f37421]'

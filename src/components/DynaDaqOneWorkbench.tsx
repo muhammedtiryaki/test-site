@@ -8,13 +8,6 @@ interface DynaDaqOneSectionProps {
 }
 
 export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
-  const steps = [
-    { num: '01.', title: 'Setup', desc: 'Device detection, settings, calibration' },
-    { num: '02.', title: 'Measure', desc: 'Live plots, meters, live FFT, recording' },
-    { num: '03.', title: 'Analyze', desc: 'Statistics, FFT, filters, import' },
-    { num: '04.', title: 'Export', desc: 'CSV and MATLAB, configurable format' },
-  ];
-
   return (
     <section
       id="software"
@@ -49,20 +42,6 @@ export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
               DynaDAQ One is available for Windows PCs and Android phones and tablets.
             </p>
 
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              {steps.map((step) => (
-                <div
-                  key={step.num}
-                  className="bg-white border border-neutral-200 rounded-lg p-3.5"
-                >
-                  <div className="text-xs font-semibold text-[#f37421]">
-                    {step.num} {step.title}
-                  </div>
-                  <div className="text-xs text-neutral-600 mt-1">{step.desc}</div>
-                </div>
-              ))}
-            </div>
-
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <StoreBadgeButton
                 href={DYNADAQ_ONE_DOWNLOADS.windowsExe}
@@ -79,10 +58,10 @@ export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('software')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold text-white bg-[#f37421] hover:bg-[#dc6314] transition-colors cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm font-semibold text-[#111315] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f37421] cursor-pointer"
               >
-                DynaDAQ ONE
-                <ArrowRight className="w-4 h-4" />
+                Explore DynaDAQ One
+                <ArrowRight className="h-4 w-4 text-[#f37421]" aria-hidden="true" />
               </button>
             </div>
           </div>
