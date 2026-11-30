@@ -16,10 +16,20 @@ const documents = [
 
 const features = [
   ['Triaxial measurement', 'Record vibration and shocks on three axes.'],
-  ['Digital capacitive and piezoelectric options', 'Capture low-frequency motion or higher-frequency vibration and impacts.'],
-  ['Standalone recording', 'Log continuously or capture events above a configured acceleration threshold.'],
-  ['Onboard storage and battery', 'Choose 16 or 32 GB storage and an 800 or 1,600 mAh battery.'],
-  ['USB Type-C and VR STUDIO', 'Review recordings and export data as CSV, TXT or MAT.'],
+  ['Three sensor options', 'Digital capacitive (±10 g to ±40 g, up to 4,000 Hz), piezoelectric (±25 g to ±2,000 g, up to 21,333 Hz) and an IMU (±16 g, 100 Hz) with acceleration, angular velocity and Euler-angle outputs.'],
+  ['Standalone recording', 'Start immediately on activation or capture events above a configured acceleration threshold.'],
+  ['Online monitoring', 'Watch measurements remotely while the device is running, in addition to recording to onboard storage.'],
+  ['Works with DynaDAQ ONE', 'Configure, monitor and analyze VR data in the same DynaDAQ ONE workflow used across the DynaDAQ platform.'],
+  ['Onboard storage and battery', 'Choose 16 or 32 GB storage and an 800 or 1,600 mAh battery for long, unattended recordings.'],
+  ['USB Type-C and VR STUDIO', 'Configure, charge and transfer data over USB. Inspect recordings and export as CSV, TXT or MAT.'],
+  ['Compact and ready to use', 'Aluminum enclosure (IP20) mounted with adhesive or M3 screws. Factory-calibrated, with the calibration certificate stored on the device.'],
+];
+
+const workflow = [
+  ['Configure', 'Set sampling rate, range and trigger mode over USB with VR STUDIO or DynaDAQ ONE.'],
+  ['Mount', 'Attach the recorder to the machine, vehicle or shipment with adhesive tape or the four mounting holes.'],
+  ['Record or monitor', 'Press the button to record to onboard storage, or follow the measurement online.'],
+  ['Analyze', 'Review the data, view charts and export CSV, TXT or MAT for further analysis.'],
 ];
 
 const applications = [
@@ -27,7 +37,10 @@ const applications = [
   'Shock and impact testing',
   'Shipping and transport monitoring',
   'Vehicle ride and road testing',
-  'Long-term vibration monitoring',
+  'Long-term and unattended vibration monitoring',
+  'Low-frequency motion and tilt monitoring',
+  'Environmental testing',
+  'Sensor and location selection before a wired system is installed',
 ];
 
 const detailGroups: SpecificationGroup[] = [
@@ -101,7 +114,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
       <section id="vr-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
         <ProductOverviewIntro image={DYNADAQ_IMAGES.signatureProductVr} alt="DynaDAQ VR vibration recorder">
           <p>Mount the self-contained DynaDAQ VR directly on machinery, a vehicle or a shipment to measure vibration and shock under real operating conditions. The recorder saves data to onboard storage for analysis after the test.</p>
-          <p>Choose a digital capacitive or piezoelectric configuration to suit the motion and frequencies you need to capture.</p>
+          <p>Choose a digital capacitive or piezoelectric configuration to suit the motion and frequencies you need to capture. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
         </ProductOverviewIntro>
         <ProductSpecSummary items={[
           ['Digital capacitive sampling', 'Up to 4,000 Hz'],
@@ -109,15 +122,27 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           ['Onboard storage', '16 / 32 GB'],
           ['Battery options', '800 / 1,600 mAh'],
         ]} />
-        <div className="mt-5 overflow-hidden rounded-xl bg-[#F7F7F7] outline-1 -outline-offset-1 outline-black/10">
+        <div className="mt-5 grid h-44 place-items-center overflow-hidden rounded-xl bg-[#F7F7F7] outline-1 -outline-offset-1 outline-black/10 sm:h-52 lg:h-56">
           <SmartImage src={DYNADAQ_IMAGES.heroVrFamily} alt="Two DynaDAQ VR recorders showing the sensor face and USB Type-C port"
-            className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
+            className="h-full w-full object-contain p-2" />
         </div>
         <div className="mt-7 border-t border-neutral-200 pt-7">
           <h3 className="text-xl font-semibold tracking-tight">Features</h3>
           <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-600 marker:text-[#f37421]">
             {features.map(([label, text]) => <li key={label}><strong className="text-[#111315]">{label}.</strong> {text}</li>)}
           </ul>
+        </div>
+        <div className="mt-7 border-t border-neutral-200 pt-7">
+          <h3 className="text-xl font-semibold tracking-tight">How it works</h3>
+          <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {workflow.map(([label, text], index) => (
+              <li key={label} className="text-sm leading-relaxed text-neutral-600">
+                <span className="text-xs font-semibold text-[#f37421]">0{index + 1}</span>
+                <strong className="mt-1 block text-[#111315]">{label}</strong>
+                {text}
+              </li>
+            ))}
+          </ol>
         </div>
         <div className={productOverviewBlock + ' sm:grid-cols-2 sm:items-center'}>
           <div>

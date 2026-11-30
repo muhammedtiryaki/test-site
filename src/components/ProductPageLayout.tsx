@@ -92,9 +92,9 @@ export function ProductPageLayout({ title, subtitle, onBack, navigationLabel, se
 
 export function ProductOverviewIntro({ image, alt, children }: { image: string; alt: string; children: ReactNode }) {
   return (
-    <div className="grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(7rem,26%)] sm:gap-6">
+    <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(14rem,42%)] sm:gap-8">
       <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">{children}</div>
-      <SmartImage src={image} alt={alt} className="mx-auto h-36 w-full max-w-52 object-contain lg:h-44" />
+      <SmartImage src={image} alt={alt} className="mx-auto w-full max-w-md scale-125 object-contain" />
     </div>
   );
 }

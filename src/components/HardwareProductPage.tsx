@@ -200,8 +200,8 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
           <p>{product.description}</p>
         </ProductOverviewIntro>
         <ProductSpecSummary items={product.summary} />
-        <div className="mt-5 grid h-64 place-items-center overflow-hidden rounded-xl bg-[#F7F7F7] outline-1 -outline-offset-1 outline-black/10 sm:h-[23rem]">
-          <SmartImage src={product.image} alt={product.title} className="h-full w-full object-contain mix-blend-multiply" />
+        <div className="mt-5 grid h-52 place-items-center overflow-hidden rounded-xl bg-[#F7F7F7] outline-1 -outline-offset-1 outline-black/10 sm:h-64 lg:h-72">
+          <SmartImage src={product.image} alt={product.title} className="h-full w-full object-contain mix-blend-multiply p-3 sm:p-4" />
         </div>
         <div className="mt-7 border-t border-neutral-200 pt-7">
           <h3 className="text-xl font-semibold tracking-tight">Features</h3>
