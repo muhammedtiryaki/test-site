@@ -128,15 +128,13 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, view }:
           ['Onboard storage', '16 / 32 GB'],
           ['Battery options', '800 / 1,600 mAh'],
         ]} />
-        <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center'}>
+        <div className={productOverviewBlock}>
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Features</h3>
             <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-600 marker:text-[#f37421]">
               {features.map(([label, text]) => <li key={label}><strong className="text-[#111315]">{label}.</strong> {text}</li>)}
             </ul>
           </div>
-          <SmartImage src={DYNADAQ_IMAGES.vr800Side} alt="DynaDAQ VR recorder, 800 mAh version, side view with USB Type-C"
-            className="mx-auto h-auto w-56 max-w-full object-contain" />
         </div>
         <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center'}>
           <div>
