@@ -87,6 +87,8 @@ export const DYNADAQ_IMAGES = {
   heroVrFamily: mediaUrl('vr-family-catalog-transparent.webp'),
   softwareDesk: mediaUrl('software-desk.png'),
   prodVr: mediaUrl('prod-vr-transparent.webp'),
+  prodVr800: mediaUrl('vr-800mah-photo.webp'),
+  prodVr1600: mediaUrl('vr-1600mah-photo.webp'),
   signatureProductVr: mediaUrl('vr-signature-catalog.webp'),
   prodBps: mediaUrl('prod-bps-transparent.webp'),
   prodVdl: mediaUrl('prod-vdl-transparent.webp'),
@@ -203,7 +205,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline:
       'Digital capacitive ±10 g triaxial vibration recorder with 16 GB storage and an 800 mAh battery.',
     priceEur: 1750,
-    image: DYNADAQ_IMAGES.prodVr,
+    image: DYNADAQ_IMAGES.prodVr800,
     highlights: [
       'Sample Rate: up to 4,000 Hz',
       'Measurement Range: ±10 g',
@@ -230,7 +232,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline:
       'Digital Capacitive ±40 g triaxial vibration and shock logger, 4.0 kHz max sample rate, 16 GB storage, 800 mAh battery.',
     priceEur: 1750,
-    image: DYNADAQ_IMAGES.prodVr,
+    image: DYNADAQ_IMAGES.prodVr800,
     highlights: [
       'Sensor Type: Digital Capacitive ±40 g',
       'Max Sample Rate: 4.0 kHz · 16 GB internal memory',
@@ -254,7 +256,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline:
       'Digital capacitive ±10 g vibration and shock recorder with 16 GB storage and a 1,600 mAh battery.',
     priceEur: 2250,
-    image: DYNADAQ_IMAGES.prodVr,
+    image: DYNADAQ_IMAGES.prodVr1600,
     highlights: [
       'Sample Rate: up to 4,000 Hz (DC)',
       'Frequency Range (3 dB): up to 950 Hz',
@@ -278,7 +280,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline:
       'Extended endurance Digital Capacitive ±40 g recorder with 16 GB memory and 1,600 mAh battery.',
     priceEur: 2250,
-    image: DYNADAQ_IMAGES.prodVr,
+    image: DYNADAQ_IMAGES.prodVr1600,
     highlights: [
       'Digital Capacitive ±40 g · 4.0 kHz max sample rate',
       '16 GB internal memory · 1,600 mAh battery',
@@ -301,7 +303,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline:
       'Dual-sensor recorder with ±10 g digital capacitive and ±50 g piezoelectric channels, 32 GB storage, and an 800 mAh battery.',
     priceEur: 2250,
-    image: DYNADAQ_IMAGES.prodVr,
+    image: DYNADAQ_IMAGES.prodVr800,
     highlights: [
       'Sensor Type: Digital Capacitive + Piezoelectric',
       'Range: ±10 g (digital) / ±50 g (piezoelectric)',
@@ -324,7 +326,7 @@ export const PRODUCTS: ProductItem[] = [
     tagline:
       'Dual-sensor recorder with ±10 g digital capacitive and ±50 g piezoelectric channels, 32 GB storage, and a 1,600 mAh battery.',
     priceEur: 2750,
-    image: DYNADAQ_IMAGES.prodVr,
+    image: DYNADAQ_IMAGES.prodVr1600,
     highlights: [
       'Sensor Type: Digital Capacitive + Piezoelectric',
       'Range: ±10 g (digital) / ±50 g (piezoelectric)',
