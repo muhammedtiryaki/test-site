@@ -37,10 +37,10 @@ export interface Lesson {
 
 export const PLATFORM_LABELS: Record<Platform, string> = { windows: 'Windows', android: 'Android' };
 
-/** Size of every clip, including the caption strip below the picture. */
+/** Size of every clip, with the step boxes on the picture. */
 export const CLIP_SIZE: Record<Platform, { width: number; height: number }> = {
-  windows: { width: 1582, height: 1080 },
-  android: { width: 800, height: 1420 },
+  windows: { width: 1582, height: 990 },
+  android: { width: 800, height: 1300 },
 };
 
 /** The app version the clips and steps were made with. */
