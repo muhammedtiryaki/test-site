@@ -28,7 +28,7 @@ const hardware = {
     ],
     oneImage: DYNADAQ_IMAGES.oneBpsMeasure,
     oneAlt: 'DynaDAQ ONE showing BPS position, speed and heading on a map',
-    oneNote: 'Simulated data.',
+    oneNote: 'Example: BPS view in Measure.',
     oneSteps: [
       ['Configure', 'Set up the BPS from the Setup screen in DynaDAQ ONE.'],
       ['Monitor online', 'Follow position, speed, heading, altitude and distance live on a map.'],

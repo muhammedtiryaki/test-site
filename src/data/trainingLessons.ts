@@ -35,7 +35,7 @@ export const CLIP_SIZE: Record<Platform, { width: number; height: number }> = {
 /** The app version the clips and steps were made with. */
 export const TRAINING_VERSION = '26.11.6';
 
-export const TRAINING_SECTIONS = ['Getting started', 'Measure', 'Analyze', 'Export'] as const;
+export const TRAINING_SECTIONS = ['Getting started', 'Measure', 'Analyze', 'Export', 'Workflows'] as const;
 
 const media = (file: string) => `${import.meta.env.BASE_URL}dynadaq/training/${file}`;
 
@@ -76,11 +76,90 @@ export const LESSONS: readonly Lesson[] = [
     },
   },
   {
+    id: 'read-live-data',
+    section: 'Measure',
+    title: 'Read live data',
+    goal: 'Follow the plots and the meters while you measure.',
+    source: 'Example signal.',
+    guides: {
+      windows: guide('windows', 'live', [
+        'Open Measure. Each axis has its own plot, with the newest data on the right.',
+        'Read the actual, min and max values in the meters.',
+        'Open Properties.',
+        'Set Channels to Combined to see all axes on one plot. Choose Separated to go back.',
+      ]),
+    },
+  },
+  {
+    id: 'hide-live-signals',
+    section: 'Measure',
+    title: 'Show or hide live signals',
+    goal: 'Focus on the axes you need without losing data.',
+    source: 'Example signal.',
+    guides: {
+      windows: guide('windows', 'hide-live', [
+        'Click the X meter to hide its plot. Click it again to show it.',
+        'Record a few seconds while X is hidden.',
+        'Open the recording in Analyze. X is there too.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Is a hidden axis still recorded?',
+        answer:
+          'Yes. Hiding an axis in Measure only changes what you see.',
+      },
+      {
+        question: 'Does hiding X change the live FFT?',
+        answer:
+          'Yes. In Measure, a hidden axis also disappears from the FFT. In Analyze, the FFT has its own buttons.',
+      },
+    ],
+  },
+  {
+    id: 'live-fft',
+    section: 'Measure',
+    title: 'Live FFT',
+    goal: 'See which frequencies are in the signal while you measure.',
+    source: 'Example signal.',
+    guides: {
+      windows: guide('windows', 'live-fft', [
+        'Open Properties in Measure and turn on FFT.',
+        'Close Properties to give the plots more space.',
+        'Read the highest peak in the Peak frequency meter.',
+        'Click the reset button on the FFT to start the average again.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Which axis does Peak frequency use?',
+        answer:
+          'The first visible axis. Hide X to read the peak of Y.',
+      },
+    ],
+  },
+  {
+    id: 'freeze-inspect',
+    section: 'Measure',
+    title: 'Freeze and inspect',
+    goal: 'Hold the view and look closely at an event.',
+    source: 'Example signal.',
+    guides: {
+      windows: guide('windows', 'freeze', [
+        'Wait for the event, then click Freeze.',
+        'Drag across the event to select it.',
+        'Click inside the selection to zoom in.',
+        'Click Fit all to see everything.',
+        'Click Live to go back to the live view.',
+      ]),
+    },
+  },
+  {
     id: 'record-data',
     section: 'Measure',
     title: 'Record data',
     goal: 'Save a live signal and open the recording.',
-    source: 'Simulated device with a replayed recording.',
+    source: 'Example signal.',
     guides: {
       windows: guide('windows', 'record', [
         'Open Measure and check the live signal.',
@@ -247,6 +326,55 @@ export const LESSONS: readonly Lesson[] = [
       {
         question: 'Does Only visible channels stay on?',
         answer: 'Yes. It applies to all recordings until you turn it off.',
+      },
+    ],
+  },
+  {
+    id: 'dominant-frequency',
+    section: 'Workflows',
+    title: 'Find the dominant frequency',
+    goal: 'Find the strongest frequency in one part of a recording.',
+    source: VR_RECORDING,
+    guides: {
+      windows: guide('windows', 'dominant', [
+        'Open a recording and drag across the vibration you want to study.',
+        'Click FFT, turn on Show FFT and click Apply.',
+        'Use the X, Y and Z buttons above the FFT to show only the axis you need.',
+        'Read the label on the highest peak.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Why does the result change with the range?',
+        answer:
+          'The FFT uses only the part you select. Choose a range that contains the vibration you want to study.',
+      },
+    ],
+  },
+  {
+    id: 'measure-impact',
+    section: 'Workflows',
+    title: 'Measure an impact',
+    goal: 'Read the highest and lowest values of one impact.',
+    source: VR_RECORDING,
+    guides: {
+      windows: guide('windows', 'impact', [
+        'Open a recording and drag across the impact.',
+        'Read Min and Max for each axis in Statistics. The larger distance from the resting level shows the peak.',
+        'Click inside the selection to zoom in on the impact.',
+        'Click Fit all to see the whole recording again.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Why is Z about 1 g before the impact?',
+        answer:
+          'In this recording, Z points up and the sensor also measures gravity. Min and Max on Z include this 1 g.',
+      },
+      {
+        question: 'Can I filter the signal first?',
+        answer:
+          'A filter can change the peak. Read the peak without a filter, or note the filter next to your result.',
       },
     ],
   },

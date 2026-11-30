@@ -207,7 +207,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                   openZoom(
                     DYNADAQ_IMAGES.oneSetupDevice,
                     'DynaDAQ One Setup Device',
-                    'Setup · Device, example: DynaDAQ-VR (digital 40 g + piezo 200 g). Simulated device.'
+                    'Setup · Device, example: DynaDAQ-VR (digital 40 g + piezo 200 g).'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
@@ -227,7 +227,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
                 <strong className="text-[#f37421] font-semibold">Setup ·</strong> Device, example:
-                DynaDAQ-VR (digital 40 g + piezo 200 g). Simulated device.
+                DynaDAQ-VR (digital 40 g + piezo 200 g).
               </figcaption>
             </figure>
           </div>
@@ -241,7 +241,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                   openZoom(
                     DYNADAQ_IMAGES.oneSetupRecording,
                     'DynaDAQ One SD Card Recording Settings',
-                    'Setup · Recording (SD card): rate per sensor and log mode. Simulated device.'
+                    'Setup · Recording (SD card): rate per sensor and log mode.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
@@ -261,7 +261,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
                 <strong className="text-[#f37421] font-semibold">Setup ·</strong> Recording (SD
-                card): rate per sensor and log mode. Simulated device.
+                card): rate per sensor and log mode.
               </figcaption>
             </figure>
 
@@ -345,8 +345,8 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                       ? 'Measure, separated channels with live FFT'
                       : 'Combined view with live FFT',
                     measureView === 'separated'
-                      ? 'Measure · Separated: each axis on its own plot and scale. Replayed recording.'
-                      : 'Measure · Combined: all axes overlaid on one plot with live FFT. Replayed recording.'
+                      ? 'Measure · Separated: each axis on its own plot and scale.'
+                      : 'Measure · Combined: all axes overlaid on one plot with live FFT.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
@@ -375,8 +375,8 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
                 <strong className="text-[#f37421] font-semibold">Measure ·</strong>{' '}
                 {measureView === 'separated'
-                  ? 'Separated: each axis on its own plot and scale. Replayed recording.'
-                  : 'Combined: all axes overlaid on one time axis with live FFT spectrum. Replayed recording.'}
+                  ? 'Separated: each axis on its own plot and scale.'
+                  : 'Combined: all axes overlaid on one time axis with live FFT spectrum.'}
               </figcaption>
             </figure>
           </div>
@@ -424,7 +424,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                 width: 1582,
                 height: 990,
               }}
-              caption="Impacts appear in the signal and the FFT updates. Replayed recording."
+              caption="Impacts appear in the signal and the FFT updates."
             />
           </div>
         </div>
@@ -769,7 +769,7 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneAccMeasure,
                     'DynaDAQ One Piezo Accelerometer Measurement',
-                    'One piezo accelerometer: three axes live. Simulated data.'
+                    'One piezo accelerometer: three-axis view in Measure.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
@@ -788,7 +788,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                One piezo accelerometer: three axes live. Simulated data.
+                One piezo accelerometer: three-axis view in Measure.
               </figcaption>
             </figure>
           </div>
@@ -802,7 +802,7 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneBpsMeasure,
                     'DynaDAQ One BPS GNSS Measurement',
-                    'BPS only: map, position, speed, heading, altitude and distance. Simulated data.'
+                    'BPS only: map, position, speed, heading, altitude and distance.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
@@ -821,7 +821,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                BPS only: map, position, speed, heading, altitude and distance. Simulated data.
+                BPS only: map, position, speed, heading, altitude and distance.
               </figcaption>
             </figure>
 
@@ -859,8 +859,7 @@ time_s,X_g,Y_g,Z_g
               <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
                 Vibration recorder with digital and piezo accelerometers depending on the model.
                 Watch it live over USB; it records to its SD card when running without a computer.
-                The Analyze examples use a real VR recording; Measure replays it through a
-                simulated VR.
+                The Analyze examples use a DynaDAQ-VR recording.
               </p>
               <div className="border-t border-neutral-200 divide-y divide-neutral-200 text-sm">
                 {[
@@ -882,7 +881,7 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneMeasureSeparated,
                     'DynaDAQ-VR Digital Accelerometer with Live FFT',
-                    'VR only: digital accelerometer with live FFT. Replayed recording.'
+                    'VR only: digital accelerometer with live FFT.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
@@ -901,7 +900,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                VR only: digital accelerometer with live FFT. Replayed recording.
+                VR only: digital accelerometer with live FFT.
               </figcaption>
             </figure>
           </div>
@@ -928,7 +927,7 @@ time_s,X_g,Y_g,Z_g
                 width: 1582,
                 height: 990,
               }}
-              caption="Vibration, speed and map position on one time axis. Simulated data."
+              caption="Vibration, speed and map position on one time axis."
             />
           </div>
         </div>
@@ -968,7 +967,7 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneAndroidAnalyze,
                     'DynaDAQ One Android Analyze',
-                    'Tablet · Analyze: 2 accelerometers + BPS. Simulated data.'
+                    'Tablet · Analyze: 2 accelerometers + BPS.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
@@ -986,7 +985,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs text-neutral-600">
-                Tablet · Analyze: 2 accelerometers + BPS. Simulated data.
+                Tablet · Analyze: 2 accelerometers + BPS.
               </figcaption>
             </figure>
 
@@ -997,7 +996,7 @@ time_s,X_g,Y_g,Z_g
                   openZoom(
                     DYNADAQ_IMAGES.oneAndroidMap,
                     'DynaDAQ One Android Map',
-                    'Tablet · The same recording’s track on the map. Simulated data.'
+                    'Tablet · The same recording’s track on the map.'
                   )
                 }
                 className="group relative block w-full text-left cursor-zoom-in"
@@ -1015,7 +1014,7 @@ time_s,X_g,Y_g,Z_g
                 </span>
               </button>
               <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs text-neutral-600">
-                Tablet · The same recording’s track on the map. Simulated data.
+                Tablet · The same recording’s track on the map.
               </figcaption>
             </figure>
           </div>
