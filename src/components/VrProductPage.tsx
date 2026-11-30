@@ -121,7 +121,8 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
       <section id="vr-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
         <ProductOverviewIntro image={DYNADAQ_IMAGES.vr800Angled} alt="DynaDAQ VR vibration recorder" media={<VrGallery />}>
           <p>Mount the self-contained DynaDAQ VR directly on machinery, a vehicle or a shipment to measure vibration and shock under real operating conditions. The recorder saves data to onboard storage for analysis after the test.</p>
-          <p>Choose a digital capacitive or piezoelectric configuration to suit the motion and frequencies you need to capture. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
+          <p>The compact 48 × 48 mm aluminum recorder holds 16 or 32 GB of data and runs on an 800 or 1,600 mAh battery, so it can record for many hours without supervision. Every unit is factory-calibrated, with its calibration certificate stored on the device.</p>
+          <p>Choose a digital capacitive sensor for low-frequency motion and tilt, or a piezoelectric sensor for higher-frequency vibration and impacts. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
         </ProductOverviewIntro>
         <ProductSpecSummary items={[
           ['Digital capacitive', '±10–40 g · 4 kHz'],
