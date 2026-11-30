@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, CirclePlay, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, CirclePlay, Keyboard, TriangleAlert } from 'lucide-react';
 import {
   CLIP_SIZE,
   formatSeconds,
@@ -13,6 +13,7 @@ import {
   type LessonGuide,
   type Platform,
 } from '../data/trainingLessons';
+import { LESSON_DETAILS } from '../data/trainingDetails';
 import { DemoVideo } from './DemoVideo';
 
 const LIST_HASH = '#software-training';
@@ -119,25 +120,31 @@ function LessonList({ platform, onPlatform }: { platform: Platform; onPlatform: 
                 </button>
               </h3>
               <ul id={panelId} hidden={!expanded} className="pb-4 sm:pl-8">
-                {items.map((lesson) => (
+                {items.map((lesson) => {
+                  const clip = lesson.guides[platform]?.clip;
+                  const Icon = clip ? CirclePlay : Keyboard;
+                  return (
                   <li key={lesson.id}>
                     <a
                       href={lessonHash(platform, lesson.id)}
                       className={`group flex min-h-14 items-center gap-3 rounded-lg px-3 py-2 hover:bg-[#f37421]/5 ${focusRing}`}
                     >
-                      <CirclePlay className="size-5 shrink-0 text-[#f37421]" aria-hidden="true" />
+                      <Icon className="size-5 shrink-0 text-[#f37421]" aria-hidden="true" />
                       <span className="min-w-0">
                         <span className="block font-semibold text-[#111315] group-hover:text-[#b84a0b]">
                           {lesson.title}
                         </span>
                         <span className="block text-sm text-neutral-600">{lesson.goal}</span>
                       </span>
-                      <span className="ml-auto shrink-0 text-sm text-neutral-500 tabular-nums">
-                        {formatSeconds(lesson.guides[platform]!.seconds)}
-                      </span>
+                      {clip && (
+                        <span className="ml-auto shrink-0 text-sm text-neutral-500 tabular-nums">
+                          {formatSeconds(clip.seconds)}
+                        </span>
+                      )}
                     </a>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
           );
@@ -164,6 +171,7 @@ function LessonPage({
   const next = lessons[index + 1];
   const portrait = platform === 'android';
   const otherPlatforms = Object.keys(lesson.guides).length > 1;
+  const details = LESSON_DETAILS[lesson.id];
 
   return (
     <article className="space-y-7">
@@ -178,7 +186,8 @@ function LessonPage({
       <header className="flex flex-wrap items-end justify-between gap-5">
         <div className="max-w-2xl space-y-2">
           <p className="text-sm text-neutral-500 tabular-nums">
-            {lesson.section} · Lesson {index + 1} of {lessons.length} · {formatSeconds(guide.seconds)}
+            {lesson.section} · Lesson {index + 1} of {lessons.length}
+            {guide.clip && ` · ${formatSeconds(guide.clip.seconds)}`}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">{lesson.title}</h2>
           <p className="text-base text-neutral-600 leading-relaxed">{lesson.goal}</p>
@@ -191,16 +200,51 @@ function LessonPage({
       </header>
 
       <div className={portrait ? 'grid items-start gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]' : 'space-y-8'}>
-        <div className={portrait ? 'mx-auto w-full max-w-[22rem]' : ''}>
-          <DemoVideo
-            manual
-            title={`${lesson.title} (${PLATFORM_LABELS[platform]})`}
-            desktop={{ src: guide.video, poster: guide.poster, ...CLIP_SIZE[platform] }}
-            caption={lesson.source}
-          />
-        </div>
+        {guide.clip && (
+          <div className={portrait ? 'mx-auto w-full max-w-[22rem]' : ''}>
+            <DemoVideo
+              manual
+              title={`${lesson.title} (${PLATFORM_LABELS[platform]})`}
+              desktop={{ src: guide.clip.video, poster: guide.clip.poster, ...CLIP_SIZE[platform] }}
+              caption={lesson.source}
+            />
+          </div>
+        )}
 
         <div className="max-w-3xl space-y-7">
+          {details && (
+            <section className="space-y-3">
+              <h3 className="font-display text-xl font-semibold text-[#111315]">
+                {guide.clip ? 'About this lesson' : 'About this page'}
+              </h3>
+              {details.about.map((text) => (
+                <p key={text} className="leading-relaxed text-neutral-700">
+                  {text}
+                </p>
+              ))}
+            </section>
+          )}
+
+          {lesson.reference?.map((group) => (
+            <section key={group.title} className="space-y-3">
+              <h3 className="font-display text-xl font-semibold text-[#111315]">{group.title}</h3>
+              {group.note && <p className="text-sm text-neutral-600">{group.note}</p>}
+              <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
+                {group.rows.map(([keys, action]) => (
+                  <div key={keys} className="grid grid-cols-[8rem_minmax(0,1fr)] items-center gap-4 py-2.5">
+                    <dt>
+                      <kbd className="inline-block rounded-md border border-neutral-300 bg-neutral-50 px-2 py-1 font-sans text-sm font-semibold text-[#111315]">
+                        {keys}
+                      </kbd>
+                    </dt>
+                    <dd className="text-sm text-neutral-700">{action}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))}
+
+          {guide.steps.length > 0 && (
           <section className="space-y-3">
             <h3 className="font-display text-xl font-semibold text-[#111315]">Steps</h3>
             <ol className="list-decimal space-y-2.5 pl-5 leading-relaxed text-neutral-700 marker:font-semibold marker:text-[#f37421]">
@@ -211,12 +255,27 @@ function LessonPage({
               ))}
             </ol>
           </section>
+          )}
 
           {lesson.warning && (
             <div className="flex gap-3 rounded-lg border border-[#f37421]/40 bg-[#FFF7F2] p-4">
               <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#b84a0b]" aria-hidden="true" />
               <p className="text-sm leading-relaxed text-[#111315]">{lesson.warning}</p>
             </div>
+          )}
+
+          {details?.terms && (
+            <section className="space-y-3">
+              <h3 className="font-display text-xl font-semibold text-[#111315]">What the terms mean</h3>
+              <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
+                {details.terms.map(([term, meaning]) => (
+                  <div key={term} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+                    <dt className="text-sm font-semibold text-[#111315]">{term}</dt>
+                    <dd className="text-sm leading-relaxed text-neutral-600">{meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           )}
 
           {lesson.notes && (

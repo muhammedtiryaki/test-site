@@ -4,10 +4,19 @@ export type Platform = 'windows' | 'android';
 
 export interface LessonGuide {
   steps: readonly string[];
-  /** Clip length in seconds. */
-  seconds: number;
-  video: string;
-  poster: string;
+  /** Missing for pages without a video. */
+  clip?: {
+    /** Length in seconds. */
+    seconds: number;
+    video: string;
+    poster: string;
+  };
+}
+
+export interface ReferenceGroup {
+  title: string;
+  note?: string;
+  rows: ReadonlyArray<readonly [keys: string, action: string]>;
 }
 
 export interface Lesson {
@@ -18,7 +27,9 @@ export interface Lesson {
   /** Only platforms whose steps were tried in the app are listed. */
   guides: Partial<Record<Platform, LessonGuide>>;
   /** Shown below the video: where the data comes from. */
-  source: string;
+  source?: string;
+  /** Tables for quick reference pages. */
+  reference?: readonly ReferenceGroup[];
   /** Always visible. */
   warning?: string;
   notes?: ReadonlyArray<{ question: string; answer: string }>;
@@ -35,7 +46,9 @@ export const CLIP_SIZE: Record<Platform, { width: number; height: number }> = {
 /** The app version the clips and steps were made with. */
 export const TRAINING_VERSION = '26.11.6';
 
-export const TRAINING_SECTIONS = ['Getting started', 'Measure', 'Analyze', 'Export', 'Workflows'] as const;
+export const TRAINING_SECTIONS = ['Getting started', 'Measure', 'Analyze', 'Map & GNSS',
+  'Export', 'Workflows', 'Quick reference',
+] as const;
 
 const media = (file: string) => `${import.meta.env.BASE_URL}dynadaq/training/${file}`;
 
@@ -43,9 +56,11 @@ function guide(platform: Platform, clip: string, steps: readonly string[]): Less
   const name = `${platform}-${clip}`;
   return {
     steps,
-    seconds: (durations as Record<string, number>)[name],
-    video: media(`${name}.mp4`),
-    poster: media(`${name}.webp`),
+    clip: {
+      seconds: (durations as Record<string, number>)[name],
+      video: media(`${name}.mp4`),
+      poster: media(`${name}.webp`),
+    },
   };
 }
 
@@ -74,6 +89,40 @@ export const LESSONS: readonly Lesson[] = [
         'Tap a recording to open its plots and statistics.',
       ]),
     },
+    notes: [
+      {
+        question: 'Can I use Analyze without a device?',
+        answer:
+          'Yes. You only need a saved recording.',
+      },
+    ],
+  },
+  {
+    id: 'set-up-program',
+    section: 'Getting started',
+    title: 'Set up the program',
+    goal: 'Choose the theme and find the time zone and recordings folder.',
+    source: 'Setup screen.',
+    guides: {
+      windows: guide('windows', 'setup', [
+        'Open Setup and choose a theme. Unsaved changes appears at the bottom.',
+        'Click Apply to save the change.',
+        'Open Time zone and choose a zone. If you change it, click Apply.',
+        'Check Recordings folder to see where new recordings are saved.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Can I undo a change before I apply it?',
+        answer:
+          'Yes. Click Discard.',
+      },
+      {
+        question: 'Does the time zone change my recordings?',
+        answer:
+          'No. Recordings always store UTC. The time zone only changes how times are shown.',
+      },
+    ],
   },
   {
     id: 'read-live-data',
@@ -89,6 +138,13 @@ export const LESSONS: readonly Lesson[] = [
         'Set Channels to Combined to see all axes on one plot. Choose Separated to go back.',
       ]),
     },
+    notes: [
+      {
+        question: 'Why is one axis at about 1 g when the sensor is not moving?',
+        answer:
+          'A digital accelerometer also measures gravity, so the axis that points up shows about 1 g. A piezo sensor does not measure gravity.',
+      },
+    ],
   },
   {
     id: 'hide-live-signals',
@@ -136,6 +192,11 @@ export const LESSONS: readonly Lesson[] = [
         answer:
           'The first visible axis. Hide X to read the peak of Y.',
       },
+      {
+        question: 'Why does the frequency change for a moment after an impact?',
+        answer:
+          'An impact contains many frequencies. It affects the average until newer blocks replace it. Reset the average to clear it right away.',
+      },
     ],
   },
   {
@@ -153,6 +214,13 @@ export const LESSONS: readonly Lesson[] = [
         'Click Live to go back to the live view.',
       ]),
     },
+    notes: [
+      {
+        question: 'Is a frozen view saved?',
+        answer:
+          'No. Freeze only holds the view. Use Record to save data.',
+      },
+    ],
   },
   {
     id: 'record-data',
@@ -168,6 +236,46 @@ export const LESSONS: readonly Lesson[] = [
         'Open Analyze and click the new recording at the top of the list.',
       ]),
     },
+    notes: [
+      {
+        question: 'Are hidden axes recorded?',
+        answer:
+          'Yes. Hiding an axis in Measure only changes what you see.',
+      },
+      {
+        question: 'Where can I change the recordings folder?',
+        answer:
+          'Open Setup and look for Recordings folder.',
+      },
+    ],
+  },
+  {
+    id: 'zoom',
+    section: 'Analyze',
+    title: 'Zoom in and out',
+    goal: 'Look closely at an event and return to the whole recording.',
+    source: VR_RECORDING,
+    guides: {
+      windows: guide('windows', 'zoom', [
+        'Turn the mouse wheel over an event to zoom in or out.',
+        'Right-click to go back one step.',
+        'Double-click the plot to see the whole recording.',
+        'Drag to select a range, then click inside it to zoom in.',
+        'Click Fit all to see the whole recording again.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Why does right-click go back only a little?',
+        answer:
+          'Each wheel step is a separate step. Double-click or click Fit all to see everything at once.',
+      },
+      {
+        question: 'Does zooming change the statistics?',
+        answer:
+          'Yes, if no range is selected. Statistics, FFT and export then use the part you see.',
+      },
+    ],
   },
   {
     id: 'analyze-range',
@@ -233,6 +341,38 @@ export const LESSONS: readonly Lesson[] = [
     ],
   },
   {
+    id: 'fft-settings',
+    section: 'Analyze',
+    title: 'Compare FFT settings',
+    goal: 'See what Averaging and Readout change.',
+    source: VR_RECORDING,
+    guides: {
+      windows: guide('windows', 'fft-settings', [
+        'Open a recording and select a long range, so the FFT has several blocks.',
+        'Click FFT, turn on Show FFT and click Apply. Averaging is set to RMS.',
+        'Click FFT again, set Averaging to Max hold and click Apply.',
+        'Click FFT, set Readout to RMS and click Apply. The shape stays the same, but the values are lower.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'When should I use Max hold?',
+        answer:
+          'Use it to find short events. It keeps the highest value at each frequency, while RMS averages all blocks.',
+      },
+      {
+        question: 'How are Peak and RMS readout related?',
+        answer:
+          'RMS readout is the Peak readout divided by √2.',
+      },
+      {
+        question: 'Why do RMS and Max hold sometimes look the same?',
+        answer:
+          'If the range has only one block, there is nothing to average or compare. The number of blocks is shown on the FFT. Select a longer range.',
+      },
+    ],
+  },
+  {
     id: 'filter-signal',
     section: 'Analyze',
     title: 'Filter a signal',
@@ -263,6 +403,34 @@ export const LESSONS: readonly Lesson[] = [
         question: 'Can a filter change the peak of an impact?',
         answer:
           'Yes. In this example the highest Z value drops after filtering. Turn the filter off to read the unfiltered peak.',
+      },
+    ],
+  },
+  {
+    id: 'replay-route',
+    section: 'Map & GNSS',
+    title: 'Replay a route',
+    goal: 'Follow the signal and the position on the map together.',
+    source: 'Example recording.',
+    guides: {
+      windows: guide('windows', 'route', [
+        'Open a recording with BPS data in Analyze.',
+        'Choose a playback speed.',
+        'Click Play. The arrow on the map follows the route. Click Pause to stop.',
+        'Click the plot to jump to another moment.',
+        'Click the start button to go back to the beginning.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Can I use the keyboard?',
+        answer:
+          'Yes. Press Space to play or pause, and use the left and right arrows to move by 1 second.',
+      },
+      {
+        question: 'Do I need an internet connection?',
+        answer:
+          'You may need one to load the map images. The plots do not need a connection.',
       },
     ],
   },
@@ -330,6 +498,40 @@ export const LESSONS: readonly Lesson[] = [
     ],
   },
   {
+    id: 'csv-excel',
+    section: 'Export',
+    title: 'Set up CSV for Excel',
+    goal: 'Make a CSV file that opens in separate columns in Excel.',
+    source: VR_RECORDING,
+    warning: REPLACE_WARNING,
+    guides: {
+      windows: guide('windows', 'csv', [
+        'Open a recording in Analyze and open Properties.',
+        'If your Excel uses decimal commas, set Columns to Semicolon and Decimal to Comma.',
+        'Turn off Info lines, so the table starts in the first row.',
+        'Select a range, click Export and choose CSV (C1–C2).',
+        'Open the file in Excel. Each value is in its own column.',
+      ]),
+    },
+    notes: [
+      {
+        question: 'Which settings do I need if Excel uses decimal points?',
+        answer:
+          'Usually Columns: Comma and Decimal: Point.',
+      },
+      {
+        question: 'What do I lose if I turn off Info lines?',
+        answer:
+          'The start time, sample rate and source are not written to the file. Keep them on if you need these details.',
+      },
+      {
+        question: 'Do I need to set this up every time?',
+        answer:
+          'No. The settings apply to all recordings until you change them.',
+      },
+    ],
+  },
+  {
     id: 'dominant-frequency',
     section: 'Workflows',
     title: 'Find the dominant frequency',
@@ -375,6 +577,58 @@ export const LESSONS: readonly Lesson[] = [
         question: 'Can I filter the signal first?',
         answer:
           'A filter can change the peak. Read the peak without a filter, or note the filter next to your result.',
+      },
+    ],
+  },
+  {
+    id: 'keyboard-shortcuts',
+    section: 'Quick reference',
+    title: 'Keyboard shortcuts',
+    goal: 'Work faster with the keyboard.',
+    guides: { windows: { steps: [] } },
+    reference: [
+      {
+        title: 'Everywhere',
+        rows: [
+          ['Ctrl+1', 'Open Setup'],
+          ['Ctrl+2', 'Open Measure'],
+          ['Ctrl+3', 'Open Analyze'],
+          ['F11', 'Turn full screen on or off'],
+          ['Esc', 'Leave full screen'],
+        ],
+      },
+      {
+        title: 'Setup',
+        rows: [['Ctrl+S', 'Apply the changes']],
+      },
+      {
+        title: 'Measure',
+        note: 'These keys work while a device is connected.',
+        rows: [
+          ['Space', 'Start or stop measuring'],
+          ['R', 'Start or stop recording'],
+          ['F', 'Freeze the view or go back to live'],
+        ],
+      },
+      {
+        title: 'Analyze',
+        rows: [
+          ['Ctrl+O', 'Open a recording'],
+          ['Ctrl+B', 'Show or hide the recordings list'],
+          ['F2', 'Rename the open recording'],
+          ['Z', 'Zoom in to the selected range'],
+          ['Backspace', 'Go back one zoom step'],
+          ['Home', 'Show the whole recording and clear the selection'],
+        ],
+      },
+      {
+        title: 'Route playback in Analyze',
+        note: 'These keys work in recordings with BPS data.',
+        rows: [
+          ['Space', 'Play or pause'],
+          ['Right arrow', 'Move forward 1 second'],
+          ['Left arrow', 'Move back 1 second'],
+        ],
       },
     ],
   },
