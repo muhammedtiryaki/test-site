@@ -189,7 +189,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
               </table>
             </div>
             <button type="button" onClick={onSpecifications}
-              className="mt-3 text-sm font-semibold text-[#c95a10] hover:underline">Full specifications →</button>
+              className="mt-3 text-sm font-semibold text-[#f37421] hover:underline">Full specifications →</button>
           </div>
         </div>
         <div className={productOverviewBlock + ' lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center'}>
@@ -197,7 +197,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
             <h3 className="text-xl font-semibold tracking-tight">Record, monitor and analyze with DynaDAQ ONE</h3>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">One workflow from setup to results. Configure the VR, watch it live and analyze the recorded data in the same application.</p>
             <button type="button" onClick={onOpenOne}
-              className="mt-2 text-sm font-semibold text-[#c95a10] hover:underline">Explore the DynaDAQ ONE software →</button>
+              className="mt-2 text-sm font-semibold text-[#f37421] hover:underline">Explore the DynaDAQ ONE software →</button>
             <ul className="mt-4 space-y-3">
               {platform.map(([label, text]) => (
                 <li key={label} className="border-l-2 border-[#f37421] pl-3 text-sm leading-relaxed text-neutral-600">
