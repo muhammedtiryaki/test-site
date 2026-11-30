@@ -10,6 +10,9 @@ export type PageId =
   | 'compare-vr'
   | 'compare-bps'
   | 'software'
+  | 'software-requirements'
+  | 'software-downloads'
+  | 'software-training'
   | 'applications'
   | 'shop'
   | 'downloads'
@@ -134,8 +137,11 @@ export const DYNADAQ_IMAGES = {
   oneAnalyzeRangeVideo: mediaUrl('one-analyze-range.mp4'),
   oneAnalyzeRangeTabletVideo: mediaUrl('one-analyze-range-tablet.mp4'),
   oneAllTogetherVideo: mediaUrl('one-all-together.mp4'),
+  oneAndroidFiltered: mediaUrl('one-android-filtered.webp'),
+  oneFilterVideo: mediaUrl('one-filter.mp4'),
+  oneFilterTabletVideo: mediaUrl('one-filter-tablet.mp4'),
   oneAppIcon: mediaUrl('one-app-icon.png'),
-  oneAnalyzeFilteredLight: mediaUrl('one-analyze-filtered-light.webp'),
+  oneAnalyzeFilteredDark: mediaUrl('one-analyze-filtered-dark.webp'),
 };
 
 export const VR_CAPABILITIES = [

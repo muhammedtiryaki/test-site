@@ -16,7 +16,7 @@ import {
 } from '../data/dynadaqData';
 import { SmartImage } from './SmartImage';
 import { ProductFamilyPhoto } from './ProductFamilyPhoto';
-import { DynaDaqOnePage } from './DynaDaqOnePage';
+import { DynaDaqOnePage, type SoftwareView } from './DynaDaqOnePage';
 import { StoreBadgeButton } from './DownloadBadges';
 import { HardwareProductPage } from './HardwareProductPage';
 import { jumpToSection } from './ProductPageLayout';
@@ -32,6 +32,13 @@ interface SubPagesProps {
   onAddToCart: (product: ProductItem) => void;
   onSelectArticle: (article: NewsArticle) => void;
 }
+
+const SOFTWARE_VIEWS: Partial<Record<PageId, SoftwareView>> = {
+  software: 'overview',
+  'software-requirements': 'requirements',
+  'software-downloads': 'downloads',
+  'software-training': 'training',
+};
 
 export function SubPages({
   page,
@@ -183,8 +190,9 @@ export function SubPages({
     );
   }
 
-  if (page === 'software') {
-    return <DynaDaqOnePage onNavigate={onNavigate} />;
+  const softwareView = SOFTWARE_VIEWS[page];
+  if (softwareView) {
+    return <DynaDaqOnePage view={softwareView} onNavigate={onNavigate} />;
   }
 
   if (page === 'product-vr' || page === 'specifications-vr' || page === 'compare-vr') {

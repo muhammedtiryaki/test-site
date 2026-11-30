@@ -223,7 +223,8 @@ export function Navbar({
                 onClick={() => handleNav('products')}
                 className={`inline-flex items-center gap-1 py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   ['products', 'product-vr', 'product-bps', 'product-vdl', 'specifications-vr', 'specifications-bps',
-                    'specifications-vdl', 'compare-vr', 'compare-bps', 'software'].includes(
+                    'specifications-vdl', 'compare-vr', 'compare-bps', 'software', 'software-requirements',
+                    'software-downloads', 'software-training'].includes(
                     currentPage
                   )
                     ? 'text-[#111315] border-[#f37421]'

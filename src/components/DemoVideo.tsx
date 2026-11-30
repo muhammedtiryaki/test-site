@@ -16,6 +16,8 @@ interface DemoVideoProps {
   mobile?: DemoVideoSource;
   caption: ReactNode;
   mobileCaption?: ReactNode;
+  /** Never starts by itself, on any device. */
+  manual?: boolean;
 }
 
 const PHONE = '(max-width: 767px)';
@@ -40,9 +42,9 @@ type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
 let playing: HTMLVideoElement | null = null;
 
 /** Short silent clip: loads near the viewport, plays once while visible, then offers Replay. */
-export function DemoVideo({ title, desktop, mobile, caption, mobileCaption }: DemoVideoProps) {
+export function DemoVideo({ title, desktop, mobile, caption, mobileCaption, manual = false }: DemoVideoProps) {
   const isPhone = useMediaQuery(PHONE);
-  const autoplay = useMediaQuery(AUTOPLAY);
+  const autoplay = useMediaQuery(AUTOPLAY) && !manual;
   const clip = isPhone && mobile ? mobile : desktop;
 
   const frameRef = useRef<HTMLDivElement | null>(null);
@@ -134,7 +136,7 @@ export function DemoVideo({ title, desktop, mobile, caption, mobileCaption }: De
     <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white shadow-sm">
       <div
         ref={frameRef}
-        className="relative bg-[#17181b]"
+        className="relative bg-neutral-100"
         style={{ aspectRatio: `${clip.width} / ${clip.height}` }}
       >
         {failed ? (

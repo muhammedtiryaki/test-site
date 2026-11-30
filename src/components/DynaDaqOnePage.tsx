@@ -2,11 +2,23 @@ import { useState, useRef, MouseEvent, TouchEvent } from 'react';
 import { ArrowRight, Maximize2, X } from 'lucide-react';
 import { DYNADAQ_IMAGES, DYNADAQ_ONE_DOWNLOADS, PageId } from '../data/dynadaqData';
 import { DemoVideo } from './DemoVideo';
+import { DynaDaqOneReleases } from './DynaDaqOneReleases';
+import { DynaDaqOneTraining } from './DynaDaqOneTraining';
 import { SmartImage } from './SmartImage';
 import { StoreBadgeButton } from './DownloadBadges';
 import { ProductPageLayout } from './ProductPageLayout';
 
+export type SoftwareView = 'overview' | 'requirements' | 'downloads' | 'training';
+
+const MENU: ReadonlyArray<readonly [SoftwareView, string, PageId]> = [
+  ['overview', 'Overview', 'software'],
+  ['requirements', 'System Requirements', 'software-requirements'],
+  ['downloads', 'Downloads', 'software-downloads'],
+  ['training', 'Training', 'software-training'],
+];
+
 interface DynaDaqOnePageProps {
+  view: SoftwareView;
   onNavigate: (page: PageId) => void;
 }
 
@@ -16,7 +28,7 @@ interface LightboxState {
   caption?: string;
 }
 
-export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
+export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
   const [measureView, setMeasureView] = useState<'separated' | 'combined'>('separated');
   const [themeSplit, setThemeSplit] = useState(50);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
@@ -50,17 +62,13 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
       <ProductPageLayout
         title="DynaDAQ One"
         subtitle="Measurement and analysis software for Windows and Android"
-        onBack={() => onNavigate('products')}
-        navigationLabel="DynaDAQ One page sections"
-        sections={[
-          ['dyna-overview', 'Overview'], ['dyna-features', 'Features'], ['dyna-setup', 'Setup'],
-          ['dyna-measure', 'Measure'], ['dyna-analyze', 'Analyze'], ['dyna-export', 'Export'],
-          ['dyna-appearance', 'Appearance'], ['dyna-devices', 'Compatible devices'],
-          ['dyna-android', 'Android'], ['dyna-download', 'Downloads'],
-        ]}
+        navigationLabel="DynaDAQ One pages"
+        sections={MENU.map(([id, label, page]) => [id, label, () => onNavigate(page)] as const)}
+        currentSection={view}
       >
-        <section id="dyna-overview" tabIndex={-1} className="scroll-mt-28 space-y-5 pb-8 sm:pb-9">
-          <h2 className="text-2xl font-semibold tracking-tight md:text-[28px]">Overview</h2>
+      {view === 'overview' && (
+      <>
+        <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-5 pb-8 sm:pb-9">
           <p className="max-w-3xl text-sm leading-relaxed text-neutral-600 sm:text-base">
             Set up compatible DynaDAQ devices over USB, monitor signals with live plots and FFT, and analyze
             recordings with filters, range statistics and spectra. Export results to CSV or MATLAB.
@@ -107,9 +115,6 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
       <section id="dyna-features" tabIndex={-1} className="scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9">
         <div className="min-w-0 space-y-8">
           <div>
-            <p className="text-sm font-semibold text-[#f37421]">
-              Features
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315] mt-1">
               Every step of a measurement in one app
             </h2>
@@ -160,9 +165,6 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
       <section id="dyna-setup" tabIndex={-1} className="scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9">
         <div className="min-w-0 space-y-14">
           <div className="max-w-3xl space-y-3">
-            <p className="text-sm font-semibold text-[#f37421] tabular-nums">
-              01. Setup
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
               Device settings from the software
             </h2>
@@ -295,9 +297,6 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
         <div className="min-w-0 space-y-14">
           <div className="space-y-6">
             <div className="max-w-3xl space-y-3">
-              <p className="text-sm font-semibold text-[#f37421] tabular-nums">
-                02. Measure
-              </p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
                 Live data, axis by axis or on one plot
               </h2>
@@ -435,9 +434,6 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
       <section id="dyna-analyze" tabIndex={-1} className="scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9">
         <div className="min-w-0 space-y-14">
           <div className="max-w-3xl space-y-3">
-            <p className="text-sm font-semibold text-[#f37421] tabular-nums">
-              03. Analyze
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
               Work through recordings range by range
             </h2>
@@ -573,9 +569,6 @@ export function DynaDaqOnePage({ onNavigate }: DynaDaqOnePageProps) {
       <section id="dyna-export" tabIndex={-1} className="scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9">
         <div className="min-w-0 space-y-10">
           <div className="max-w-3xl space-y-3">
-            <p className="text-sm font-semibold text-[#f37421] tabular-nums">
-              04. Export
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
               Take the data into the tools you use
             </h2>
@@ -652,9 +645,6 @@ time_s,X_g,Y_g,Z_g
       <section id="dyna-appearance" tabIndex={-1} className="scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9">
         <div className="min-w-0 space-y-8">
           <div className="max-w-3xl space-y-3">
-            <p className="text-sm font-semibold text-[#f37421]">
-              Appearance
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
               Dark or light, desktop or tablet
             </h2>
@@ -679,7 +669,7 @@ time_s,X_g,Y_g,Z_g
               loading="lazy"
               width={1582}
               height={991}
-              src={DYNADAQ_IMAGES.oneAnalyzeFilteredLight}
+              src={DYNADAQ_IMAGES.oneAnalyzeFiltered}
               alt="DynaDAQ One Light Theme"
               className="block w-full h-auto pointer-events-none"
             />
@@ -692,7 +682,7 @@ time_s,X_g,Y_g,Z_g
                 loading="lazy"
                 width={1582}
                 height={991}
-                src={DYNADAQ_IMAGES.oneAnalyzeFiltered}
+                src={DYNADAQ_IMAGES.oneAnalyzeFilteredDark}
                 alt="DynaDAQ One Dark Theme"
                 className="block w-full h-auto"
               />
@@ -723,9 +713,6 @@ time_s,X_g,Y_g,Z_g
       <section id="dyna-devices" tabIndex={-1} className="scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9">
         <div className="min-w-0 space-y-16">
           <div className="space-y-4">
-            <p className="text-sm font-semibold text-[#f37421]">
-              Devices
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
               On its own or all together
             </h2>
@@ -951,9 +938,6 @@ time_s,X_g,Y_g,Z_g
       <section id="dyna-android" tabIndex={-1} className="scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9">
         <div className="min-w-0 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <p className="text-sm font-semibold text-[#f37421]">
-              Android Field Testing
-            </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
               In the field with a phone or tablet
             </h2>
@@ -1038,47 +1022,22 @@ time_s,X_g,Y_g,Z_g
         </div>
       </section>
 
-      {/* 10. SYSTEM REQUIREMENTS & DOWNLOAD */}
-      <section id="dyna-download" tabIndex={-1} className="scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9">
-        <div className="min-w-0 space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-6">
-            <div>
-              <p className="text-sm font-semibold text-[#f37421]">
-                Download
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315] mt-1">
-                Windows or Android
-              </h2>
-              <p className="text-sm sm:text-base text-neutral-600 mt-2">
-                Runs on the office PC and on a tablet in the field.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('downloads')}
-              className="text-sm font-semibold text-[#f37421] hover:text-[#dc6314] inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              View All Manuals & Datasheets
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+      </>
+      )}
+
+      {/* SYSTEM REQUIREMENTS (own page) */}
+      {view === 'requirements' && (
+      <section id="dyna-requirements" tabIndex={-1} className="pb-8 sm:pb-9">
+        <div className="min-w-0 space-y-8">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
+            System Requirements
+          </h2>
 
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Windows Card */}
             <div className="bg-[#FAFAFA] border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-[#111315]">Windows</h3>
-                    <p className="text-xs text-neutral-500 mt-0.5 tabular-nums">.exe · ~30 MB</p>
-                  </div>
-                  <StoreBadgeButton
-                    href={DYNADAQ_ONE_DOWNLOADS.windowsExe}
-                    platform="windows"
-                    eyebrow="For Windows"
-                    label="Download Now"
-                  />
-                </div>
+                <h3 className="font-display text-2xl font-semibold text-[#111315]">Windows</h3>
 
                 <div className="border-t border-neutral-200 divide-y divide-neutral-200 text-xs sm:text-sm">
                   <div className="grid grid-cols-5 gap-3 py-2.5 text-xs font-semibold">
@@ -1114,18 +1073,7 @@ time_s,X_g,Y_g,Z_g
             {/* Android Card */}
             <div className="bg-[#FAFAFA] border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-[#111315]">Android</h3>
-                    <p className="text-xs text-neutral-500 mt-0.5 tabular-nums">.apk · ~68 MB</p>
-                  </div>
-                  <StoreBadgeButton
-                    href={DYNADAQ_ONE_DOWNLOADS.androidApk}
-                    platform="android"
-                    eyebrow="For Android"
-                    label="Download APK"
-                  />
-                </div>
+                <h3 className="font-display text-2xl font-semibold text-[#111315]">Android</h3>
 
                 <div className="border-t border-neutral-200 divide-y divide-neutral-200 text-xs sm:text-sm">
                   <div className="grid grid-cols-5 gap-3 py-2.5 text-xs font-semibold">
@@ -1161,6 +1109,57 @@ time_s,X_g,Y_g,Z_g
           </div>
         </div>
       </section>
+      )}
+
+      {/* DOWNLOADS (own page) */}
+      {view === 'downloads' && (
+      <section id="dyna-download" tabIndex={-1} className="pb-8 sm:pb-9">
+        <div className="min-w-0 space-y-10">
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
+                  Downloads
+                </h2>
+                <p className="text-sm sm:text-base text-neutral-600 mt-2">
+                  These buttons download the latest version.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('downloads')}
+                className="min-h-11 text-sm font-semibold text-[#f37421] hover:text-[#dc6314] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                View All Manuals & Datasheets
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.windowsExe} platform="windows" eyebrow="For Windows (.exe)" label="Download Now" />
+              <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
+            </div>
+          </div>
+
+          <DynaDaqOneReleases />
+        </div>
+      </section>
+      )}
+
+      {/* TRAINING (own page) */}
+      {view === 'training' && (
+      <section id="dyna-training" tabIndex={-1} className="pb-8 sm:pb-9">
+        <div className="min-w-0 space-y-8">
+          <div className="max-w-3xl space-y-3">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">Training</h2>
+            <p className="text-base text-neutral-600 leading-relaxed">
+              Short steps for the most common tasks, from the first connection to the exported file.
+            </p>
+          </div>
+
+          <DynaDaqOneTraining />
+        </div>
+      </section>
+      )}
 
       </ProductPageLayout>
       {/* Lightbox Modal for full-size screenshot inspection */}
