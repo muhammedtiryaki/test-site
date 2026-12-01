@@ -100,9 +100,9 @@ export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = tru
   );
 }
 
-export function ProductOverviewIntro({ image, alt, children, imageClass = 'max-w-lg', media }: { image: string; alt: string; children: ReactNode; imageClass?: string; media?: ReactNode }) {
+export function ProductOverviewIntro({ image, alt, children, imageClass = 'max-w-lg', media, wideMedia }: { image: string; alt: string; children: ReactNode; imageClass?: string; media?: ReactNode; wideMedia?: boolean }) {
   return (
-    <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,48%)] sm:gap-8">
+    <div className={'grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,48%)] sm:gap-8' + (wideMedia ? ' lg:grid-cols-[minmax(0,1fr)_minmax(0,55%)]' : '')}>
       <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">{children}</div>
       {media ?? <SmartImage src={image} alt={alt} className={'mx-auto w-full object-contain ' + imageClass} />}
     </div>

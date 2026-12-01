@@ -11,9 +11,10 @@ export interface GalleryVariant {
 interface ProductGalleryProps {
   name: string;
   variants: readonly GalleryVariant[];
+  large?: boolean;
 }
 
-export function ProductGallery({ name, variants }: ProductGalleryProps) {
+export function ProductGallery({ name, variants, large }: ProductGalleryProps) {
   const [variantId, setVariantId] = useState(variants[0].id);
   const [index, setIndex] = useState(0);
   const variant = variants.find(({ id }) => id === variantId) ?? variants[0];
@@ -39,8 +40,9 @@ export function ProductGallery({ name, variants }: ProductGalleryProps) {
             </li>
           ))}
         </ul>
-        <div className="relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-1">
-          <SmartImage src={variant.images[index]} alt={`DynaDAQ ${label}, photo ${index + 1} of ${count}`} className="h-auto max-h-64 w-80 max-w-full object-contain" />
+        <div className={'relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-1' + (large ? ' min-h-64 lg:min-h-[clamp(20rem,29vw,23rem)]' : '')}>
+          <SmartImage src={variant.images[index]} alt={`DynaDAQ ${label}, photo ${index + 1} of ${count}`}
+            className={large ? 'absolute inset-0 size-full object-contain p-2 sm:p-3' : 'h-auto max-h-64 w-80 max-w-full object-contain'} />
           <div className="absolute right-2 bottom-2 flex gap-2">
             <button type="button" aria-label="Previous photo" onClick={() => go(index - 1)} className={arrow}><ChevronLeft className="size-4" /></button>
             <button type="button" aria-label="Next photo" onClick={() => go(index + 1)} className={arrow}><ChevronRight className="size-4" /></button>
