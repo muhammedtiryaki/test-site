@@ -26,32 +26,12 @@ const groups = [
       ['Channel filtering', 'Low-pass cutoff at one-quarter of the sample rate. Supports static acceleration and tilt.', 'Sinc³ low-pass filter. The −3 dB bandwidth is about 26% of the sample rate.', '–'],
     ],
   },
-  {
-    title: 'Housing & Mounting',
-    rows: [
-      ['Housing material', 'Aluminum / Stainless Steel'],
-      ['Dimensions (L × W × T)', '48 × 48 × 22 mm (800 mAh) / 48 × 48 × 30 mm (1,600 mAh)'],
-      ['Weight (without cable)', '72 g (800 mAh) / 100 g (1,600 mAh)'],
-      ['Ingress protection', 'IP20 (contact us for more)'],
-      ['Operating temperature', '−10 °C to +55 °C'],
-      ['Shock limit', '+2,500 g'],
-      ['Mounting', 'Adhesive or M3 screw holes'],
-    ],
-  },
-  {
-    title: 'Power & Storage',
-    rows: [
-      ['Battery', '800 mAh or 1,600 mAh'],
-      ['Onboard storage', '16 GB or 32 GB'],
-      ['Charging & data transfer', 'USB Type‑C · 5 V charging'],
-    ],
-  },
 ];
 
 export function VrSpecificationsTable() {
   return (
     <>
-      <p className="mb-2 text-xs text-neutral-600 sm:hidden">Swipe to see all sensor columns.</p>
+      <p className="mb-2 text-xs text-neutral-600 @min-[35rem]:hidden">Scroll to see all sensor columns.</p>
       <div role="region" aria-label="VR sensor specifications" tabIndex={0}
         className="relative overflow-x-auto rounded-xl border border-neutral-200">
         <table className="w-full min-w-[35rem] table-fixed border-separate border-spacing-0 text-left text-sm">
@@ -69,10 +49,10 @@ export function VrSpecificationsTable() {
                 </th>
               </tr>
               {rows.map(([label, ...values]) => (
-                <tr key={label} className="bg-white">
+                <tr key={label} className="odd:bg-white even:bg-[#FAFAFA]">
                   <th scope="row" className="sticky left-0 z-10 border-t border-neutral-100 bg-inherit px-3 py-2.5 align-top font-medium sm:px-4">{label}</th>
                   {values.map((value, index) => (
-                    <td key={sensors[index]} colSpan={values.length === 1 ? 3 : undefined}
+                    <td key={sensors[index]}
                       className="border-t border-neutral-100 px-3 py-2.5 align-top text-neutral-700 sm:px-4">{value}</td>
                   ))}
                 </tr>

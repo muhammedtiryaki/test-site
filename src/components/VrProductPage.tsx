@@ -1,5 +1,5 @@
 import { DOWNLOAD_ITEMS, DYNADAQ_IMAGES } from '../data/dynadaqData';
-import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionHeading as heading, productSectionLinks, type ProductView } from './ProductPageLayout';
+import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionLinks, type ProductView } from './ProductPageLayout';
 import { SmartImage } from './SmartImage';
 import { SpecificationGroups, type SpecificationGroup } from './SpecificationGroups';
 import { VrSpecificationsTable } from './VrSpecificationsTable';
@@ -63,10 +63,13 @@ const detailGroups: SpecificationGroup[] = [
     ['Test condition', 'Continuous recording on a fully charged battery at approximately 25 °C'],
   ] },
   { title: 'Mechanical and environmental', entries: [
+    ['Housing material', 'Aluminum / Stainless Steel'],
     ['800 mAh model', '48 × 48 × 22 mm · 72 g without cable'],
     ['1,600 mAh model', '48 × 48 × 30 mm · 100 g without cable'],
     ['Mounting', 'Adhesive or M3 screws. The user guide recommends 0.6 N·m on aluminum.'],
     ['Operating temperature', '−10 °C to +55 °C'],
+    ['Ingress protection', 'IP20 (contact us for more)'],
+    ['Shock limit', '+2,500 g'],
   ] },
   { title: 'Interface and calibration', entries: [
     ['Connector', 'USB Type-C for configuration, charging and data transfer'],
@@ -108,13 +111,13 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
       {view === 'compare' && <VrComparison />}
       {view === 'specifications' && (
         <div className="space-y-8">
-          <section aria-labelledby="vr-hardware-details">
-            <h2 id="vr-hardware-details" className={heading + ' mb-4'}>Recorder Details</h2>
-            <SpecificationGroups groups={detailGroups} />
-          </section>
-          <section aria-labelledby="vr-sensor-specifications">
-            <h2 id="vr-sensor-specifications" className={heading + ' mb-4'}>Sensor Specifications</h2>
+          <section aria-labelledby="vr-sensor-specifications" className="@container">
+            <h2 id="vr-sensor-specifications" className="mb-3 text-xl font-semibold tracking-tight">Sensor Specifications</h2>
             <VrSpecificationsTable />
+          </section>
+          <section aria-labelledby="vr-hardware-details">
+            <h2 id="vr-hardware-details" className="mb-3 text-xl font-semibold tracking-tight">Recorder Details</h2>
+            <SpecificationGroups groups={detailGroups} compact />
           </section>
         </div>
       )}
