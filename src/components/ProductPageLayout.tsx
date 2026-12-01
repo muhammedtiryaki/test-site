@@ -20,6 +20,7 @@ export function productSectionLinks(
 
 interface ProductPageLayoutProps {
   title: string;
+  hideTitle?: boolean;
   subtitle: string;
   onBack?: () => void;
   navigationLabel: string;
@@ -37,7 +38,7 @@ export function jumpToSection(id: string) {
   section?.scrollIntoView({ block: 'start' });
 }
 
-export function ProductPageLayout({ title, subtitle, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
+export function ProductPageLayout({ title, hideTitle, subtitle, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
   return (
     <div className="bg-white">
       <header className="border-b border-neutral-200 bg-[#F7F7F7]">
@@ -47,8 +48,8 @@ export function ProductPageLayout({ title, subtitle, onBack, navigationLabel, se
               <ArrowLeft className="size-4 text-[#f37421]" /> All products
             </button>
           )}
-          <h1 className="text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-[28px]">{title}</h1>
-          <p className="mt-1 text-sm text-neutral-600">{subtitle}</p>
+          <h1 className={hideTitle ? 'sr-only' : 'text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-[28px]'}>{title}</h1>
+          <p className={'text-sm text-neutral-600' + (hideTitle ? '' : ' mt-1')}>{subtitle}</p>
         </div>
       </header>
       <div className={productPageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>

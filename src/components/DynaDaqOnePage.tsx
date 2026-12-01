@@ -61,6 +61,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
     <>
       <ProductPageLayout
         title="DynaDAQ One"
+        hideTitle
         subtitle="Measurement and analysis software for Windows and Android"
         navigationLabel="DynaDAQ One pages"
         sections={MENU.map(([id, label, page]) => [id, label, () => onNavigate(page)] as const)}
@@ -69,14 +70,20 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
       {view === 'overview' && (
       <>
         <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-5 pb-8 sm:pb-9">
-          <p className="max-w-3xl text-sm leading-relaxed text-neutral-600 sm:text-base">
-            Set up compatible DynaDAQ devices over USB, monitor signals with live plots and FFT, and analyze
-            recordings with filters, range statistics and spectra. Export results to CSV or MATLAB.
-            DynaDAQ One also opens existing DynaDAQ VR recordings.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.windowsExe} platform="windows" eyebrow="For Windows (.exe)" label="Download Now" />
-            <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
+          <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(6rem,25%)] sm:gap-8">
+            <div className="space-y-5">
+              <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
+                Set up compatible DynaDAQ devices over USB, monitor signals with live plots and FFT, and analyze
+                recordings with filters, range statistics and spectra. Export results to CSV or MATLAB.
+                DynaDAQ One also opens existing DynaDAQ VR recordings.
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.windowsExe} platform="windows" eyebrow="For Windows (.exe)" label="Download Now" />
+                <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
+              </div>
+            </div>
+            <SmartImage src={DYNADAQ_IMAGES.oneAppIcon} alt="DynaDAQ One app icon" width={500} height={500}
+              className="mx-auto w-full max-w-20 object-contain sm:max-w-28 lg:max-w-36" />
           </div>
           {/* Full-width Hero Software Screenshot */}
           <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">
@@ -120,7 +127,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ul className="list-disc space-y-3 pl-5 text-sm leading-relaxed text-neutral-600 marker:text-[#f37421]">
             {[
               {
                 title: 'Automatic device detection',
@@ -147,17 +154,11 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                 desc: 'Opens VR SD card recordings; exports the selected range as CSV or MATLAB .mat.',
               },
             ].map((feat) => (
-              <div
-                key={feat.title}
-                className="bg-[#FAFAFA] border border-neutral-200 rounded-xl p-6 space-y-2"
-              >
-                <h3 className="font-display text-lg font-semibold text-[#111315]">
-                  {feat.title}
-                </h3>
-                <p className="text-sm text-neutral-600 leading-relaxed">{feat.desc}</p>
-              </div>
+              <li key={feat.title}>
+                <strong className="font-semibold text-[#111315]">{feat.title}.</strong> {feat.desc}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
