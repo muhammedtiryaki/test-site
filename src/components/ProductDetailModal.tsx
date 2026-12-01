@@ -1,6 +1,7 @@
 import { X, Check } from 'lucide-react';
 import { ProductItem } from '../data/dynadaqData';
 import { SmartImage } from './SmartImage';
+import { productPageAction } from './ProductPageLayout';
 
 interface ProductDetailModalProps {
   product: ProductItem | null;
@@ -109,16 +110,23 @@ export function ProductDetailModal({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  onAddToCart(product);
-                  onClose();
-                }}
-                className="px-6 py-3 rounded-lg text-sm font-semibold text-white bg-[#f37421] hover:bg-[#dc6314] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                Add to Cart
-              </button>
+              <div className="flex flex-wrap gap-2">
+                {product.family === 'vr' && (
+                  <a className={productPageAction} href={product.purchaseUrl ?? `mailto:dynalabs@dynalabs.com.tr?subject=${encodeURIComponent(`Availability of ${product.code}`)}`}>
+                    {product.purchaseUrl ? 'Buy on DynaDAQ' : 'Request availability'}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onAddToCart(product);
+                    onClose();
+                  }}
+                  className="px-6 py-3 rounded-lg text-sm font-semibold text-white bg-[#f37421] hover:bg-[#dc6314] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Add to Cart
+                </button>
+              </div>
             </div>
           </div>
         </div>

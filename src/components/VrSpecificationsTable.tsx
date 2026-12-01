@@ -13,7 +13,7 @@ const sensorGroups = [
     title: 'Sampling & Measurement',
     rows: [
       ['Maximum sample rate', '4,000 Hz', '20,000 Hz', '100 Hz (fixed)'],
-      ['Accelerometer range', '±10, ±20, ±40 g', '±25, ±50, ±100, ±200, ±500, ±1,000, ±2,000 g', '±16 g'],
+      ['Accelerometer range', '±10 or ±40 g', '±25, ±50, ±100, ±200, ±500, ±1,000, ±2,000 g', '±16 g'],
       ['Gyroscope range', '–', '–', '125–2,000 °/s'],
       ['Magnetometer', '–', '–', '±1,300 µT (x, y) / ±2,500 µT (z). Resolution ~0.3 µT.'],
       ['IMU outputs', '–', '–', 'Acceleration, angular velocity and Euler angles'],

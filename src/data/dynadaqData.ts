@@ -62,6 +62,7 @@ export interface ProductItem {
   highlights: string[];
   specs: ProductSpec[];
   recordingNote?: string;
+  purchaseUrl?: string;
 }
 
 export interface ApplicationArea {
@@ -208,151 +209,72 @@ export const PRODUCT_FAMILIES: ProductFamilyCard[] = [
   },
 ];
 
+const vrBatteries = [
+  { suffix: 'S', capacity: 800, thickness: 22, image: DYNADAQ_IMAGES.prodVr800, basePrice: 1750 },
+  { suffix: 'D', capacity: 1600, thickness: 30, image: DYNADAQ_IMAGES.prodVr1600, basePrice: 2250 },
+] as const;
+
+// Public Shopify product handles for the matching sensor and battery configurations.
+const vrShopHandles: Readonly<Record<string, string>> = {
+  'VR-C10-S': 'vr1da-1', 'VR-C10-D': 'vr2da-1',
+  'VR-C40-S': 'vr1dd', 'VR-C40-D': 'vr2dd-2',
+  'VR-C10P50-S': 'vr3am', 'VR-C10P50-D': 'vr4am',
+  'VR-C10P100-S': 'vr3an', 'VR-C10P100-D': 'vr4an',
+  'VR-C40P50-S': 'vr3au', 'VR-C40P50-D': 'vr4au',
+  'VR-C40P100-S': 'vr3av', 'VR-C40P100-D': 'vr4av',
+};
+
+const capacitiveRanges = [10, 40];
+const piezoelectricRanges = [25, 50, 100, 200, 500, 1000, 2000];
+const vrSensorConfigurations = [
+  ...capacitiveRanges.map((capacitiveRange) => ({ capacitiveRange, piezoelectricRange: null })),
+  ...capacitiveRanges.flatMap((capacitiveRange) =>
+    piezoelectricRanges.map((piezoelectricRange) => ({ capacitiveRange, piezoelectricRange }))),
+];
+
+export const VR_MODELS = vrSensorConfigurations.flatMap(({ capacitiveRange, piezoelectricRange }) =>
+  vrBatteries.map(({ suffix, capacity, thickness, image, basePrice }) => {
+    const piezoCode = piezoelectricRange === null ? '' : `P${piezoelectricRange}`;
+    const code = `VR-C${capacitiveRange}${piezoCode}-${suffix}`;
+    const storage = piezoelectricRange === null ? '16 GB' : '32 GB';
+    const battery = `${capacity.toLocaleString('en-IE')} mAh`;
+    const range = piezoelectricRange === null
+      ? `±${capacitiveRange} g digital capacitive`
+      : `±${capacitiveRange} g digital capacitive + ±${piezoelectricRange.toLocaleString('en-IE')} g piezoelectric`;
+    const rate = piezoelectricRange === null ? 'Up to 4,000 Hz' : 'Up to 4,000 Hz capacitive / 20,000 Hz piezoelectric';
+    const dimensions = `48 × 48 × ${thickness} mm`;
+    const handle = vrShopHandles[code];
+    const product = {
+      id: code.toLowerCase(),
+      code,
+      family: 'vr',
+      familyLabel: 'VR - Vibration Recorder',
+      name: code,
+      tagline: `${range} with ${storage} storage, a ${battery} battery and integrated IMU.`,
+      priceEur: basePrice + (piezoelectricRange === null ? 0 : 500),
+      image,
+      highlights: [range, `${storage} storage · ${battery} battery`, 'Integrated IMU'],
+      specs: [
+        { label: 'Digital capacitive range', value: `±${capacitiveRange} g` },
+        { label: 'Piezoelectric range', value: piezoelectricRange === null ? '—' : `±${piezoelectricRange.toLocaleString('en-IE')} g` },
+        { label: 'Maximum sample rate', value: rate },
+        { label: 'Bandwidth (3 dB)', value: piezoelectricRange === null ? 'DC–950 Hz' : 'DC–950 Hz capacitive / 5,000 Hz piezoelectric' },
+        { label: 'Onboard storage', value: storage },
+        { label: 'Battery capacity', value: battery },
+        { label: 'IMU', value: 'Standard' },
+        { label: 'Dimensions', value: dimensions },
+        { label: 'Housing protection', value: 'IP20' },
+      ],
+      recordingNote: `The hardware guide lists up to ${suffix === 'S' ? 30 : 60} hours at 125 Hz or ${suffix === 'S' ? 24 : 48} hours at 4,000 Hz on a fully charged ${battery} battery at approximately 25 °C.`,
+      purchaseUrl: handle ? `https://dynadaq.com/products/${handle}` : undefined,
+    } satisfies ProductItem;
+
+    return { ...product, capacitiveRange, piezoelectricRange, storage, battery, serialExample: `${code}-0001` };
+  }),
+);
+
 export const PRODUCTS: ProductItem[] = [
-  {
-    id: 'vr1da',
-    code: 'VR1DA',
-    family: 'vr',
-    familyLabel: 'VR - Vibration Recorder',
-    name: 'VR1DA',
-    tagline:
-      'Digital capacitive ±10 g triaxial vibration recorder with 16 GB storage and an 800 mAh battery.',
-    priceEur: 1750,
-    image: DYNADAQ_IMAGES.prodVr800,
-    highlights: [
-      'Sample Rate: up to 4,000 Hz',
-      'Measurement Range: ±10 g',
-      '16 GB storage · 800 mAh battery · 48 × 48 × 22 mm',
-    ],
-    specs: [
-      { label: 'Sensor Type', value: 'Digital Capacitive (20-bit)' },
-      { label: 'Sample Rate', value: 'Up to 4,000 Hz' },
-      { label: 'Measurement Range', value: '±10 g' },
-      { label: 'Frequency Range (3 dB)', value: 'Up to 950 Hz (DC)' },
-      { label: 'Housing Material', value: 'Aluminum / Stainless Steel · IP20' },
-      { label: 'Dimensions', value: '48 × 48 × 22 mm' },
-      { label: 'Battery & Storage', value: '800 mAh · 16 GB' },
-    ],
-    recordingNote:
-      'The hardware guide lists up to 30 hours at 125 Hz or 24 hours at 4,000 Hz on a fully charged 800 mAh battery at approximately 25 °C.',
-  },
-  {
-    id: 'vr1dd',
-    code: 'VR1DD',
-    family: 'vr',
-    familyLabel: 'VR - Vibration Recorder',
-    name: 'VR1DD',
-    tagline:
-      'Digital Capacitive ±40 g triaxial vibration and shock logger, 4.0 kHz max sample rate, 16 GB storage, 800 mAh battery.',
-    priceEur: 1750,
-    image: DYNADAQ_IMAGES.prodVr800,
-    highlights: [
-      'Sensor Type: Digital Capacitive ±40 g',
-      'Max Sample Rate: 4.0 kHz · 16 GB internal memory',
-      '800 mAh rechargeable battery (up to 22h standard continuous)',
-    ],
-    specs: [
-      { label: 'Sensor Type', value: 'Digital Capacitive' },
-      { label: 'Range', value: '±40 g' },
-      { label: 'Max. Sample Rate', value: '4.0 kHz' },
-      { label: 'Storage', value: '16 GB' },
-      { label: 'Battery Capacity', value: '800 mAh' },
-      { label: 'Export Formats', value: '.CSV (Excel), .TXT, .MAT (MATLAB)' },
-    ],
-  },
-  {
-    id: 'vr2da',
-    code: 'VR2DA',
-    family: 'vr',
-    familyLabel: 'VR - Vibration Recorder',
-    name: 'VR2DA',
-    tagline:
-      'Digital capacitive ±10 g vibration and shock recorder with 16 GB storage and a 1,600 mAh battery.',
-    priceEur: 2250,
-    image: DYNADAQ_IMAGES.prodVr1600,
-    highlights: [
-      'Sample Rate: up to 4,000 Hz (DC)',
-      'Frequency Range (3 dB): up to 950 Hz',
-      '16 GB storage · 1,600 mAh battery · IP20',
-    ],
-    specs: [
-      { label: 'Sensor Type', value: 'Digital Capacitive (20-bit)' },
-      { label: 'Sample Rate', value: 'Up to 4,000 Hz' },
-      { label: 'Measurement Range', value: '±10 g' },
-      { label: 'Frequency Range (3 dB)', value: 'Up to 950 Hz (DC)' },
-      { label: 'Dimensions & Protection', value: '48 × 48 × 30 mm · IP20' },
-      { label: 'Battery & Storage', value: '1,600 mAh · 16 GB' },
-    ],
-  },
-  {
-    id: 'vr2dd',
-    code: 'VR2DD',
-    family: 'vr',
-    familyLabel: 'VR - Vibration Recorder',
-    name: 'VR2DD',
-    tagline:
-      'Extended endurance Digital Capacitive ±40 g recorder with 16 GB memory and 1,600 mAh battery.',
-    priceEur: 2250,
-    image: DYNADAQ_IMAGES.prodVr1600,
-    highlights: [
-      'Digital Capacitive ±40 g · 4.0 kHz max sample rate',
-      '16 GB internal memory · 1,600 mAh battery',
-      'Trigger mode + single-button operation',
-    ],
-    specs: [
-      { label: 'Sensor Type', value: 'Digital Capacitive' },
-      { label: 'Range', value: '±40 g' },
-      { label: 'Max. Sample Rate', value: '4.0 kHz' },
-      { label: 'Storage', value: '16 GB' },
-      { label: 'Battery Capacity', value: '1,600 mAh' },
-    ],
-  },
-  {
-    id: 'vr3am',
-    code: 'VR3AM',
-    family: 'vr',
-    familyLabel: 'VR - Vibration Recorder',
-    name: 'VR3AM',
-    tagline:
-      'Dual-sensor recorder with ±10 g digital capacitive and ±50 g piezoelectric channels, 32 GB storage, and an 800 mAh battery.',
-    priceEur: 2250,
-    image: DYNADAQ_IMAGES.prodVr800,
-    highlights: [
-      'Sensor Type: Digital Capacitive + Piezoelectric',
-      'Range: ±10 g (digital) / ±50 g (piezoelectric)',
-      '32 GB storage · 800 mAh battery (VR3AN ±100 g available)',
-    ],
-    specs: [
-      { label: 'Sensor Type', value: 'Digital Capacitive + Piezoelectric' },
-      { label: 'Range', value: '±10 g (digital) / ±50 g (piezoelectric)' },
-      { label: 'Max. Sample Rate', value: '4 kHz (digital) / 20 kHz (piezoelectric)' },
-      { label: 'Storage', value: '32 GB' },
-      { label: 'Battery Capacity', value: '800 mAh' },
-    ],
-  },
-  {
-    id: 'vr4am',
-    code: 'VR4AM',
-    family: 'vr',
-    familyLabel: 'VR - Vibration Recorder',
-    name: 'VR4AM',
-    tagline:
-      'Dual-sensor recorder with ±10 g digital capacitive and ±50 g piezoelectric channels, 32 GB storage, and a 1,600 mAh battery.',
-    priceEur: 2750,
-    image: DYNADAQ_IMAGES.prodVr1600,
-    highlights: [
-      'Sensor Type: Digital Capacitive + Piezoelectric',
-      'Range: ±10 g (digital) / ±50 g (piezoelectric)',
-      '32 GB storage · 1,600 mAh battery (VR4AN/AU/AV variants)',
-    ],
-    specs: [
-      { label: 'Sensor Type', value: 'Digital Capacitive + Piezoelectric (IEPE)' },
-      { label: 'Range', value: '±10 g (digital) / ±50 g (piezoelectric)' },
-      { label: 'Max. Sample Rate', value: '4 kHz (digital) / 20 kHz (piezoelectric)' },
-      { label: 'Frequency Range (3 dB)', value: 'Up to 5,000 Hz (Piezo)' },
-      { label: 'Storage & Battery', value: '32 GB · 1,600 mAh' },
-    ],
-  },
+  ...VR_MODELS,
   {
     id: 'bps-50',
     code: 'BPS-50',
@@ -464,7 +386,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'Its wide 0–950 Hz response and 20-bit resolution enable precise capture of subtle low-frequency motion as well as more dynamic behaviors. Ideal for applications requiring accurate, long-term vibration profiling.',
     ],
     image: DYNADAQ_IMAGES.appVibration,
-    relatedProductIds: ['vr1da', 'vr1dd', 'vr2da'],
+    relatedProductIds: ['vr-c10-s', 'vr-c40-s', 'vr-c10-d'],
   },
   {
     id: 'shock-impact',
@@ -476,7 +398,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'The fast response and robust internal sensors ensure accurate characterization of transient events. Perfect for product validation, material testing, and impact sensitive environments.',
     ],
     image: DYNADAQ_IMAGES.appShock,
-    relatedProductIds: ['vr1da', 'vr1dd', 'vr2da', 'vr4am'],
+    relatedProductIds: ['vr-c10-s', 'vr-c40-s', 'vr-c10-d', 'vr-c10p50-d'],
   },
   {
     id: 'shipping-transport',
@@ -488,7 +410,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'This capability helps ensure product integrity, supports compliance with shipping standards, and offers a reliable way to identify potential damage risks across the entire transport chain.',
     ],
     image: DYNADAQ_IMAGES.appTransport,
-    relatedProductIds: ['vr1dd', 'bps-50'],
+    relatedProductIds: ['vr-c40-s', 'bps-50'],
   },
   {
     id: 'environmental-testing',
@@ -500,7 +422,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'The rugged aluminum/stainless-steel enclosure provides enhanced protection in challenging conditions, while its wide operating temperature range ensures consistent, dependable operation during demanding field work and environmental qualification processes.',
     ],
     image: DYNADAQ_IMAGES.appEnvironmental,
-    relatedProductIds: ['vr1da', 'vr2da', 'bps-50'],
+    relatedProductIds: ['vr-c10-s', 'vr-c10-d', 'bps-50'],
   },
   {
     id: 'machine-health',
@@ -512,7 +434,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'An effective solution for monitoring rotating machines, civil structures, and mechanical systems.',
     ],
     image: DYNADAQ_IMAGES.appMachineHealth,
-    relatedProductIds: ['vr1da', 'vr1dd', 'vr2da'],
+    relatedProductIds: ['vr-c10-s', 'vr-c40-s', 'vr-c10-d'],
   },
   {
     id: 'machine-learning',
@@ -524,7 +446,7 @@ export const APPLICATION_AREAS: ApplicationArea[] = [
       'This makes DynaDAQ a valuable data source for engineers and researchers developing intelligent monitoring, anomaly detection, and performance assessment systems.',
     ],
     image: DYNADAQ_IMAGES.appMl,
-    relatedProductIds: ['vr1da', 'vr1dd', 'vr2da'],
+    relatedProductIds: ['vr-c10-s', 'vr-c40-s', 'vr-c10-d'],
   },
 ];
 
