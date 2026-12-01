@@ -1,7 +1,8 @@
+import { ChevronDown } from 'lucide-react';
 import { DOWNLOAD_ITEMS, DYNADAQ_IMAGES } from '../data/dynadaqData';
 import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionLinks, type ProductView } from './ProductPageLayout';
 import { SmartImage } from './SmartImage';
-import { SpecificationGroups, type SpecificationGroup } from './SpecificationGroups';
+import { SpecificationEntries, type SpecificationGroup } from './SpecificationGroups';
 import { VrSpecificationsTable } from './VrSpecificationsTable';
 import { VrComparison } from './VrComparison';
 import { VrGallery } from './VrGallery';
@@ -110,15 +111,19 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
     >
       {view === 'compare' && <VrComparison />}
       {view === 'specifications' && (
-        <div className="space-y-8">
-          <section aria-labelledby="vr-sensor-specifications" className="@container">
-            <h2 id="vr-sensor-specifications" className="mb-3 text-xl font-semibold tracking-tight">Sensor Specifications</h2>
-            <VrSpecificationsTable />
-          </section>
-          <section aria-labelledby="vr-hardware-details">
-            <h2 id="vr-hardware-details" className="mb-3 text-xl font-semibold tracking-tight">Recorder Details</h2>
-            <SpecificationGroups groups={detailGroups} compact />
-          </section>
+        <div className="max-w-5xl divide-y divide-neutral-200 rounded-xl border border-neutral-200">
+          {[
+            { title: 'Sensor specifications', content: <VrSpecificationsTable /> },
+            ...detailGroups.map(({ title, entries }) => ({ title, content: <SpecificationEntries entries={entries} /> })),
+          ].map(({ title, content }) => (
+            <details key={title} name="vr-specifications" className="group">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-semibold text-[#111315] hover:bg-neutral-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#f37421] sm:px-5 sm:text-base [&::-webkit-details-marker]:hidden">
+                {title}
+                <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-neutral-500 group-open:rotate-180" />
+              </summary>
+              <div className="@container px-4 pb-4 sm:px-5">{content}</div>
+            </details>
+          ))}
         </div>
       )}
       {view === 'overview' && <>
