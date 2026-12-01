@@ -6,7 +6,7 @@ import { DynaDaqOneReleases } from './DynaDaqOneReleases';
 import { DynaDaqOneTraining } from './DynaDaqOneTraining';
 import { SmartImage } from './SmartImage';
 import { StoreBadgeButton } from './DownloadBadges';
-import { ProductPageLayout } from './ProductPageLayout';
+import { ProductPageHeading, ProductPageLayout } from './ProductPageLayout';
 
 export type SoftwareView = 'overview' | 'requirements' | 'downloads' | 'training';
 
@@ -61,7 +61,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
     <>
       <ProductPageLayout
         title="DynaDAQ One"
-        headingPlacement="content"
+        headingPlacement={view === 'overview' ? 'custom' : 'content'}
         subtitle="Measurement and analysis software for Windows and Android"
         navigationLabel="DynaDAQ One pages"
         sections={MENU.map(([id, label, page]) => [id, label, () => onNavigate(page)] as const)}
@@ -70,8 +70,11 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
       {view === 'overview' && (
       <>
         <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-5 pb-8 sm:pb-9">
-          <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(6rem,25%)] sm:gap-8">
+          <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(8rem,30%)] sm:gap-8">
             <div className="space-y-5">
+              <header>
+                <ProductPageHeading title="DynaDAQ One" subtitle="Measurement and analysis software for Windows and Android" />
+              </header>
               <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
                 <p>
                   DynaDAQ One brings device setup, measurement and analysis into one application.
@@ -86,12 +89,11 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.windowsExe} platform="windows" eyebrow="For Windows (.exe)" label="Download Now" />
                 <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
               </div>
             </div>
             <SmartImage src={DYNADAQ_IMAGES.oneAppIcon} alt="DynaDAQ One app icon" width={500} height={500}
-              className="mx-auto w-full max-w-28 object-contain sm:max-w-40 lg:max-w-52" />
+              className="mx-auto w-full max-w-40 object-contain sm:max-w-56 lg:max-w-72" />
           </div>
           {/* Full-width Hero Software Screenshot */}
           <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">

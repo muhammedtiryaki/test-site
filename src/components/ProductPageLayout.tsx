@@ -37,7 +37,7 @@ export function jumpToSection(id: string) {
   section?.scrollIntoView({ block: 'start' });
 }
 
-function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductPageLayoutProps, 'title' | 'subtitle' | 'hideTitle'>) {
+export function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductPageLayoutProps, 'title' | 'subtitle' | 'hideTitle'>) {
   return (
     <>
       <h1 className={hideTitle ? 'sr-only' : 'text-xl font-bold leading-tight tracking-tight text-[#111315] sm:text-2xl lg:text-[28px]'}>{title}</h1>
