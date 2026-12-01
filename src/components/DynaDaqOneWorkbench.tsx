@@ -23,8 +23,8 @@ export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
           <SmartImage
             src={DYNADAQ_IMAGES.oneWorkbenchDevices}
             alt="DynaDAQ One analysis screens on a laptop, tablet and phone"
-            width={1407}
-            height={849}
+            width={1379}
+            height={677}
             loading="lazy"
             className="relative w-full rounded-xl border border-neutral-200 sm:rounded-2xl"
           />
