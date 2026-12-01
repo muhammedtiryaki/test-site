@@ -61,7 +61,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
     <>
       <ProductPageLayout
         title="DynaDAQ One"
-        hideTitle
+        headingPlacement="content"
         subtitle="Measurement and analysis software for Windows and Android"
         navigationLabel="DynaDAQ One pages"
         sections={MENU.map(([id, label, page]) => [id, label, () => onNavigate(page)] as const)}
