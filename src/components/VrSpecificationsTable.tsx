@@ -35,29 +35,34 @@ export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: read
 
   return (
     <>
-      <p className="mb-2 text-xs text-neutral-600 @min-[35rem]:hidden">Scroll to see all sensor columns.</p>
+      <p className="mb-2 text-xs text-neutral-600 @min-[35rem]:hidden">Scroll sideways to compare all sensors.</p>
       <div role="region" aria-label="VR technical specifications table" tabIndex={0}
-        className="relative overflow-x-auto rounded-xl border border-neutral-200">
-        <table className="w-full min-w-[35rem] table-fixed border-separate border-spacing-0 text-left text-sm">
+        className="relative overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f37421]">
+        <table className="w-full min-w-[35rem] table-fixed border-separate border-spacing-0 text-left text-sm leading-relaxed">
           <thead>
-            <tr className="bg-[#F6F6F6]">
-              <th scope="col" className="sticky left-0 z-10 w-28 bg-inherit px-3 py-3 sm:w-[24%] sm:px-4">Specification</th>
-              {sensors.map((sensor) => <th key={sensor} scope="col" className="px-3 py-3 sm:px-4">{sensor}</th>)}
+            <tr className="bg-[#F3F3F3] text-[#111315]">
+              <th scope="col" className="sticky left-0 z-10 w-28 border-r border-r-neutral-200 border-b-2 border-b-[#f37421] bg-inherit px-3 py-3 font-semibold sm:w-[24%] sm:px-4">Specification</th>
+              {sensors.map((sensor) => (
+                <th key={sensor} scope="col" className="border-b-2 border-b-[#f37421] border-l border-l-neutral-200 px-3 py-3 font-semibold sm:px-4 [&:nth-child(2)]:border-l-0">{sensor}</th>
+              ))}
             </tr>
           </thead>
           {groups.map(({ title, rows }) => (
             <tbody key={title}>
-              <tr className="bg-[#F6F6F6]">
-                <th colSpan={4} scope="rowgroup" className="border-t border-neutral-200 px-3 py-2 text-xs font-semibold sm:px-4">
-                  <span className="sticky left-3">{title}</span>
+              <tr className="bg-[#F3F3F3]">
+                <th colSpan={4} scope="rowgroup" className="border-t border-neutral-200 px-3 py-2.5 font-semibold text-[#111315] sm:px-4">
+                  <span className="sticky left-3 inline-flex items-center gap-2.5 sm:left-4">
+                    <span aria-hidden="true" className="h-3.5 w-0.5 shrink-0 rounded-full bg-[#f37421]" />
+                    {title}
+                  </span>
                 </th>
               </tr>
               {rows.map(([label, ...values]) => (
-                <tr key={label} className="odd:bg-white even:bg-[#FAFAFA]">
-                  <th scope="row" className="sticky left-0 z-10 border-t border-neutral-100 bg-inherit px-3 py-2.5 align-top font-medium sm:px-4">{label}</th>
+                <tr key={label} className="odd:bg-white even:bg-[#F7F7F7]">
+                  <th scope="row" className="sticky left-0 z-10 border-t border-r border-neutral-200/80 bg-inherit px-3 py-2.5 align-top font-semibold text-[#111315] sm:px-4">{label}</th>
                   {values.map((value, index) => (
                     <td key={sensors[index]} colSpan={values.length === 1 ? sensors.length : undefined}
-                      className="border-t border-neutral-100 px-3 py-2.5 align-top text-neutral-700 sm:px-4">{value}</td>
+                      className="border-t border-l border-neutral-200/80 px-3 py-2.5 align-top text-neutral-700 tabular-nums sm:px-4 [&:nth-child(2)]:border-l-0">{value}</td>
                   ))}
                 </tr>
               ))}
