@@ -8,29 +8,33 @@ const select = 'min-w-0 w-full rounded-lg border border-neutral-300 bg-white px-
 const action = 'font-semibold underline decoration-neutral-400 underline-offset-4 hover:decoration-current';
 const capacitiveRanges = [...new Set(VR_MODELS.map((model) => model.capacitiveRange))];
 const piezoRanges = [...new Set(VR_MODELS.flatMap((model) => model.piezoelectricRange ?? []))];
+const batteryOptions = [...new Set(VR_MODELS.map((model) => model.battery))];
 const storageOptions = [...new Set(VR_MODELS.map((model) => model.storage))];
 
 export function VrComparison({ onSelectProduct }: { onSelectProduct: (product: ProductItem) => void }) {
   const [capacitive, setCapacitive] = useState('');
   const [piezo, setPiezo] = useState('');
   const [storage, setStorage] = useState('');
-  const hasFilters = Boolean(capacitive || piezo || storage);
+  const [battery, setBattery] = useState('');
+  const hasFilters = Boolean(capacitive || piezo || storage || battery);
   const matchingModels = VR_MODELS.map((model, index) => ({ model, position: index + 1 })).filter(({ model }) =>
     (!capacitive || model.capacitiveRange === Number(capacitive)) &&
     (!piezo || (piezo === 'none' ? model.piezoelectricRange === null :
       piezo === 'included' ? model.piezoelectricRange !== null : model.piezoelectricRange === Number(piezo))) &&
-    (!storage || model.storage === storage),
+    (!storage || model.storage === storage) &&
+    (!battery || model.battery === battery),
   );
 
   function clearFilters() {
     setCapacitive('');
     setPiezo('');
     setStorage('');
+    setBattery('');
   }
 
   return (
     <section aria-label="VR models" className="@container">
-      <fieldset className="mb-4 grid min-w-0 gap-3 rounded-xl border border-neutral-200 bg-[#F7F7F7] p-4 @min-[36rem]:grid-cols-3">
+      <fieldset className="mb-4 grid min-w-0 gap-3 rounded-xl border border-neutral-200 bg-[#F7F7F7] p-4 @min-[36rem]:grid-cols-2 @min-[56rem]:grid-cols-4">
         <legend className="sr-only">Filter VR models</legend>
         <div className="grid gap-1.5 text-sm font-medium">
           <label htmlFor="vr-filter-capacitive">Capacitive range</label>
@@ -46,6 +50,13 @@ export function VrComparison({ onSelectProduct }: { onSelectProduct: (product: P
             <option value="none">Without piezoelectric sensor</option>
             <option value="included">With piezoelectric sensor (any range)</option>
             {piezoRanges.map((range) => <option key={range} value={range}>{number.format(range)} g</option>)}
+          </select>
+        </div>
+        <div className="grid gap-1.5 text-sm font-medium">
+          <label htmlFor="vr-filter-battery">Battery</label>
+          <select id="vr-filter-battery" className={select} value={battery} onChange={(event) => setBattery(event.target.value)}>
+            <option value="">Any battery</option>
+            {batteryOptions.map((capacity) => <option key={capacity}>{capacity}</option>)}
           </select>
         </div>
         <div className="grid gap-1.5 text-sm font-medium">
