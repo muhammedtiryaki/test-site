@@ -1,16 +1,68 @@
+import { useState } from 'react';
 import { VR_MODELS, type ProductItem } from '../data/dynadaqData';
 
-const currency = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 const number = new Intl.NumberFormat('en-IE');
-const columns = ['Capacitive', 'Piezoelectric', 'Battery', 'Storage', 'IMU', 'Sale price'];
+const columns = ['Capacitive', 'Piezoelectric', 'Battery', 'Storage', 'IMU', 'Purchase'];
 const cell = 'border-l border-neutral-200 px-3 py-2.5 sm:px-4';
+const select = 'min-w-0 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm';
+const action = 'font-semibold underline decoration-neutral-400 underline-offset-4 hover:decoration-current';
+const capacitiveRanges = [...new Set(VR_MODELS.map((model) => model.capacitiveRange))];
+const piezoRanges = [...new Set(VR_MODELS.flatMap((model) => model.piezoelectricRange ?? []))];
+const storageOptions = [...new Set(VR_MODELS.map((model) => model.storage))];
 
 export function VrComparison({ onSelectProduct }: { onSelectProduct: (product: ProductItem) => void }) {
+  const [capacitive, setCapacitive] = useState('');
+  const [piezo, setPiezo] = useState('');
+  const [storage, setStorage] = useState('');
+  const hasFilters = Boolean(capacitive || piezo || storage);
+  const matchingModels = VR_MODELS.map((model, index) => ({ model, position: index + 1 })).filter(({ model }) =>
+    (!capacitive || model.capacitiveRange === Number(capacitive)) &&
+    (!piezo || (piezo === 'none' ? model.piezoelectricRange === null :
+      piezo === 'included' ? model.piezoelectricRange !== null : model.piezoelectricRange === Number(piezo))) &&
+    (!storage || model.storage === storage),
+  );
+
+  function clearFilters() {
+    setCapacitive('');
+    setPiezo('');
+    setStorage('');
+  }
+
   return (
     <section aria-label="VR models" className="@container">
-      <p className="mb-4 text-sm text-neutral-600">
-        {VR_MODELS.length} configurations. Serial numbers shown with the example production suffix <span className="font-medium">0001</span>.
-      </p>
+      <fieldset className="mb-4 grid min-w-0 gap-3 rounded-xl border border-neutral-200 bg-[#F7F7F7] p-4 @min-[36rem]:grid-cols-3">
+        <legend className="sr-only">Filter VR models</legend>
+        <label className="grid gap-1.5 text-sm font-medium">
+          Capacitive range
+          <select className={select} value={capacitive} onChange={(event) => setCapacitive(event.target.value)}>
+            <option value="">Any range</option>
+            {capacitiveRanges.map((range) => <option key={range} value={range}>{range} g</option>)}
+          </select>
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium">
+          Piezoelectric sensor
+          <select className={select} value={piezo} onChange={(event) => setPiezo(event.target.value)}>
+            <option value="">Any configuration</option>
+            <option value="none">Without piezoelectric sensor</option>
+            <option value="included">With piezoelectric sensor (any range)</option>
+            {piezoRanges.map((range) => <option key={range} value={range}>{number.format(range)} g</option>)}
+          </select>
+        </label>
+        <label className="grid gap-1.5 text-sm font-medium">
+          Storage
+          <select className={select} value={storage} onChange={(event) => setStorage(event.target.value)}>
+            <option value="">Any capacity</option>
+            {storageOptions.map((capacity) => <option key={capacity}>{capacity}</option>)}
+          </select>
+        </label>
+      </fieldset>
+      <div className={hasFilters ? 'mb-3 flex items-center justify-between gap-4 text-sm' : 'sr-only'}>
+        <p role="status" className="text-neutral-600">
+          {matchingModels.length === 0 ? 'No matching models. Change or clear the filters.' : `${matchingModels.length} of ${VR_MODELS.length} models`}
+        </p>
+        {hasFilters && <button type="button" onClick={clearFilters} className={action + ' shrink-0 cursor-pointer'}>Clear filters</button>}
+      </div>
+      {matchingModels.length > 0 && <>
       <p className="mb-2 text-xs text-neutral-600 @min-[52rem]:hidden">Scroll sideways to see all model details.</p>
       <div role="region" aria-label="VR model comparison" tabIndex={0}
         className="overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-600">
@@ -18,14 +70,14 @@ export function VrComparison({ onSelectProduct }: { onSelectProduct: (product: P
           <thead className="bg-[#F3F3F3]">
             <tr className="bg-inherit">
               <th scope="col" className="w-12 px-3 py-3">No.</th>
-              <th scope="col" className={cell + ' sticky left-0 z-10 w-48 border-r bg-inherit'}>Device serial number</th>
+              <th scope="col" className={cell + ' sticky left-0 z-10 w-48 border-r bg-inherit'}>Example serial number</th>
               {columns.map((column) => <th key={column} scope="col" className={cell}>{column}</th>)}
             </tr>
           </thead>
           <tbody>
-            {VR_MODELS.map((model, index) => (
+            {matchingModels.map(({ model, position }) => (
               <tr key={model.id} className="bg-white odd:bg-[#F7F7F7]">
-                <td className="border-t border-neutral-200 px-3 py-2.5 text-neutral-600">{index + 1}</td>
+                <td className="border-t border-neutral-200 px-3 py-2.5 text-neutral-600">{position}</td>
                 <th scope="row" className={cell + ' sticky left-0 z-10 whitespace-nowrap border-r border-t bg-inherit font-semibold'}>
                   <button type="button" onClick={() => onSelectProduct(model)} className="cursor-pointer underline-offset-4 hover:underline focus-visible:underline">
                     {model.serialExample}
@@ -36,12 +88,17 @@ export function VrComparison({ onSelectProduct }: { onSelectProduct: (product: P
                 <td className={cell + ' whitespace-nowrap border-t'}>{model.battery}</td>
                 <td className={cell + ' whitespace-nowrap border-t'}>{model.storage}</td>
                 <td className={cell + ' border-t'}><span aria-label="Standard">✓</span></td>
-                <td className={cell + ' whitespace-nowrap border-t font-semibold'}>{currency.format(model.priceEur)}</td>
+                <td className={cell + ' whitespace-nowrap border-t'}>
+                  <a className={action} href={model.purchaseUrl ?? `mailto:dynalabs@dynalabs.com.tr?subject=${encodeURIComponent(`Availability of ${model.code}`)}`}>
+                    {model.purchaseUrl ? 'Buy on DynaDAQ' : 'Request availability'}
+                  </a>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      </>}
     </section>
   );
 }
