@@ -7,18 +7,39 @@ interface DynaDaqOneSectionProps {
   onNavigate: (page: PageId) => void;
 }
 
+const workbenchScreens = [
+  { src: DYNADAQ_IMAGES.oneAnalyzeFilteredDark, position: 'left-[9.64%] top-[20.61%] h-[41.02%] w-[40.36%] bg-[#171719]' },
+  { src: DYNADAQ_IMAGES.oneAndroidAnalyze, position: 'left-[56.25%] top-[13.18%] h-[47.66%] w-[18.55%] rounded-[1.4%] bg-white invert-[.91] hue-rotate-180' },
+  { src: DYNADAQ_IMAGES.oneAndroidFft, position: 'left-[80.6%] top-[26.56%] h-[35.74%] w-[11.65%] rounded-[6%] bg-white invert-[.91] hue-rotate-180' },
+];
+
+const workbenchProducts = [
+  { src: DYNADAQ_IMAGES.prodVr, position: 'bottom-[7.6%] left-[25%] h-[15.2%]' },
+  { src: DYNADAQ_IMAGES.prodBps, position: 'bottom-[3.4%] left-[36.7%] h-[22.7%]' },
+  { src: DYNADAQ_IMAGES.prodVdl, position: 'bottom-[3.4%] left-[48.4%] h-[22.7%]' },
+];
+
 export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
   return (
     <section id="software" aria-labelledby="home-software-title" className="border-b border-neutral-200 bg-white py-12 text-[#111315] sm:py-16 lg:py-24">
       <div className="mx-auto grid max-w-page items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 xl:gap-20">
-        <SmartImage
-          src={DYNADAQ_IMAGES.oneWorkbenchDevices}
-          alt="Illustration of DynaDAQ One in dark mode on a laptop, tablet and phone beside a connected accelerometer"
-          width={1536}
-          height={1024}
-          loading="lazy"
-          className="aspect-[3/2] w-full rounded-xl border border-neutral-200 bg-[#F7F7F8] object-contain sm:rounded-2xl"
-        />
+        <figure className="relative isolate aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#F7F7F8] ring-1 ring-neutral-200 sm:rounded-2xl">
+          <SmartImage
+            src={DYNADAQ_IMAGES.oneWorkbenchDevices}
+            alt="DynaDAQ One on a laptop, tablet and phone. VR, BPS and VDL are on the desk beside the digital accelerometer connected to the phone."
+            width={1536}
+            height={1024}
+            loading="lazy"
+            className="absolute inset-0 size-full object-contain"
+          />
+          {workbenchScreens.map(({ src, position }) => (
+            <SmartImage key={src} src={src} alt="" loading="lazy" className={`absolute object-contain ${position}`} />
+          ))}
+          {workbenchProducts.map(({ src, position }) => (
+            <SmartImage key={src} src={src} alt="" loading="lazy"
+              className={`absolute w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_2px_2px_rgba(0,0,0,0.25)] ${position}`} />
+          ))}
+        </figure>
 
         <div className="max-w-[34rem]">
           <p className="text-sm font-semibold text-[#f37421]">DynaDAQ One</p>
