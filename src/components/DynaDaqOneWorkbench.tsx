@@ -13,7 +13,7 @@ export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
       <div className="mx-auto grid max-w-page items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 xl:gap-20">
         <SmartImage
           src={DYNADAQ_IMAGES.oneWorkbenchDevices}
-          alt="Illustration of DynaDAQ One on a Windows monitor, tablet and phone beside a connected accelerometer"
+          alt="Illustration of DynaDAQ One in dark mode on a laptop, tablet and phone beside a connected accelerometer"
           width={1536}
           height={1024}
           loading="lazy"
