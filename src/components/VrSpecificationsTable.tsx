@@ -1,5 +1,7 @@
+import type { SpecificationGroup } from './SpecificationGroups';
+
 const sensors = ['Digital Capacitive', 'Piezoelectric', 'IMU'];
-const groups = [
+const sensorGroups = [
   {
     title: 'Resolution',
     rows: [
@@ -28,11 +30,13 @@ const groups = [
   },
 ];
 
-export function VrSpecificationsTable() {
+export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: readonly SpecificationGroup[] }) {
+  const groups = [...sensorGroups, ...recorderGroups.map(({ title, entries }) => ({ title, rows: entries }))];
+
   return (
     <>
       <p className="mb-2 text-xs text-neutral-600 @min-[35rem]:hidden">Scroll to see all sensor columns.</p>
-      <div role="region" aria-label="VR sensor specifications" tabIndex={0}
+      <div role="region" aria-label="VR technical specifications table" tabIndex={0}
         className="relative overflow-x-auto rounded-xl border border-neutral-200">
         <table className="w-full min-w-[35rem] table-fixed border-separate border-spacing-0 text-left text-sm">
           <thead>
@@ -52,7 +56,7 @@ export function VrSpecificationsTable() {
                 <tr key={label} className="odd:bg-white even:bg-[#FAFAFA]">
                   <th scope="row" className="sticky left-0 z-10 border-t border-neutral-100 bg-inherit px-3 py-2.5 align-top font-medium sm:px-4">{label}</th>
                   {values.map((value, index) => (
-                    <td key={sensors[index]}
+                    <td key={sensors[index]} colSpan={values.length === 1 ? sensors.length : undefined}
                       className="border-t border-neutral-100 px-3 py-2.5 align-top text-neutral-700 sm:px-4">{value}</td>
                   ))}
                 </tr>

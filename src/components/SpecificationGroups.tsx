@@ -4,7 +4,7 @@ export interface SpecificationGroup {
   entries: ReadonlyArray<readonly [string, string]>;
 }
 
-export function SpecificationEntries({ entries }: Pick<SpecificationGroup, 'entries'>) {
+function SpecificationEntries({ entries }: Pick<SpecificationGroup, 'entries'>) {
   return (
     <dl className="divide-y divide-neutral-200 text-sm leading-relaxed">
       {entries.map(([label, value]) => (
