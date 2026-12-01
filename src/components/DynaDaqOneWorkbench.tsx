@@ -11,20 +11,20 @@ export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
   return (
     <section id="software" aria-labelledby="home-software-title" className="border-b border-neutral-200 bg-white py-12 text-[#111315] sm:py-16 lg:py-24">
       <div className="mx-auto grid max-w-page items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 xl:gap-20">
-        <figure className="relative isolate w-full pb-[9%] pl-[17%] sm:pb-[11%] sm:pl-[19%]">
+        <figure className="relative isolate w-full pt-[13%] pl-[19%] sm:pt-[12%] sm:pl-[23%]">
           <SmartImage
             src={DYNADAQ_IMAGES.oneAppIcon}
             alt=""
             width={500}
             height={500}
             loading="lazy"
-            className="pointer-events-none absolute bottom-0 left-0 w-[27%] opacity-65 sm:w-[33%]"
+            className="pointer-events-none absolute top-0 left-0 w-[28%] opacity-65 sm:w-[33%]"
           />
           <SmartImage
             src={DYNADAQ_IMAGES.oneWorkbenchDevices}
             alt="DynaDAQ One analysis screens on a laptop, tablet and phone"
-            width={1536}
-            height={1024}
+            width={1407}
+            height={849}
             loading="lazy"
             className="relative w-full rounded-xl border border-neutral-200 sm:rounded-2xl"
           />
