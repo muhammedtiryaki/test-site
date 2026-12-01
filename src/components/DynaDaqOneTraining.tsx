@@ -83,13 +83,7 @@ function LessonList({ platform, onPlatform }: { platform: Platform; onPlatform: 
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-5">
-        <div className="max-w-2xl space-y-3">
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">Training</h2>
-          <p className="text-base text-neutral-600 leading-relaxed">
-            Learn DynaDAQ One step by step with short videos.
-          </p>
-        </div>
+      <div className="flex justify-end">
         <PlatformSwitch value={platform} onChange={onPlatform} />
       </div>
 

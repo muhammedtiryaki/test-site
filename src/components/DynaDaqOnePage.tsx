@@ -28,6 +28,13 @@ interface LightboxState {
   caption?: string;
 }
 
+const PAGE_HEADINGS: Record<SoftwareView, readonly [title: string, subtitle: string]> = {
+  overview: ['DynaDAQ One', 'Measurement and analysis software for Windows and Android'],
+  requirements: ['DynaDAQ One System Requirements', 'Measurement and analysis software for Windows and Android'],
+  downloads: ['DynaDAQ One Downloads', 'These buttons download the latest version.'],
+  training: ['DynaDAQ One Training', 'Learn DynaDAQ One step by step with short videos.'],
+};
+
 export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
   const [measureView, setMeasureView] = useState<'separated' | 'combined'>('separated');
   const [themeSplit, setThemeSplit] = useState(50);
@@ -60,9 +67,9 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
   return (
     <>
       <ProductPageLayout
-        title="DynaDAQ One"
+        title={PAGE_HEADINGS[view][0]}
         headingPlacement={view === 'overview' ? 'custom' : 'content'}
-        subtitle="Measurement and analysis software for Windows and Android"
+        subtitle={PAGE_HEADINGS[view][1]}
         navigationLabel="DynaDAQ One pages"
         sections={MENU.map(([id, label, page]) => [id, label, () => onNavigate(page)] as const)}
         currentSection={view}
@@ -1039,10 +1046,6 @@ time_s,X_g,Y_g,Z_g
       {view === 'requirements' && (
       <section id="dyna-requirements" tabIndex={-1} className="pb-8 sm:pb-9">
         <div className="min-w-0 space-y-8">
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
-            System Requirements
-          </h2>
-
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Windows Card */}
             <div className="bg-[#FAFAFA] border border-neutral-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
@@ -1126,15 +1129,7 @@ time_s,X_g,Y_g,Z_g
       <section id="dyna-download" tabIndex={-1} className="pb-8 sm:pb-9">
         <div className="min-w-0 space-y-10">
           <div className="space-y-5">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">
-                  Downloads
-                </h2>
-                <p className="text-sm sm:text-base text-neutral-600 mt-2">
-                  These buttons download the latest version.
-                </p>
-              </div>
+            <div className="flex flex-wrap items-end justify-end gap-4">
               <button
                 type="button"
                 onClick={() => onNavigate('downloads')}
