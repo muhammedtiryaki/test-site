@@ -92,8 +92,11 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                 <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
               </div>
             </div>
-            <SmartImage src={DYNADAQ_IMAGES.oneAppIcon} alt="DynaDAQ One app icon" width={500} height={500}
-              className="mx-auto w-full max-w-40 object-contain sm:max-w-56 lg:max-w-72" />
+            {/* The icon file has transparent margins (11% top and bottom); crop to the logo so its top lines up with the title. */}
+            <div className="mx-auto aspect-[459/390] w-full max-w-40 overflow-hidden sm:max-w-56 lg:max-w-72">
+              <SmartImage src={DYNADAQ_IMAGES.oneAppIcon} alt="DynaDAQ One app icon" width={500} height={500}
+                className="-ml-[2.8%] -mt-[12%] block w-[108.9%] max-w-none" />
+            </div>
           </div>
           {/* Full-width Hero Software Screenshot */}
           <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">
