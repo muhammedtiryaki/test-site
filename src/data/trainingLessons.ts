@@ -26,6 +26,8 @@ export interface Lesson {
   goal: string;
   /** Only platforms whose steps were tried in the app are listed. */
   guides: Partial<Record<Platform, LessonGuide>>;
+  /** Only if the clips were made with another version than TRAINING_VERSION. */
+  version?: string;
   /** Shown below the video: where the data comes from. */
   source?: string;
   /** Tables for quick reference pages. */
@@ -44,7 +46,7 @@ export const CLIP_SIZE: Record<Platform, { width: number; height: number }> = {
 };
 
 /** The app version the clips and steps were made with. */
-export const TRAINING_VERSION = '26.11.6';
+export const TRAINING_VERSION = '26.11.7';
 
 export const TRAINING_SECTIONS = ['Getting started', 'Device setup', 'Measure', 'Analyze', 'Map & GNSS',
   'Export', 'Workflows', 'Quick reference',
@@ -110,6 +112,12 @@ export const LESSONS: readonly Lesson[] = [
         'Open Time zone and choose a zone. If you change it, click Apply.',
         'Check Recordings folder to see where new recordings are saved.',
       ]),
+      android: guide('android', 'setup', [
+        'Open Setup and choose a theme. Apply becomes available.',
+        'Tap Apply to save the change.',
+        'Open Time zone and choose a zone. If you change it, tap Apply.',
+        'Check Recordings folder to see where new recordings are saved.',
+      ]),
     },
     notes: [
       {
@@ -135,7 +143,7 @@ export const LESSONS: readonly Lesson[] = [
         'Open Setup and the Device page of the VR. The box next to Device includes it in measurement and recording.',
         'Type a name for the device.',
         'Check the sensors, firmware, battery and storage under Device information.',
-        'Choose Digital or Piezo as the live sensor. This changes at once.',
+        'Choose the live sensor, such as Digital or Piezo. This changes at once.',
         'Click Apply & send to sensor and wait for Sensor confirmed.',
       ]),
     },
@@ -146,9 +154,14 @@ export const LESSONS: readonly Lesson[] = [
           'Use up to 20 characters: letters, digits, spaces and the signs _ . and -.',
       },
       {
-        question: 'Can I see Digital and Piezo at the same time?',
+        question: 'Why is the IMU not in the list of live sensors?',
         answer:
-          'No. Only one sensor streams live at a time. The SD card can record both.',
+          'It is off on the Recording page. Turn it on there and apply the change.',
+      },
+      {
+        question: 'Can I see more than one sensor at the same time?',
+        answer:
+          'No. Only one sensor streams live at a time. The SD card can record several sensors.',
       },
     ],
   },
@@ -162,7 +175,8 @@ export const LESSONS: readonly Lesson[] = [
       windows: guide('windows', 'vr-channels', [
         'Open Setup and the Channels page of the VR.',
         'Click the On box of X to hide it in Measure. Click it again to show it.',
-        'Click the color of X and choose a new color.',
+        'Scroll down to see the table of the IMU. Every sensor of the VR has its own table.',
+        'Scroll back up. Click the color of X and choose a new color.',
         'Click Apply to save the color.',
         'Open Measure to see the new color.',
       ]),
@@ -174,9 +188,19 @@ export const LESSONS: readonly Lesson[] = [
           'Yes. On only changes what you see in Measure. SD card recording does not change either.',
       },
       {
-        question: 'Why can I not change the On boxes of the other sensor?',
+        question: 'Why can I not change the On boxes of the other sensors?',
         answer:
           'Only the boxes of the live sensor can be changed. Choose the live sensor on the Device page.',
+      },
+      {
+        question: 'Does hiding X on one sensor hide it on the others?',
+        answer:
+          'No. Each sensor has its own On boxes and colors. They are separate for Digital, Piezo and the IMU.',
+      },
+      {
+        question: 'Why is there no Piezo table?',
+        answer:
+          'Every VR has a digital accelerometer and an IMU. Only models with P in the model code, such as VR-C40P200, also have a piezo accelerometer.',
       },
       {
         question: 'Where do I see the live values?',
@@ -225,7 +249,7 @@ export const LESSONS: readonly Lesson[] = [
     guides: {
       windows: guide('windows', 'vr-calibration', [
         'Open Setup and the Device page of the VR. Then open Calibration.',
-        'Scroll down to the tables. Digital and Piezo have separate values.',
+        'Scroll down to the tables. Each sensor has its own values.',
         'Find a and b for the axis you want to change.',
         'Check Calibrated by and Last calibration.',
         'Enter the new value from the calibration certificate.',
@@ -366,6 +390,7 @@ export const LESSONS: readonly Lesson[] = [
   },
   {
     id: 'bps-device',
+    version: '26.11.6',
     section: 'Device setup',
     title: 'DynaDAQ-BPS: Device',
     goal: 'Choose how position, speed, distance and altitude are shown.',
@@ -394,6 +419,7 @@ export const LESSONS: readonly Lesson[] = [
   },
   {
     id: 'bps-channels',
+    version: '26.11.6',
     section: 'Device setup',
     title: 'DynaDAQ-BPS: Channels and Color',
     goal: 'Choose the readings in Measure, change a color and set the distance filter.',
@@ -565,6 +591,13 @@ export const LESSONS: readonly Lesson[] = [
         'Drag to select a range, then click inside it to zoom in.',
         'Click Fit all to see the whole recording again.',
       ]),
+      android: guide('android', 'zoom', [
+        'Drag across the plot to select a range.',
+        'Tap inside the range to zoom in. The selection is cleared.',
+        'Double-tap the plot to go back one step.',
+        'Select another range and tap inside it.',
+        'Tap the Fit all icon to see the whole recording again.',
+      ]),
     },
     notes: [
       {
@@ -655,6 +688,12 @@ export const LESSONS: readonly Lesson[] = [
         'Click FFT again, set Averaging to Max hold and click Apply.',
         'Click FFT, set Readout to RMS and click Apply. The shape stays the same, but the values are lower.',
       ]),
+      android: guide('android', 'fft-settings', [
+        'Open a recording and select a long range, so the FFT has several blocks.',
+        'Tap the FFT icon, turn on Show FFT and tap Apply. Averaging is set to RMS.',
+        'Tap the FFT icon again, set Averaging to Max hold and tap Apply.',
+        'Tap the FFT icon, set Readout to RMS and tap Apply. The shape stays the same, but the values are lower.',
+      ]),
     },
     notes: [
       {
@@ -721,6 +760,13 @@ export const LESSONS: readonly Lesson[] = [
         'Click Play. The arrow on the map follows the route. Click Pause to stop.',
         'Click the plot to jump to another moment.',
         'Click the start button to go back to the beginning.',
+      ]),
+      android: guide('android', 'route', [
+        'Open a recording with BPS data in Analyze, then open Map.',
+        'Choose a playback speed.',
+        'Tap Play. The arrow on the map follows the route. Tap Pause to stop.',
+        'Open Recorder. The cursor is at the same moment.',
+        'Tap the plot to choose another moment, then open Map again. The arrow is at that moment.',
       ]),
     },
     notes: [
@@ -814,6 +860,13 @@ export const LESSONS: readonly Lesson[] = [
         'Select a range, click Export and choose CSV (C1–C2).',
         'Open the file in Excel. Each value is in its own column.',
       ]),
+      android: guide('android', 'csv', [
+        'Open a recording in Analyze, tap the Properties icon and scroll down to the Export options.',
+        'If your spreadsheet app uses decimal commas, set Columns to Semicolon and Decimal to Comma.',
+        'Turn off Info lines, so the table starts in the first row.',
+        'Select a range, tap the export icon and choose CSV (C1–C2).',
+        'Open the file in your spreadsheet app. Each value is in its own column.',
+      ]),
     },
     notes: [
       {
@@ -846,6 +899,12 @@ export const LESSONS: readonly Lesson[] = [
         'Use the X, Y and Z buttons above the FFT to show only the axis you need.',
         'Read the label on the highest peak.',
       ]),
+      android: guide('android', 'dominant', [
+        'Open a recording and drag across the vibration you want to study.',
+        'Tap the FFT icon, turn on Show FFT and tap Apply.',
+        'Use the X, Y and Z buttons above the FFT to show only the axis you need.',
+        'Read the label on the highest peak.',
+      ]),
     },
     notes: [
       {
@@ -867,6 +926,12 @@ export const LESSONS: readonly Lesson[] = [
         'Read Min and Max for each axis in Statistics. The larger distance from the resting level shows the peak.',
         'Click inside the selection to zoom in on the impact.',
         'Click Fit all to see the whole recording again.',
+      ]),
+      android: guide('android', 'impact', [
+        'Open a recording and drag across the impact. Make the range wide enough to tap inside it.',
+        'Read Min and Max for each axis in Statistics. The larger distance from the resting level shows the peak.',
+        'Tap inside the selection to zoom in on the impact.',
+        'Tap the Fit all icon to see the whole recording again.',
       ]),
     },
     notes: [

@@ -294,7 +294,7 @@ function LessonPage({
             </section>
           )}
 
-          <p className="text-sm text-neutral-500 tabular-nums">Made with version {TRAINING_VERSION}</p>
+          <p className="text-sm text-neutral-500 tabular-nums">Made with version {lesson.version ?? TRAINING_VERSION}</p>
         </div>
       </div>
 

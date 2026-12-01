@@ -45,7 +45,8 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
     ],
     terms: [
       ['Device box', 'Includes the device in measurement and recording.'],
-      ['Serial', 'The serial number. It tells which sensors the unit has.'],
+      ['Serial', 'The serial number. It tells which sensors the unit has. For example, VR-C40P200-S-0058 has a 40 g digital and a 200 g piezo accelerometer.'],
+      ['IMU', 'Measures acceleration, angular rate and orientation. Every VR has one.'],
       ['Live sensor', 'The sensor you see in Measure and record with the program.'],
       ['Upload mark', 'Marks settings that are sent to the device on Apply.'],
     ],
@@ -53,7 +54,7 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   'vr-channels': {
     about: [
       'Use this page to choose what you see in Measure. The On boxes work at once, but a new color is saved only when you apply it.',
-      'Digital and Piezo have separate colors, so you can tell their signals apart.',
+      'Digital, Piezo and the IMU have separate On boxes and colors. The IMU has nine channels: acceleration (Ax, Ay, Az), angular rate (Gx, Gy, Gz), Roll, Pitch and Heading. Models without a piezo sensor have no Piezo table.',
     ],
     terms: [
       ['On', 'Shows the channel in Measure. It does not change what is recorded.'],
@@ -196,7 +197,7 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   zoom: {
     about: [
       'A long recording can hide short events. Zoom in to see their shape, then return to the whole recording when you have finished.',
-      'There are two ways to zoom. The mouse wheel is quick for a first look. Selecting a range lets you choose exactly where the view starts and ends.',
+      'Selecting a range lets you choose exactly where the view starts and ends. On Windows, the mouse wheel is also quick for a first look.',
     ],
     terms: [
       ['View', 'The part of the recording you see on the plot. If no range is selected, statistics, FFT and export use the view.'],
@@ -219,7 +220,7 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   'fft-settings': {
     about: [
       'The same signal can look different with other FFT settings. Use the same settings whenever you compare recordings or results.',
-      'The video uses a long range with 22 blocks. Max hold is higher than RMS because it keeps the largest value at each frequency, while RMS also includes the quiet blocks.',
+      'The video uses a long range with many blocks. Max hold is higher than RMS because it keeps the largest value at each frequency, while RMS also includes the quiet blocks.',
     ],
     terms: [
       ['Block', 'One part of the range used for an FFT. Its length depends on Points.'],
