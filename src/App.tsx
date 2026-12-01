@@ -126,7 +126,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#FAFAFA] text-[#111315] flex flex-col">
+    <div id="top" className={`min-h-screen bg-[#FAFAFA] text-[#111315] flex flex-col ${currentPage === 'home' ? '[--page-content-width:1900px]' : '[--page-content-width:1280px]'}`}>
       <Navbar
         currentPage={currentPage}
         cartCount={totalCartCount}
@@ -173,7 +173,7 @@ export default function App() {
 
             {/* 3. PRODUCTS (NO PRICES ON HOMEPAGE — EXACT 3 FAMILY CARDS) */}
             <section className="py-20 lg:py-24 bg-white border-b border-neutral-200">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<div className="max-w-(--page-content-width) mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-6">
                   <div>
                     <p className="text-sm font-semibold text-[#f37421]">
@@ -236,7 +236,7 @@ export default function App() {
 
             {/* 4. APPLICATION AREAS (EXACT 6 CARDS & IMAGES) */}
             <section className="py-20 lg:py-24 bg-[#FAFAFA] border-b border-neutral-200">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<div className="max-w-(--page-content-width) mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
                 <div className="border-b border-neutral-200 pb-6">
                   <p className="text-sm font-semibold text-[#f37421]">
                     Engineering Capabilities
@@ -291,7 +291,7 @@ export default function App() {
 
             {/* 5. SIGNATURE PRODUCT (VIDEO BACKGROUND SHOWCASE) & CORE CAPABILITIES BANNER */}
             <section className="py-16 lg:py-20 bg-white border-b border-neutral-200">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+<div className="max-w-(--page-content-width) mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
                 {/* Signature Product with Subtle Plexus Video Background */}
                 <div className="relative rounded-2xl overflow-hidden border border-neutral-200 bg-[#F4F4F5]">
                   <video
@@ -373,7 +373,7 @@ export default function App() {
             </section>
 
             <div className="bg-[#FAFAFA] pt-10 sm:pt-12 lg:pt-14">
-              <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+<div className="mx-auto max-w-(--page-content-width) px-4 sm:px-6 lg:px-8">
                 <figure className="rounded-2xl border border-neutral-200 bg-white px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
                   <blockquote className="max-w-4xl border-l-[3px] border-[#f37421] pl-4 font-display text-lg leading-relaxed font-medium text-[#111315] sm:pl-6 sm:text-xl lg:text-2xl">
                     “We develop advanced measurement technologies prepared to your testing needs,
@@ -389,7 +389,7 @@ export default function App() {
 
             {/* 7. NEWS (EXACT 2 ARTICLES & IMAGES) */}
             <section className="py-20 lg:py-24 bg-[#FAFAFA] border-b border-neutral-200">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<div className="max-w-(--page-content-width) mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
                 <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-6">
                   <div>
                     <p className="text-sm font-semibold text-[#f37421]">
@@ -460,7 +460,7 @@ export default function App() {
             </section>
 
             <section aria-label="Partners" className="w-full bg-white py-12 sm:py-16 border-b border-neutral-200 overflow-hidden">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+<div className="max-w-(--page-content-width) mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="relative overflow-hidden">
                   <div
                     aria-hidden="true"
@@ -500,7 +500,7 @@ export default function App() {
 
             {/* 8. STAY UPDATED */}
             <section className="py-16 bg-white border-b border-neutral-200">
-              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+<div className="max-w-(--page-content-width) mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-6 space-y-3">
                   <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#111315]">
                     Stay Updated
@@ -544,7 +544,7 @@ export default function App() {
 
       {/* CLEAN LIGHT FOOTER */}
       <footer className="bg-[#F4F5F6] text-neutral-700 py-14 border-t border-neutral-200">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-10 pb-10 border-b border-neutral-200">
+<div className="max-w-(--page-content-width) mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-10 pb-10 border-b border-neutral-200">
           <div className="md:col-span-5 space-y-4">
             <button
               type="button"
@@ -667,7 +667,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500">
+<div className="max-w-(--page-content-width) mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-500">
           <span>© 2026 Dynadaq</span>
           <SmartImage
             src={DYNADAQ_IMAGES.paymentCards}
