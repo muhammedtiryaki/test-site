@@ -346,26 +346,23 @@ export default function App() {
 
                 <section
                   aria-label="DynaDAQ VR capabilities"
-                  className="relative isolate overflow-hidden rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 max-lg:grid max-lg:grid-cols-[minmax(0,1fr)_auto] max-lg:items-center lg:px-8 lg:py-12 xl:px-12"
+                  className="relative isolate overflow-hidden rounded-2xl border border-neutral-200 bg-white p-2 sm:p-6 lg:px-8 lg:py-12 xl:px-12"
                 >
-                  <h2 className="font-display text-2xl leading-tight font-semibold tracking-tight text-[#111315] lg:sr-only">
-                    Vibration recording and analysis
-                  </h2>
                   <SmartImage
                     src={DYNADAQ_IMAGES.vrCapabilities}
                     alt="Hand holding a black DynaDAQ VR recorder"
-                    className="mx-auto block h-28 w-24 object-contain object-bottom sm:h-36 sm:w-32 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:left-[26%] lg:z-10 lg:m-0 lg:h-full lg:w-[26%]"
+                    className="pointer-events-none absolute inset-y-0 left-[26%] z-10 h-full w-[24%] object-contain lg:w-[26%] lg:object-bottom"
                   />
-                  <ul className="max-lg:col-span-2 max-lg:divide-y max-lg:divide-neutral-200 max-lg:border-t max-lg:border-neutral-200 lg:space-y-3">
+                  <ul className="space-y-2 lg:space-y-3">
                     {VR_CAPABILITIES.map(({ title, description }) => (
                       <li
                         key={title}
-                        className="space-y-1 py-3 last:pb-0 lg:grid lg:min-h-28 lg:grid-cols-[22%_32%_minmax(0,1fr)] lg:items-center lg:space-y-0 lg:rounded-xl lg:border lg:border-neutral-200 lg:bg-[#FAFAFA] lg:px-6 lg:py-5 lg:last:pb-5"
+                        className="grid grid-cols-[25%_26%_minmax(0,1fr)] items-center rounded-lg border border-neutral-200 bg-[#FAFAFA] px-2 py-2.5 sm:px-4 sm:py-3 lg:min-h-28 lg:grid-cols-[22%_32%_minmax(0,1fr)] lg:rounded-xl lg:px-6 lg:py-5"
                       >
-                        <h3 className="relative pl-3.5 font-display text-base font-semibold text-[#111315] before:absolute before:inset-y-1 before:left-0 before:w-[3px] before:rounded-full before:bg-[#f37421] before:content-[''] lg:text-xl xl:text-2xl">
+                        <h3 className="relative pl-1.5 font-display text-xs leading-tight font-semibold text-[#111315] before:absolute before:inset-y-0.5 before:left-0 before:w-0.5 before:rounded-full before:bg-[#f37421] before:content-[''] sm:pl-3 sm:text-base lg:pl-3.5 lg:text-xl lg:before:inset-y-1 lg:before:w-[3px] xl:text-2xl">
                           {title}
                         </h3>
-                        <p className="text-sm leading-relaxed text-neutral-700 lg:col-start-3 lg:text-base">
+                        <p className="col-start-3 text-xs leading-snug text-neutral-700 sm:text-sm sm:leading-relaxed lg:text-base">
                           {description}
                         </p>
                       </li>
