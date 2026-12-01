@@ -47,10 +47,11 @@ export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: read
               ))}
             </tr>
           </thead>
-          {groups.map(({ title, rows }) => (
+          {groups.map(({ title, rows }, groupIndex) => (
             <tbody key={title}>
               <tr className="bg-[#F3F3F3]">
-                <th colSpan={4} scope="rowgroup" className="border-t border-neutral-200 px-3 py-2.5 font-semibold text-[#111315] sm:px-4">
+                <th colSpan={4} scope="rowgroup"
+                  className={'px-3 py-2.5 font-semibold text-[#111315] sm:px-4 ' + (groupIndex === 0 ? 'border-t border-neutral-200' : 'border-t-8 border-white sm:border-t-12')}>
                   <span className="sticky left-3 sm:left-4">{title}</span>
                 </th>
               </tr>
