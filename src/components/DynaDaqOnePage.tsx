@@ -72,18 +72,26 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
         <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-5 pb-8 sm:pb-9">
           <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(6rem,25%)] sm:gap-8">
             <div className="space-y-5">
-              <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
-                Set up compatible DynaDAQ devices over USB, monitor signals with live plots and FFT, and analyze
-                recordings with filters, range statistics and spectra. Export results to CSV or MATLAB.
-                DynaDAQ One also opens existing DynaDAQ VR recordings.
-              </p>
+              <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                <p>
+                  DynaDAQ One brings device setup, measurement and analysis into one application.
+                  Connect compatible devices over USB to detect them automatically, review sensor settings
+                  and monitor signals with live plots, meters and FFT. Record data from multiple devices
+                  in one session for analysis after the test.
+                </p>
+                <p>
+                  Review a measurement you just captured or open an existing DynaDAQ VR recording.
+                  Use cursors to select an interval and review its statistics and frequency spectrum,
+                  then apply filters and export the selected interval as CSV or MATLAB.
+                </p>
+              </div>
               <div className="flex flex-wrap items-center gap-3">
                 <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.windowsExe} platform="windows" eyebrow="For Windows (.exe)" label="Download Now" />
                 <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
               </div>
             </div>
             <SmartImage src={DYNADAQ_IMAGES.oneAppIcon} alt="DynaDAQ One app icon" width={500} height={500}
-              className="mx-auto w-full max-w-20 object-contain sm:max-w-28 lg:max-w-36" />
+              className="mx-auto w-full max-w-28 object-contain sm:max-w-40 lg:max-w-52" />
           </div>
           {/* Full-width Hero Software Screenshot */}
           <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">
