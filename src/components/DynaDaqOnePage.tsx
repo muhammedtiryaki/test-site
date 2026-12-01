@@ -88,9 +88,6 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                   then apply filters and export the selected interval as CSV or MATLAB.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
-              </div>
             </div>
             {/* The icon file has transparent margins (11% top and bottom); crop to the logo so its top lines up with the title. */}
             <div className="mx-auto aspect-[459/390] w-full max-w-40 overflow-hidden sm:max-w-56 lg:max-w-72">
