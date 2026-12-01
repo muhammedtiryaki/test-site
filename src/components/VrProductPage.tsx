@@ -2,7 +2,7 @@ import { DOWNLOAD_ITEMS, DYNADAQ_IMAGES } from '../data/dynadaqData';
 import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionLinks, type ProductView } from './ProductPageLayout';
 import { SmartImage } from './SmartImage';
 import type { SpecificationGroup } from './SpecificationGroups';
-import { VrSpecificationsTable } from './VrSpecificationsTable';
+import { VrRecorderSpecificationsTable, VrSpecificationsTable } from './VrSpecificationsTable';
 import { VrComparison } from './VrComparison';
 import { VrGallery } from './VrGallery';
 import { ProductSpecSummary } from './ProductSpecSummary';
@@ -110,8 +110,11 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
     >
       {view === 'compare' && <VrComparison />}
       {view === 'specifications' && (
-        <div className="@container">
-          <VrSpecificationsTable recorderGroups={detailGroups} />
+        <div className="space-y-7 sm:space-y-9">
+          <div className="@container">
+            <VrSpecificationsTable />
+          </div>
+          {detailGroups.map((group) => <VrRecorderSpecificationsTable key={group.title} {...group} />)}
         </div>
       )}
       {view === 'overview' && <>

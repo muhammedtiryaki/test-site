@@ -30,13 +30,11 @@ const sensorGroups = [
   },
 ];
 
-export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: readonly SpecificationGroup[] }) {
-  const groups = [...sensorGroups, ...recorderGroups.map(({ title, entries }) => ({ title, rows: entries }))];
-
+export function VrSpecificationsTable() {
   return (
     <>
       <p className="mb-2 text-xs text-neutral-600 @min-[35rem]:hidden">Scroll sideways to compare all sensors.</p>
-      <div role="region" aria-label="VR technical specifications table" tabIndex={0}
+      <div role="region" aria-label="VR sensor specifications" tabIndex={0}
         className="relative overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-600">
         <table className="w-full min-w-[35rem] table-fixed border-separate border-spacing-0 text-left text-sm leading-relaxed">
           <thead>
@@ -47,11 +45,10 @@ export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: read
               ))}
             </tr>
           </thead>
-          {groups.map(({ title, rows }, groupIndex) => (
+          {sensorGroups.map(({ title, rows }) => (
             <tbody key={title}>
               <tr className="bg-[#F3F3F3]">
-                <th colSpan={4} scope="rowgroup"
-                  className={'px-3 py-2.5 font-semibold text-[#111315] sm:px-4 ' + (groupIndex === 0 ? 'border-t border-neutral-200' : 'border-t-8 border-white sm:border-t-12')}>
+                <th colSpan={4} scope="rowgroup" className="border-t border-neutral-200 px-3 py-2.5 font-semibold text-[#111315] sm:px-4">
                   <span className="sticky left-3 sm:left-4">{title}</span>
                 </th>
               </tr>
@@ -59,7 +56,7 @@ export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: read
                 <tr key={label} className="odd:bg-white even:bg-[#F7F7F7]">
                   <th scope="row" className="sticky left-0 z-10 border-t border-r border-neutral-200/80 bg-inherit px-3 py-2.5 align-top font-semibold text-[#111315] sm:px-4">{label}</th>
                   {values.map((value, index) => (
-                    <td key={sensors[index]} colSpan={values.length === 1 ? sensors.length : undefined}
+                    <td key={sensors[index]}
                       className="border-t border-l border-neutral-200/80 px-3 py-2.5 align-top text-neutral-700 tabular-nums sm:px-4 [&:nth-child(2)]:border-l-0">{value}</td>
                   ))}
                 </tr>
@@ -69,5 +66,25 @@ export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: read
         </table>
       </div>
     </>
+  );
+}
+
+export function VrRecorderSpecificationsTable({ title, entries }: SpecificationGroup) {
+  return (
+    <section>
+      <h2 className="mb-3 text-lg font-semibold tracking-tight text-[#111315] sm:text-xl">{title}</h2>
+      <div className="overflow-hidden rounded-2xl border border-neutral-200">
+        <table aria-label={title} className="w-full table-fixed border-collapse text-left text-sm leading-relaxed">
+          <tbody>
+            {entries.map(([label, value]) => (
+              <tr key={label} className="border-t border-neutral-200/80 odd:bg-[#F7F7F7] even:bg-white first:border-t-0">
+                <th scope="row" className="w-[38%] border-r border-neutral-200/80 px-3 py-2.5 align-top font-semibold text-[#111315] sm:w-[24%] sm:px-4">{label}</th>
+                <td className="px-3 py-2.5 align-top text-neutral-700 tabular-nums sm:px-4">{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
