@@ -37,13 +37,13 @@ export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: read
     <>
       <p className="mb-2 text-xs text-neutral-600 @min-[35rem]:hidden">Scroll sideways to compare all sensors.</p>
       <div role="region" aria-label="VR technical specifications table" tabIndex={0}
-        className="relative overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f37421]">
+        className="relative overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-600">
         <table className="w-full min-w-[35rem] table-fixed border-separate border-spacing-0 text-left text-sm leading-relaxed">
           <thead>
             <tr className="bg-[#F3F3F3] text-[#111315]">
-              <th scope="col" className="sticky left-0 z-10 w-28 border-r border-r-neutral-200 border-b-2 border-b-[#f37421] bg-inherit px-3 py-3 font-semibold sm:w-[24%] sm:px-4">Specification</th>
+              <th scope="col" className="sticky left-0 z-10 w-28 border-r border-neutral-200 bg-inherit px-3 py-3 font-semibold sm:w-[24%] sm:px-4">Specification</th>
               {sensors.map((sensor) => (
-                <th key={sensor} scope="col" className="border-b-2 border-b-[#f37421] border-l border-l-neutral-200 px-3 py-3 font-semibold sm:px-4 [&:nth-child(2)]:border-l-0">{sensor}</th>
+                <th key={sensor} scope="col" className="border-l border-neutral-200 px-3 py-3 font-semibold sm:px-4 [&:nth-child(2)]:border-l-0">{sensor}</th>
               ))}
             </tr>
           </thead>
@@ -51,10 +51,7 @@ export function VrSpecificationsTable({ recorderGroups }: { recorderGroups: read
             <tbody key={title}>
               <tr className="bg-[#F3F3F3]">
                 <th colSpan={4} scope="rowgroup" className="border-t border-neutral-200 px-3 py-2.5 font-semibold text-[#111315] sm:px-4">
-                  <span className="sticky left-3 inline-flex items-center gap-2.5 sm:left-4">
-                    <span aria-hidden="true" className="h-3.5 w-0.5 shrink-0 rounded-full bg-[#f37421]" />
-                    {title}
-                  </span>
+                  <span className="sticky left-3 sm:left-4">{title}</span>
                 </th>
               </tr>
               {rows.map(([label, ...values]) => (
