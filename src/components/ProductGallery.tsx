@@ -28,7 +28,7 @@ export function ProductGallery({ name, variants, large }: ProductGalleryProps) {
   const label = variants.length > 1 ? `${name} ${variant.label}` : name;
 
   return (
-    <div role="group" aria-label={name + ' photos'} onKeyDown={onKeyDown}>
+    <div role="group" aria-label={name + ' photos'} onKeyDown={onKeyDown} className={large ? 'lg:mx-auto lg:w-full lg:max-w-[37rem]' : undefined}>
       <div className="flex flex-col-reverse gap-2 sm:flex-row-reverse sm:gap-3">
         <ul className="grid grid-cols-4 gap-2 sm:flex sm:w-14 sm:shrink-0 sm:flex-col">
           {variant.images.map((src, i) => (
@@ -40,7 +40,7 @@ export function ProductGallery({ name, variants, large }: ProductGalleryProps) {
             </li>
           ))}
         </ul>
-        <div className={'relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-1' + (large ? ' min-h-64 lg:min-h-[clamp(20rem,28vw,28rem)]' : '')}>
+        <div className={'relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-1' + (large ? ' min-h-64 lg:min-h-[clamp(20rem,26vw,23rem)]' : '')}>
           <SmartImage src={variant.images[index]} alt={`DynaDAQ ${label}, photo ${index + 1} of ${count}`}
             className={large ? 'absolute inset-0 size-full object-contain p-2 sm:p-3' : 'h-auto max-h-64 w-80 max-w-full object-contain'} />
           <div className="absolute right-2 bottom-2 flex gap-2">
