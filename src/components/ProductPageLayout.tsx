@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { SmartImage } from './SmartImage';
 
-export const productPageWidth = 'mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8';
 export const productPageAction = 'inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm font-semibold transition-[border-color,transform] hover:border-[#f37421] active:scale-[0.96]';
 export const productSectionHeading = 'text-2xl font-semibold tracking-tight md:text-[28px]';
 export const productSectionBlock = 'scroll-mt-28 border-t border-neutral-200 py-8 sm:py-9';
@@ -22,6 +21,7 @@ interface ProductPageLayoutProps {
   title: string;
   hideTitle?: boolean;
   showHeader?: boolean;
+  wide?: boolean;
   subtitle: string;
   onBack?: () => void;
   navigationLabel: string;
@@ -48,11 +48,12 @@ export function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductP
   );
 }
 
-export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = true, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
+export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = true, wide, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
+  const pageWidth = 'mx-auto w-full px-4 sm:px-6 lg:px-8 ' + (wide ? 'max-w-[1900px]' : 'max-w-[1280px]');
   return (
     <div className="bg-white">
       {showHeader && <header className="border-b border-neutral-200 bg-[#F7F7F7]">
-        <div className={productPageWidth + ' py-4 sm:py-5'}>
+        <div className={pageWidth + ' py-4 sm:py-5'}>
           {onBack && (
             <button type="button" onClick={onBack} className="mb-4 inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-[#111315]">
               <ArrowLeft className="size-4 text-[#f37421]" /> All products
@@ -61,7 +62,7 @@ export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = tru
           <ProductPageHeading title={title} subtitle={subtitle} hideTitle={hideTitle} />
         </div>
       </header>}
-      <div className={productPageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>
+      <div className={pageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>
         <aside className="min-w-0 self-start md:sticky md:top-24 md:max-h-[calc(100dvh-7rem)] md:overflow-y-auto">
           <nav aria-label={navigationLabel} className="border-y border-neutral-200 py-3 md:border-y-0 md:border-r md:py-0 md:pr-5">
             <ul className="grid grid-cols-2 gap-x-3 min-[560px]:grid-cols-3 md:grid-cols-1">
@@ -102,7 +103,7 @@ export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = tru
 
 export function ProductOverviewIntro({ image, alt, children, imageClass = 'max-w-lg', media, wideMedia }: { image: string; alt: string; children: ReactNode; imageClass?: string; media?: ReactNode; wideMedia?: boolean }) {
   return (
-    <div className={'grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,48%)] sm:gap-8' + (wideMedia ? ' lg:grid-cols-[minmax(0,1fr)_minmax(0,55%)]' : '')}>
+    <div className={'grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,48%)] sm:gap-8' + (wideMedia ? ' lg:grid-cols-[minmax(0,min(44%,36rem))_minmax(0,1fr)]' : '')}>
       <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">{children}</div>
       {media ?? <SmartImage src={image} alt={alt} className={'mx-auto w-full object-contain ' + imageClass} />}
     </div>

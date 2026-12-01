@@ -40,7 +40,7 @@ export function ProductGallery({ name, variants, large }: ProductGalleryProps) {
             </li>
           ))}
         </ul>
-        <div className={'relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-1' + (large ? ' min-h-64 lg:min-h-[clamp(20rem,29vw,23rem)]' : '')}>
+        <div className={'relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-1' + (large ? ' min-h-64 lg:min-h-[clamp(20rem,28vw,33rem)]' : '')}>
           <SmartImage src={variant.images[index]} alt={`DynaDAQ ${label}, photo ${index + 1} of ${count}`}
             className={large ? 'absolute inset-0 size-full object-contain p-2 sm:p-3' : 'h-auto max-h-64 w-80 max-w-full object-contain'} />
           <div className="absolute right-2 bottom-2 flex gap-2">
