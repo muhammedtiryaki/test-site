@@ -32,29 +32,29 @@ export function VrComparison({ onSelectProduct }: { onSelectProduct: (product: P
     <section aria-label="VR models" className="@container">
       <fieldset className="mb-4 grid min-w-0 gap-3 rounded-xl border border-neutral-200 bg-[#F7F7F7] p-4 @min-[36rem]:grid-cols-3">
         <legend className="sr-only">Filter VR models</legend>
-        <label className="grid gap-1.5 text-sm font-medium">
-          Capacitive range
-          <select className={select} value={capacitive} onChange={(event) => setCapacitive(event.target.value)}>
+        <div className="grid gap-1.5 text-sm font-medium">
+          <label htmlFor="vr-filter-capacitive">Capacitive range</label>
+          <select id="vr-filter-capacitive" className={select} value={capacitive} onChange={(event) => setCapacitive(event.target.value)}>
             <option value="">Any range</option>
             {capacitiveRanges.map((range) => <option key={range} value={range}>{range} g</option>)}
           </select>
-        </label>
-        <label className="grid gap-1.5 text-sm font-medium">
-          Piezoelectric sensor
-          <select className={select} value={piezo} onChange={(event) => setPiezo(event.target.value)}>
+        </div>
+        <div className="grid gap-1.5 text-sm font-medium">
+          <label htmlFor="vr-filter-piezoelectric">Piezoelectric sensor</label>
+          <select id="vr-filter-piezoelectric" className={select} value={piezo} onChange={(event) => setPiezo(event.target.value)}>
             <option value="">Any configuration</option>
             <option value="none">Without piezoelectric sensor</option>
             <option value="included">With piezoelectric sensor (any range)</option>
             {piezoRanges.map((range) => <option key={range} value={range}>{number.format(range)} g</option>)}
           </select>
-        </label>
-        <label className="grid gap-1.5 text-sm font-medium">
-          Storage
-          <select className={select} value={storage} onChange={(event) => setStorage(event.target.value)}>
+        </div>
+        <div className="grid gap-1.5 text-sm font-medium">
+          <label htmlFor="vr-filter-storage">Storage</label>
+          <select id="vr-filter-storage" className={select} value={storage} onChange={(event) => setStorage(event.target.value)}>
             <option value="">Any capacity</option>
             {storageOptions.map((capacity) => <option key={capacity}>{capacity}</option>)}
           </select>
-        </label>
+        </div>
       </fieldset>
       <div className={hasFilters ? 'mb-3 flex items-center justify-between gap-4 text-sm' : 'sr-only'}>
         <p role="status" className="text-neutral-600">
