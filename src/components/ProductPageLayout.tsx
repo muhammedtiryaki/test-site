@@ -21,6 +21,7 @@ export function productSectionLinks(
 interface ProductPageLayoutProps {
   title: string;
   hideTitle?: boolean;
+  showHeader?: boolean;
   subtitle: string;
   onBack?: () => void;
   navigationLabel: string;
@@ -38,20 +39,28 @@ export function jumpToSection(id: string) {
   section?.scrollIntoView({ block: 'start' });
 }
 
-export function ProductPageLayout({ title, hideTitle, subtitle, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
+export function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductPageLayoutProps, 'title' | 'subtitle' | 'hideTitle'>) {
+  return (
+    <>
+      <h1 className={hideTitle ? 'sr-only' : 'text-xl font-bold leading-tight tracking-tight text-[#111315] sm:text-2xl lg:text-[28px]'}>{title}</h1>
+      <p className={'text-sm text-neutral-600' + (hideTitle ? '' : ' mt-1')}>{subtitle}</p>
+    </>
+  );
+}
+
+export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = true, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
   return (
     <div className="bg-white">
-      <header className="border-b border-neutral-200 bg-[#F7F7F7]">
+      {showHeader && <header className="border-b border-neutral-200 bg-[#F7F7F7]">
         <div className={productPageWidth + ' py-4 sm:py-5'}>
           {onBack && (
             <button type="button" onClick={onBack} className="mb-4 inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-[#111315]">
               <ArrowLeft className="size-4 text-[#f37421]" /> All products
             </button>
           )}
-          <h1 className={hideTitle ? 'sr-only' : 'text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-[28px]'}>{title}</h1>
-          <p className={'text-sm text-neutral-600' + (hideTitle ? '' : ' mt-1')}>{subtitle}</p>
+          <ProductPageHeading title={title} subtitle={subtitle} hideTitle={hideTitle} />
         </div>
-      </header>
+      </header>}
       <div className={productPageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>
         <aside className="min-w-0 self-start md:sticky md:top-24 md:max-h-[calc(100dvh-7rem)] md:overflow-y-auto">
           <nav aria-label={navigationLabel} className="border-y border-neutral-200 py-3 md:border-y-0 md:border-r md:py-0 md:pr-5">

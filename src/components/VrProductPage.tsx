@@ -1,5 +1,5 @@
 import { DOWNLOAD_ITEMS, DYNADAQ_IMAGES } from '../data/dynadaqData';
-import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionHeading as heading, productSectionLinks, type ProductView } from './ProductPageLayout';
+import { ProductOverviewIntro, ProductPageHeading, ProductPageLayout, productOverviewBlock, productSectionHeading as heading, productSectionLinks, type ProductView } from './ProductPageLayout';
 import { SmartImage } from './SmartImage';
 import { SpecificationGroups, type SpecificationGroup } from './SpecificationGroups';
 import { VrSpecificationsTable } from './VrSpecificationsTable';
@@ -96,6 +96,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
     <ProductPageLayout
       title={title}
       subtitle={subtitle}
+      showHeader={view !== 'overview'}
       navigationLabel="VR page sections and documents"
       sections={[
         ...productSectionLinks([['vr-overview', 'Overview']], view, onOverview),
@@ -120,6 +121,9 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
       {view === 'overview' && <>
       <section id="vr-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
         <ProductOverviewIntro image={DYNADAQ_IMAGES.vr800Angled} alt="DynaDAQ VR vibration recorder" media={<VrGallery />}>
+          <header className="mb-5">
+            <ProductPageHeading title={title} subtitle={subtitle} />
+          </header>
           <p>Mount the self-contained DynaDAQ VR directly on machinery, a vehicle or a shipment to measure vibration and shock under real operating conditions. The recorder saves data to onboard storage for analysis after the test.</p>
           <p>The compact aluminum recorder holds 16 or 32 GB of data and runs on an 800 or 1,600 mAh battery, so it can record for many hours without supervision. Every unit is factory-calibrated, with its calibration certificate stored on the device.</p>
           <p>Choose a digital capacitive sensor for low-frequency motion and tilt, or a piezoelectric sensor for higher-frequency vibration and impacts. Record standalone to onboard storage, or monitor measurements online and manage the device with DynaDAQ ONE.</p>
@@ -165,7 +169,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
               <figcaption className="mt-2 text-center text-xs text-neutral-600"><strong className="text-[#111315]">800 mAh</strong> · 22 mm high &nbsp;|&nbsp; <strong className="text-[#111315]">1,600 mAh</strong> · 30 mm high</figcaption>
             </figure>
           </div>
-          <div className="mt-7 border-t border-neutral-200 pt-7">
+          <div className="mt-7 min-w-0 border-t border-neutral-200 pt-7">
             <h3 className="text-xl font-semibold tracking-tight">Sensor specifications</h3>
             <div role="region" aria-label="Sensor specifications summary" tabIndex={0} className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[26rem] text-left text-sm">
