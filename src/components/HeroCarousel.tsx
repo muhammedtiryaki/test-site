@@ -15,7 +15,7 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
 
   return (
     <section aria-label="DynaDAQ product highlights" aria-roledescription="carousel" className="border-b border-neutral-200 bg-white">
-      <div className="mx-auto max-w-(--page-content-width) px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+      <div className="mx-auto max-w-page px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
         <div className="relative overflow-hidden rounded-2xl border border-neutral-200 bg-[#FAFAFA]">
           <div className="isolate grid overflow-hidden">
             {HERO_SLIDES.map((slide, index) => {
@@ -32,7 +32,7 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
                   inert={!active}
                   className={`col-start-1 row-start-1 grid min-w-0 grid-rows-[auto_1fr] bg-[#FAFAFA] sm:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] sm:grid-rows-1 motion-safe:transition-[opacity,translate] motion-safe:duration-300 ${active ? 'z-10 translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0'}`}
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#F4F5F6] sm:aspect-auto sm:min-h-[17rem] lg:min-h-[clamp(27rem,34vw,510px)]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#F4F5F6] sm:aspect-auto sm:min-h-[17rem] lg:min-h-[clamp(27rem,34vw,544px)]">
                     <SmartImage src={slide.image} alt={slide.alt} className="absolute inset-0 h-full w-full object-cover" />
                   </div>
 

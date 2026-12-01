@@ -89,7 +89,7 @@ export function SubPages({
   if (page === 'products') {
     return (
       <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="border-b border-neutral-200 pb-6 space-y-2">
             <p className="text-sm text-[#f37421] font-semibold">
               DynaDAQ Hardware & Software
@@ -312,7 +312,7 @@ export function SubPages({
     if (!activeApp) {
       return (
         <section className="py-16 lg:py-20 bg-white">
-          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="border-b border-neutral-200 pb-6 max-w-3xl">
               <p className="text-sm text-[#f37421] font-semibold">
                 Applications
@@ -381,7 +381,7 @@ export function SubPages({
 
     return (
       <section className="py-14 lg:py-20 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Top Breadcrumb + Clean Switcher */}
           <div className="space-y-5 border-b border-neutral-200 pb-6">
             <button
@@ -534,7 +534,7 @@ export function SubPages({
 
     return (
       <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-neutral-200 pb-6">
             <div>
               <p className="text-sm text-[#f37421] font-semibold">
@@ -637,7 +637,7 @@ export function SubPages({
   if (page === 'downloads') {
     return (
       <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="border-b border-neutral-200 pb-6">
             <p className="text-sm text-[#f37421] font-semibold">
               Software & Documentation
@@ -700,7 +700,7 @@ export function SubPages({
   if (page === 'about') {
     return (
       <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="border-b border-neutral-200 pb-6 space-y-2">
             <p className="text-sm text-[#f37421] font-semibold">
               About Us
@@ -765,7 +765,7 @@ export function SubPages({
   if (page === 'quality-policy') {
     return (
       <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="border-b border-neutral-200 pb-6 space-y-2">
             <p className="text-sm text-[#f37421] font-semibold">
               {CONTACT_INFO.company}
@@ -793,7 +793,7 @@ export function SubPages({
   if (page === 'certificates') {
     return (
       <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="border-b border-neutral-200 pb-6 space-y-2">
             <p className="text-sm text-[#f37421] font-semibold">
               Compliance & Standards
@@ -844,7 +844,7 @@ export function SubPages({
   if (page === 'news') {
     return (
       <section className="py-16 lg:py-20 bg-white">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="border-b border-neutral-200 pb-6">
             <p className="text-sm text-[#f37421] font-semibold">
               Articles & News
@@ -899,7 +899,7 @@ export function SubPages({
 
   return (
     <section className="py-16 lg:py-20 bg-white">
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="border-b border-neutral-200 pb-6">
           <p className="text-sm text-[#f37421] font-semibold">
             Get in Touch

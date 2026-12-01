@@ -21,7 +21,6 @@ interface ProductPageLayoutProps {
   title: string;
   hideTitle?: boolean;
   showHeader?: boolean;
-  wide?: boolean;
   subtitle: string;
   onBack?: () => void;
   navigationLabel: string;
@@ -48,8 +47,8 @@ export function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductP
   );
 }
 
-export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = true, wide, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
-  const pageWidth = 'mx-auto w-full px-4 sm:px-6 lg:px-8 ' + (wide ? 'max-w-[1900px]' : 'max-w-[1280px]');
+export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = true, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
+  const pageWidth = 'mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8';
   return (
     <div className="bg-white">
       {showHeader && <header className="border-b border-neutral-200 bg-[#F7F7F7]">

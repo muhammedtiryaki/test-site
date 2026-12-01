@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  --container-page: 1600px;
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }

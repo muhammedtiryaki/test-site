@@ -145,7 +145,7 @@ export function Navbar({
   return (
     <>
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-200">
-        <div className="max-w-(--page-content-width) mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
+        <div className="max-w-page mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-1.5 sm:gap-4">
           <button
             type="button"
             onClick={() => handleNav('home')}

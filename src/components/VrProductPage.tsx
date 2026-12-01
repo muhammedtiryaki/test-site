@@ -97,7 +97,6 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
       title={title}
       subtitle={subtitle}
       showHeader={view !== 'overview'}
-      wide
       navigationLabel="VR page sections and documents"
       sections={[
         ...productSectionLinks([['vr-overview', 'Overview']], view, onOverview),
