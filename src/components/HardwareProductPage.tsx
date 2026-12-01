@@ -205,6 +205,7 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
   return (
     <ProductPageLayout title={titles[view]}
       subtitle={view === 'overview' ? product.subtitle : product.introduction}
+      showHeader={view !== 'overview'}
       navigationLabel={name + ' page sections and documents'} documents={documents}
       sections={[overviewLink, ...compareLink, orderingLink, ['specifications', 'Specifications', onSpecifications]]}
       currentSection={view === 'overview' ? 'product-overview' : view}>
@@ -223,7 +224,7 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
       )}
       {view === 'overview' && <>
       <section id="product-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
-        <ProductOverviewIntro media={<ProductGallery name={name} variants={[{ id: family, label: name, images: product.photos }]} />}>
+        <ProductOverviewIntro title={product.title} subtitle={product.subtitle} media={<ProductGallery name={name} variants={[{ id: family, label: name, images: product.photos }]} />}>
           <p>{product.description}</p>
           {product.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </ProductOverviewIntro>

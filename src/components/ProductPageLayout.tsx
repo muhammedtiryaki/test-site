@@ -37,7 +37,7 @@ export function jumpToSection(id: string) {
   section?.scrollIntoView({ block: 'start' });
 }
 
-export function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductPageLayoutProps, 'title' | 'subtitle' | 'hideTitle'>) {
+function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductPageLayoutProps, 'title' | 'subtitle' | 'hideTitle'>) {
   return (
     <>
       <h1 className={hideTitle ? 'sr-only' : 'text-xl font-bold leading-tight tracking-tight text-[#111315] sm:text-2xl lg:text-[28px]'}>{title}</h1>
@@ -60,7 +60,7 @@ export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = tru
           <ProductPageHeading title={title} subtitle={subtitle} hideTitle={hideTitle} />
         </div>
       </header>}
-      <div className={pageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>
+      <div className={pageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] md:pt-8 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>
         <aside className="min-w-0 self-start md:sticky md:top-24 md:max-h-[calc(100dvh-7rem)] md:overflow-y-auto">
           <nav aria-label={navigationLabel} className="border-y border-neutral-200 py-3 md:border-y-0 md:border-r md:py-0 md:pr-5">
             <ul className="grid grid-cols-2 gap-x-3 min-[560px]:grid-cols-3 md:grid-cols-1">
@@ -99,10 +99,15 @@ export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = tru
   );
 }
 
-export function ProductOverviewIntro({ children, media }: { children: ReactNode; media: ReactNode }) {
+export function ProductOverviewIntro({ title, subtitle, children, media }: { title: string; subtitle: string; children: ReactNode; media: ReactNode }) {
   return (
-    <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,48%)] sm:gap-8 lg:grid-cols-[minmax(0,min(44%,36rem))_minmax(0,1fr)]">
-      <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">{children}</div>
+    <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,48%)] sm:gap-8 lg:grid-cols-[minmax(0,min(44%,36rem))_minmax(0,1fr)]">
+      <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+        <header className="mb-5">
+          <ProductPageHeading title={title} subtitle={subtitle} />
+        </header>
+        {children}
+      </div>
       {media}
     </div>
   );
