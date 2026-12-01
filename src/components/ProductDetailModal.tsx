@@ -50,7 +50,7 @@ export function ProductDetailModal({
               <SmartImage
                 src={product.image}
                 alt={product.name}
-                className="w-full h-full object-cover"
+                className="h-full w-full object-contain p-4"
               />
             </div>
 

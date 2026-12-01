@@ -123,7 +123,7 @@ export function CartDrawer({
                     <SmartImage
                       src={product.image}
                       alt={product.code}
-                      className="w-16 h-16 rounded-lg object-cover border border-neutral-200 shrink-0"
+                      className="size-16 shrink-0 rounded-lg border border-neutral-200 object-contain p-1"
                     />
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-[#111315] truncate">
