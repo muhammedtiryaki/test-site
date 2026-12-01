@@ -76,7 +76,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
       >
       {view === 'overview' && (
       <>
-        <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-5 pb-8 sm:pb-9">
+        <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-8 pb-8 sm:space-y-10 sm:pb-9">
           <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(8rem,30%)] sm:gap-8">
             <div className="space-y-5">
               <header>
