@@ -11,10 +11,9 @@ export interface GalleryVariant {
 interface ProductGalleryProps {
   name: string;
   variants: readonly GalleryVariant[];
-  large?: boolean;
 }
 
-export function ProductGallery({ name, variants, large }: ProductGalleryProps) {
+export function ProductGallery({ name, variants }: ProductGalleryProps) {
   const [variantId, setVariantId] = useState(variants[0].id);
   const [index, setIndex] = useState(0);
   const variant = variants.find(({ id }) => id === variantId) ?? variants[0];
@@ -28,21 +27,21 @@ export function ProductGallery({ name, variants, large }: ProductGalleryProps) {
   const label = variants.length > 1 ? `${name} ${variant.label}` : name;
 
   return (
-    <div role="group" aria-label={name + ' photos'} onKeyDown={onKeyDown} className={large ? 'lg:mx-auto lg:w-full lg:max-w-[37rem]' : undefined}>
+    <div role="group" aria-label={name + ' photos'} onKeyDown={onKeyDown} className="lg:mx-auto lg:w-full lg:max-w-[37rem]">
       <div className="flex flex-col-reverse gap-2 sm:flex-row-reverse sm:gap-3">
-        <ul className="grid grid-cols-4 gap-2 sm:flex sm:w-14 sm:shrink-0 sm:flex-col">
+        <ul className="grid auto-cols-fr grid-flow-col gap-2 sm:flex sm:w-14 sm:shrink-0 sm:flex-col">
           {variant.images.map((src, i) => (
             <li key={src}>
               <button type="button" onClick={() => setIndex(i)} aria-label={`${label} photo ${i + 1}`} aria-current={i === index}
-                className={'grid h-12 w-full place-items-center overflow-hidden rounded-lg bg-[#F7F7F7] outline-1 -outline-offset-1 transition-[outline-color] sm:h-14 ' + (i === index ? 'outline-2 outline-[#f37421]' : 'outline-black/10 hover:outline-[#f37421]/60')}>
+                className={'grid h-12 w-full place-items-center overflow-hidden rounded-lg bg-[#F7F7F7] outline-1 -outline-offset-1 transition-[outline-color] sm:h-11 lg:h-14 ' + (i === index ? 'outline-2 outline-[#f37421]' : 'outline-black/10 hover:outline-[#f37421]/60')}>
                 <SmartImage src={src} alt="" className="h-8 w-auto max-w-full object-contain sm:h-10" />
               </button>
             </li>
           ))}
         </ul>
-        <div className={'relative grid min-w-0 flex-1 place-items-center rounded-xl bg-[#F7F7F7] p-1' + (large ? ' min-h-64 lg:min-h-[clamp(20rem,26vw,23rem)]' : '')}>
+        <div className="relative min-h-64 min-w-0 flex-1 rounded-xl bg-[#F7F7F7] lg:min-h-[clamp(20rem,26vw,23rem)]">
           <SmartImage src={variant.images[index]} alt={`DynaDAQ ${label}, photo ${index + 1} of ${count}`}
-            className={large ? 'absolute inset-0 size-full object-contain p-2 sm:p-3' : 'h-auto max-h-64 w-80 max-w-full object-contain'} />
+            className="absolute inset-0 size-full object-contain p-2 sm:p-3" />
           <div className="absolute right-2 bottom-2 flex gap-2">
             <button type="button" aria-label="Previous photo" onClick={() => go(index - 1)} className={arrow}><ChevronLeft className="size-4" /></button>
             <button type="button" aria-label="Next photo" onClick={() => go(index + 1)} className={arrow}><ChevronRight className="size-4" /></button>

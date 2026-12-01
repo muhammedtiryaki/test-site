@@ -120,7 +120,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
       )}
       {view === 'overview' && <>
       <section id="vr-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
-        <ProductOverviewIntro image={DYNADAQ_IMAGES.vr800Angled} alt="DynaDAQ VR vibration recorder" media={<VrGallery />} wideMedia>
+        <ProductOverviewIntro media={<VrGallery />}>
           <header className="mb-5">
             <ProductPageHeading title={title} subtitle={subtitle} />
           </header>

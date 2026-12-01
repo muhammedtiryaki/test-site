@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
-import { SmartImage } from './SmartImage';
 
 export const productPageAction = 'inline-flex items-center gap-2 rounded-lg border border-neutral-200 px-4 py-2.5 text-sm font-semibold transition-[border-color,transform] hover:border-[#f37421] active:scale-[0.96]';
 export const productSectionHeading = 'text-2xl font-semibold tracking-tight md:text-[28px]';
@@ -100,11 +99,11 @@ export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = tru
   );
 }
 
-export function ProductOverviewIntro({ image, alt, children, imageClass = 'max-w-lg', media, wideMedia }: { image: string; alt: string; children: ReactNode; imageClass?: string; media?: ReactNode; wideMedia?: boolean }) {
+export function ProductOverviewIntro({ children, media }: { children: ReactNode; media: ReactNode }) {
   return (
-    <div className={'grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,48%)] sm:gap-8' + (wideMedia ? ' lg:grid-cols-[minmax(0,min(44%,36rem))_minmax(0,1fr)]' : '')}>
+    <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,48%)] sm:gap-8 lg:grid-cols-[minmax(0,min(44%,36rem))_minmax(0,1fr)]">
       <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">{children}</div>
-      {media ?? <SmartImage src={image} alt={alt} className={'mx-auto w-full object-contain ' + imageClass} />}
+      {media}
     </div>
   );
 }

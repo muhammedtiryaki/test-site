@@ -17,7 +17,6 @@ const hardware = {
     subtitle: 'GNSS positioning and performance measurements',
     description: 'Record position, speed and distance with GPS, GLONASS and Galileo. Choose a 10, 25 or 50 Hz BPS model to match the update rate your test requires.',
     image: DYNADAQ_IMAGES.prodBps,
-    featureImage: DYNADAQ_IMAGES.bpsStudioUnit,
     applicationImage: DYNADAQ_IMAGES.appTransport,
     applicationAlt: 'Transport and logistics operations',
     introduction: 'Update rates and positioning performance by BPS model.',
@@ -62,7 +61,6 @@ const hardware = {
     subtitle: 'Synchronized GPS, CAN and acceleration recording',
     description: 'Capture vehicle position, speed, bus traffic and three-axis acceleration with a single logger. Save synchronized recordings to an SD card for offline analysis.',
     image: DYNADAQ_IMAGES.prodVdl,
-    featureImage: DYNADAQ_IMAGES.vdlStudioUnit,
     applicationImage: DYNADAQ_IMAGES.appVibration,
     applicationAlt: 'Automotive test and inspection work',
     introduction: 'GPS, CAN bus, accelerometer and storage specifications.',
@@ -225,7 +223,7 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
       )}
       {view === 'overview' && <>
       <section id="product-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
-        <ProductOverviewIntro image={product.featureImage} alt={'Side view of the DynaDAQ ' + name} media={<ProductGallery name={name} variants={[{ id: family, label: name, images: product.photos }]} />}>
+        <ProductOverviewIntro media={<ProductGallery name={name} variants={[{ id: family, label: name, images: product.photos }]} />}>
           <p>{product.description}</p>
           {product.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </ProductOverviewIntro>

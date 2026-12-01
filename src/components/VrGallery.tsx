@@ -7,5 +7,5 @@ const variants: GalleryVariant[] = [
 ];
 
 export function VrGallery() {
-  return <ProductGallery name="VR" variants={variants} large />;
+  return <ProductGallery name="VR" variants={variants} />;
 }
