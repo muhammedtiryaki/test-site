@@ -19,7 +19,7 @@ export function productSectionLinks(
 interface ProductPageLayoutProps {
   title: string;
   hideTitle?: boolean;
-  showHeader?: boolean;
+  headingPlacement?: 'banner' | 'content' | 'custom';
   subtitle: string;
   onBack?: () => void;
   navigationLabel: string;
@@ -46,11 +46,11 @@ function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductPageLayo
   );
 }
 
-export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = true, onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
+export function ProductPageLayout({ title, hideTitle, subtitle, headingPlacement = 'banner', onBack, navigationLabel, sections, currentSection, documents, children }: ProductPageLayoutProps) {
   const pageWidth = 'mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8';
   return (
     <div className="bg-white">
-      {showHeader && <header className="border-b border-neutral-200 bg-[#F7F7F7]">
+      {headingPlacement === 'banner' && <header className="border-b border-neutral-200 bg-[#F7F7F7]">
         <div className={pageWidth + ' py-4 sm:py-5'}>
           {onBack && (
             <button type="button" onClick={onBack} className="mb-4 inline-flex items-center gap-2 text-sm text-neutral-600 hover:text-[#111315]">
@@ -93,7 +93,14 @@ export function ProductPageLayout({ title, hideTitle, subtitle, showHeader = tru
             )}
           </nav>
         </aside>
-        <article className="min-w-0">{children}</article>
+        <article className="min-w-0">
+          {headingPlacement === 'content' && (
+            <header className="mb-5">
+              <ProductPageHeading title={title} subtitle={subtitle} hideTitle={hideTitle} />
+            </header>
+          )}
+          {children}
+        </article>
       </div>
     </div>
   );

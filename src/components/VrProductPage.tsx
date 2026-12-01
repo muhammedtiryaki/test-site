@@ -96,7 +96,7 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
     <ProductPageLayout
       title={title}
       subtitle={subtitle}
-      showHeader={view !== 'overview'}
+      headingPlacement={view === 'overview' ? 'custom' : 'content'}
       navigationLabel="VR page sections and documents"
       sections={[
         ...productSectionLinks([['vr-overview', 'Overview']], view, onOverview),

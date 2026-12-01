@@ -205,7 +205,7 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
   return (
     <ProductPageLayout title={titles[view]}
       subtitle={view === 'overview' ? product.subtitle : product.introduction}
-      showHeader={view !== 'overview'}
+      headingPlacement={view === 'overview' ? 'custom' : 'content'}
       navigationLabel={name + ' page sections and documents'} documents={documents}
       sections={[overviewLink, ...compareLink, orderingLink, ['specifications', 'Specifications', onSpecifications]]}
       currentSection={view === 'overview' ? 'product-overview' : view}>
