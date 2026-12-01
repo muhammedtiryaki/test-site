@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Download } from 'lucide-react';
 
-const RELEASES_PAGE = 'https://github.com/muhammedtiryaki/dynadaq-one/releases';
 // Public endpoint; a new GitHub release shows up here without a site update.
 const RELEASES_API = 'https://api.github.com/repos/muhammedtiryaki/dynadaq-one/releases?per_page=10';
 
@@ -58,15 +57,6 @@ export function DynaDaqOneReleases() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-display text-2xl font-semibold text-[#111315]">Releases</h3>
-        <a
-          href={RELEASES_PAGE}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#f37421] hover:text-[#dc6314]"
-        >
-          All releases on GitHub
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
       </div>
 
       <div aria-live="polite">

@@ -1,5 +1,5 @@
 import { useState, useRef, MouseEvent, TouchEvent } from 'react';
-import { ArrowRight, Maximize2, X } from 'lucide-react';
+import { Maximize2, X } from 'lucide-react';
 import { DYNADAQ_IMAGES, DYNADAQ_ONE_DOWNLOADS, PageId } from '../data/dynadaqData';
 import { DemoVideo } from './DemoVideo';
 import { DynaDaqOneReleases } from './DynaDaqOneReleases';
@@ -1129,16 +1129,6 @@ time_s,X_g,Y_g,Z_g
       <section id="dyna-download" tabIndex={-1} className="pb-8 sm:pb-9">
         <div className="min-w-0 space-y-10">
           <div className="space-y-5">
-            <div className="flex flex-wrap items-end justify-end gap-4">
-              <button
-                type="button"
-                onClick={() => onNavigate('downloads')}
-                className="min-h-11 text-sm font-semibold text-[#f37421] hover:text-[#dc6314] inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                View All Manuals & Datasheets
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
             <div className="flex flex-wrap items-center gap-3">
               <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.windowsExe} platform="windows" eyebrow="For Windows (.exe)" label="Download Now" />
               <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
