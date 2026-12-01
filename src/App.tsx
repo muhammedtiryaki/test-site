@@ -18,6 +18,7 @@ import { HeroCarousel } from './components/HeroCarousel';
 import { SmartImage } from './components/SmartImage';
 import { ProductFamilyPhoto } from './components/ProductFamilyPhoto';
 import { DynaDaqOneWorkbench } from './components/DynaDaqOneWorkbench';
+import { QuoteVideoBackground } from './components/QuoteVideoBackground';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer, CartEntry } from './components/CartDrawer';
 import { ArticleModal } from './components/ArticleModal';
@@ -374,13 +375,14 @@ export default function App() {
 
             <div className="bg-[#FAFAFA] pt-10 sm:pt-12 lg:pt-14">
               <div className="mx-auto max-w-page px-4 sm:px-6 lg:px-8">
-                <figure className="rounded-2xl border border-neutral-200 bg-white px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
-                  <blockquote className="border-l-[3px] border-[#f37421] pl-4 font-display text-lg leading-relaxed font-medium text-[#111315] sm:pl-6 sm:text-xl lg:text-2xl">
+                <figure className="relative isolate overflow-hidden rounded-2xl border border-neutral-200 bg-white px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
+                  <QuoteVideoBackground />
+                  <blockquote className="relative border-l-[3px] border-[#f37421] pl-4 font-display text-lg leading-relaxed font-medium text-[#111315] sm:pl-6 sm:text-xl lg:text-2xl">
                     “We develop advanced measurement technologies prepared to your testing needs,
                     delivering reliable data acquisition, motion insight, and field-ready solutions
                     engineered for demanding environments.”
                   </blockquote>
-                  <figcaption className="mt-3 pl-5 text-sm font-semibold text-neutral-600 sm:pl-7">
+                  <figcaption className="relative mt-3 pl-5 text-sm font-semibold text-neutral-600 sm:pl-7">
                     DynaDAQ
                   </figcaption>
                 </figure>
