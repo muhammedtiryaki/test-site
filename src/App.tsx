@@ -126,7 +126,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className={`min-h-screen bg-[#FAFAFA] text-[#111315] flex flex-col ${currentPage === 'home' ? '[--page-content-width:1900px]' : '[--page-content-width:1280px]'}`}>
+    <div id="top" className={`min-h-screen bg-[#FAFAFA] text-[#111315] flex flex-col ${currentPage === 'home' ? '[--page-content-width:1500px]' : '[--page-content-width:1280px]'}`}>
       <Navbar
         currentPage={currentPage}
         cartCount={totalCartCount}
