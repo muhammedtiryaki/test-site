@@ -11,32 +11,14 @@ export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
   return (
     <section id="software" aria-labelledby="home-software-title" className="border-b border-neutral-200 bg-white py-12 text-[#111315] sm:py-16 lg:py-24">
       <div className="mx-auto grid max-w-page items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 xl:gap-20">
-        <div className="relative isolate aspect-[1.44] w-full min-w-0 sm:aspect-[1.58]">
-          <SmartImage
-            src={DYNADAQ_IMAGES.oneAnalyzeFft}
-            alt="DynaDAQ One on Windows showing three acceleration traces, FFT and recording statistics"
-            width={1582}
-            height={991}
-            loading="lazy"
-            className="absolute top-0 left-0 w-[75%] rounded-md border border-neutral-200 bg-[#F7F7F8] shadow-xs sm:rounded-lg"
-          />
-          <SmartImage
-            src={DYNADAQ_IMAGES.softwareDesk}
-            alt="Android phone displaying live DynaDAQ One measurements from a connected accelerometer"
-            width={1128}
-            height={1086}
-            loading="lazy"
-            className="absolute right-0 bottom-0 aspect-[1.23] w-[61%] rounded-lg border border-neutral-200 bg-[#F7F7F8] object-cover sm:rounded-xl"
-          />
-          <SmartImage
-            src={DYNADAQ_IMAGES.oneTabletAnalysis}
-            alt="DynaDAQ One tablet view showing the selected measurement interval and statistics"
-            width={800}
-            height={1300}
-            loading="lazy"
-            className="absolute bottom-[3%] left-[7%] w-[22%] rounded-md border border-neutral-300 bg-white shadow-sm sm:rounded-lg"
-          />
-        </div>
+        <SmartImage
+          src={DYNADAQ_IMAGES.oneWorkbenchDevices}
+          alt="Illustration of DynaDAQ One on a Windows monitor, tablet and phone beside a connected accelerometer"
+          width={1536}
+          height={1024}
+          loading="lazy"
+          className="aspect-[3/2] w-full rounded-xl border border-neutral-200 bg-[#F7F7F8] object-contain sm:rounded-2xl"
+        />
 
         <div className="max-w-[34rem]">
           <p className="text-sm font-semibold text-[#f37421]">DynaDAQ One</p>
