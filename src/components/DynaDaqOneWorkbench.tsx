@@ -18,7 +18,7 @@ export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
             width={500}
             height={500}
             loading="lazy"
-            className="pointer-events-none absolute top-0 left-0 w-[28%] opacity-65 sm:w-[33%]"
+            className="pointer-events-none absolute top-0 left-0 w-[28%] sm:w-[33%]"
           />
           <SmartImage
             src={DYNADAQ_IMAGES.oneWorkbenchDevices}
