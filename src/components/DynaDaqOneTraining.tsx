@@ -125,7 +125,7 @@ function LessonList({ platform, onPlatform }: { platform: Platform; onPlatform: 
 
   return (
     <div className="space-y-6">
-      <header className="max-w-3xl space-y-2">
+      <header className="space-y-2">
         <h1 className="text-xl font-bold leading-tight tracking-tight text-[#111315] sm:text-2xl lg:text-[28px]">
           DynaDAQ One E-Learning
         </h1>
@@ -238,21 +238,21 @@ function LessonPage({
           {otherPlatforms && <PlatformSwitch value={platform} onChange={onPlatform} />}
         </div>
         {details?.about.map((text) => (
-          <p key={text} className="max-w-3xl leading-relaxed text-neutral-700">
+          <p key={text} className="leading-relaxed text-neutral-700">
             {text}
           </p>
         ))}
       </header>
 
       {lesson.warning && (
-        <div className="flex max-w-3xl gap-3 rounded-lg border border-[#f37421]/40 bg-[#FFF7F2] p-4">
+        <div className="flex gap-3 rounded-lg border border-[#f37421]/40 bg-[#FFF7F2] p-4">
           <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#b84a0b]" aria-hidden="true" />
           <p className="text-sm leading-relaxed text-[#111315]">{lesson.warning}</p>
         </div>
       )}
 
       {guide.steps.length > 0 && (
-        <section className="max-w-3xl space-y-3">
+        <section className="space-y-3">
           <h2 className="font-display text-xl font-semibold text-[#111315]">
             Steps on {PLATFORM_LABELS[platform]}
           </h2>
@@ -264,83 +264,83 @@ function LessonPage({
         </section>
       )}
 
-      <div className={portrait ? 'grid items-start gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]' : 'space-y-8'}>
-        {guide.clip && (
-          <div className={portrait ? 'mx-auto w-full max-w-[22rem]' : ''}>
-            <DemoVideo
-              manual
-              title={`${lesson.title} (${PLATFORM_LABELS[platform]})`}
-              desktop={{ src: guide.clip.video, poster: guide.clip.poster, ...CLIP_SIZE[platform] }}
-              caption={lesson.source}
-            />
-          </div>
+      {guide.clip && (
+        <div className={portrait ? 'mx-auto w-full max-w-[22rem]' : undefined}>
+          <DemoVideo
+            manual
+            title={`${lesson.title} (${PLATFORM_LABELS[platform]})`}
+            desktop={{ src: guide.clip.video, poster: guide.clip.poster, ...CLIP_SIZE[platform] }}
+            caption={lesson.source}
+          />
+        </div>
+      )}
+
+      <div className="space-y-7">
+        {lesson.reference?.map((group) => (
+          <section key={group.title} className="space-y-3">
+            <h2 className="font-display text-xl font-semibold text-[#111315]">{group.title}</h2>
+            {group.note && <p className="text-sm text-neutral-600">{group.note}</p>}
+            <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
+              {group.rows.map(([keys, action]) => (
+                <div key={keys} className="grid grid-cols-[8rem_minmax(0,1fr)] items-center gap-4 py-2.5">
+                  <dt>
+                    <kbd className="inline-block rounded-md border border-neutral-300 bg-neutral-50 px-2 py-1 font-sans text-sm font-semibold text-[#111315]">
+                      {keys}
+                    </kbd>
+                  </dt>
+                  <dd className="text-sm text-neutral-700">{action}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+
+        {details?.check && (
+          <section className="space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5">
+            <h2 className="font-display text-lg font-semibold text-[#111315]">Check your result</h2>
+            <p className="leading-relaxed text-neutral-700">{details.check}</p>
+          </section>
         )}
 
-        <div className="max-w-3xl space-y-7">
-          {lesson.reference?.map((group) => (
-            <section key={group.title} className="space-y-3">
-              <h2 className="font-display text-xl font-semibold text-[#111315]">{group.title}</h2>
-              {group.note && <p className="text-sm text-neutral-600">{group.note}</p>}
-              <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
-                {group.rows.map(([keys, action]) => (
-                  <div key={keys} className="grid grid-cols-[8rem_minmax(0,1fr)] items-center gap-4 py-2.5">
-                    <dt>
-                      <kbd className="inline-block rounded-md border border-neutral-300 bg-neutral-50 px-2 py-1 font-sans text-sm font-semibold text-[#111315]">
-                        {keys}
-                      </kbd>
-                    </dt>
-                    <dd className="text-sm text-neutral-700">{action}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ))}
+        {details?.terms && (
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-semibold text-[#111315]">What the terms mean</h2>
+            <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
+              {details.terms.map(([term, meaning]) => (
+                <div key={term} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+                  <dt className="text-sm font-semibold text-[#111315]">{term}</dt>
+                  <dd className="text-sm leading-relaxed text-neutral-600">{meaning}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
-          {details?.check && (
-            <section className="space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5">
-              <h2 className="font-display text-lg font-semibold text-[#111315]">Check your result</h2>
-              <p className="leading-relaxed text-neutral-700">{details.check}</p>
-            </section>
-          )}
+        {lesson.notes && (
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-semibold text-[#111315]">Good to know</h2>
+            <div className="border-t border-neutral-200">
+              {lesson.notes.map((note) => (
+                <details key={note.question} className="group border-b border-neutral-200">
+                  <summary
+                    className={`flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 font-medium text-[#111315] [&::-webkit-details-marker]:hidden ${focusRing}`}
+                  >
+                    {note.question}
+                    <ChevronDown
+                      className="size-4 shrink-0 text-[#f37421] transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="pb-4 text-sm leading-relaxed text-neutral-600">{note.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
-          {details?.terms && (
-            <section className="space-y-3">
-              <h2 className="font-display text-xl font-semibold text-[#111315]">What the terms mean</h2>
-              <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
-                {details.terms.map(([term, meaning]) => (
-                  <div key={term} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
-                    <dt className="text-sm font-semibold text-[#111315]">{term}</dt>
-                    <dd className="text-sm leading-relaxed text-neutral-600">{meaning}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          )}
-
-          {lesson.notes && (
-            <section className="space-y-3">
-              <h2 className="font-display text-xl font-semibold text-[#111315]">Good to know</h2>
-              <div className="border-t border-neutral-200">
-                {lesson.notes.map((note) => (
-                  <details key={note.question} className="group border-b border-neutral-200">
-                    <summary
-                      className={`flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 font-medium text-[#111315] [&::-webkit-details-marker]:hidden ${focusRing}`}
-                    >
-                      {note.question}
-                      <ChevronDown
-                        className="size-4 shrink-0 text-[#f37421] transition-transform group-open:rotate-180"
-                        aria-hidden="true"
-                      />
-                    </summary>
-                    <p className="pb-4 text-sm leading-relaxed text-neutral-600">{note.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          )}
-
-          <p className="text-sm text-neutral-500 tabular-nums">{guide.clip ? 'Video recorded with' : 'Applies to'} DynaDAQ One {lesson.version ?? TRAINING_VERSION}</p>
-        </div>
+        <p className="text-sm text-neutral-500 tabular-nums">
+          {guide.clip ? 'Video recorded with' : 'Applies to'} DynaDAQ One {lesson.version ?? TRAINING_VERSION}
+        </p>
       </div>
 
       <nav aria-label="Lessons" className="grid gap-3 border-t border-neutral-200 pt-6 sm:grid-cols-2">
