@@ -1073,11 +1073,6 @@ time_s,X_g,Y_g,Z_g
                   ))}
                 </div>
               </div>
-
-              <p className="text-xs text-neutral-500 leading-relaxed pt-2 border-t border-neutral-200">
-                Setup needs administrator rights; the required Microsoft Visual C++ runtime is
-                bundled and installs offline. Updates are checked from inside the app.
-              </p>
             </div>
 
             {/* Android Card */}
@@ -1097,7 +1092,7 @@ time_s,X_g,Y_g,Z_g
                     ['RAM', '3 GB', '6 GB'],
                     ['Storage', '300 MB free', '4 GB+ for recordings'],
                     ['Display', 'Phone', '8-inch or larger tablet'],
-                    ['USB', 'USB OTG support', 'USB-C OTG + hub'],
+                    ['USB', 'USB port', 'USB-C port + hub'],
                   ].map(([k, min, rec]) => (
                     <div key={k} className="grid grid-cols-5 gap-3 py-2.5">
                       <span className="col-span-1 text-neutral-500 font-medium">{k}</span>
@@ -1109,12 +1104,6 @@ time_s,X_g,Y_g,Z_g
                   ))}
                 </div>
               </div>
-
-              <p className="text-xs text-neutral-500 leading-relaxed pt-2 border-t border-neutral-200">
-                Connecting devices needs USB host (OTG) support and an OTG cable. Internet is only
-                needed for the map; measuring, recording, analysis and export work offline. (1 hr at
-                1 kHz is ~45 MB, at 4 kHz ~180 MB.)
-              </p>
             </div>
           </div>
         </div>
