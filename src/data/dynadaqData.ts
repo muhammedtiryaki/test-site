@@ -113,6 +113,7 @@ export const DYNADAQ_IMAGES = {
   news2: mediaUrl('news-2.png'),
   paymentCards: mediaUrl('payment-cards.webp'),
   isoCertificate: mediaUrl('iso-9001-certificate.png'),
+  isoBadge: mediaUrl('iso-9001-badge.png'),
   bpsStudioUnit: mediaUrl('bps-studio-unit-transparent.webp'),
   vdlStudioUnit: mediaUrl('vdl-studio-unit-transparent.webp'),
   oneAnalyzeFft: mediaUrl('one-analyze-fft.webp'),
