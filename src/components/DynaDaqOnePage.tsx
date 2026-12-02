@@ -2,7 +2,6 @@ import { useState, useRef, MouseEvent, TouchEvent } from 'react';
 import { Maximize2, X } from 'lucide-react';
 import { DYNADAQ_IMAGES, DYNADAQ_ONE_DOWNLOADS, PageId } from '../data/dynadaqData';
 import { DemoVideo } from './DemoVideo';
-import { DynaDaqOneReleases } from './DynaDaqOneReleases';
 import { DynaDaqOneTraining } from './DynaDaqOneTraining';
 import { SmartImage } from './SmartImage';
 import { StoreBadgeButton } from './DownloadBadges';
@@ -32,7 +31,7 @@ interface LightboxState {
 const PAGE_HEADINGS: Record<SoftwareView, readonly [title: string, subtitle: string]> = {
   overview: ['DynaDAQ One', 'Measurement and analysis software for Windows and Android'],
   requirements: ['DynaDAQ One System Requirements', 'Measurement and analysis software for Windows and Android'],
-  downloads: ['DynaDAQ One Downloads', 'These buttons download the latest version.'],
+  downloads: ['DynaDAQ One Downloads', 'Download the latest version for your device.'],
   training: ['DynaDAQ One E-Learning', ''],
 };
 
@@ -1110,15 +1109,19 @@ time_s,X_g,Y_g,Z_g
       {/* DOWNLOADS (own page) */}
       {view === 'downloads' && (
       <section id="dyna-download" tabIndex={-1} className="pb-8 sm:pb-9">
-        <div className="min-w-0 space-y-10">
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-3">
-              <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.windowsExe} platform="windows" eyebrow="For Windows (.exe)" label="Download Now" />
-              <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android (.apk)" label="Download APK" />
+        <div className="grid max-w-3xl gap-5 sm:grid-cols-2">
+          {([
+            ['windows', 'Windows', 'Windows 10 / 11, 64-bit', DYNADAQ_ONE_DOWNLOADS.windowsExe, 'For Windows (.exe)', 'Download Now'],
+            ['android', 'Android', 'Android 7.0 or later', DYNADAQ_ONE_DOWNLOADS.androidApk, 'For Android (.apk)', 'Download APK'],
+          ] as const).map(([platform, name, requirement, href, eyebrow, label]) => (
+            <div key={platform} className="flex flex-col items-start gap-4 rounded-2xl border border-neutral-200 bg-[#FAFAFA] p-6 sm:p-8">
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-[#111315]">{name}</h2>
+                <p className="mt-1 text-sm text-neutral-600">{requirement}</p>
+              </div>
+              <StoreBadgeButton href={href} platform={platform} eyebrow={eyebrow} label={label} />
             </div>
-          </div>
-
-          <DynaDaqOneReleases />
+          ))}
         </div>
       </section>
       )}
