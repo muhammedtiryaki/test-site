@@ -21,7 +21,8 @@ export interface ReferenceGroup {
 
 export interface Lesson {
   id: string;
-  section: string;
+  section: typeof TRAINING_SECTIONS[number];
+  device?: 'DynaDAQ-VR' | 'Accelerometer' | 'DynaDAQ-BPS';
   title: string;
   goal: string;
   /** Only platforms whose steps were tried in the app are listed. */
@@ -123,7 +124,7 @@ export const LESSONS: readonly Lesson[] = [
       {
         question: 'Can I undo a change before I apply it?',
         answer:
-          'Yes. Click Discard.',
+          'Yes. Use Discard to return to the last saved settings.',
       },
       {
         question: 'Does the time zone change my recordings?',
@@ -135,6 +136,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'vr-device',
     section: 'Device setup',
+    device: 'DynaDAQ-VR',
     title: 'DynaDAQ-VR: Device',
     goal: 'Name the VR, check its battery and storage, and choose the live sensor.',
     source: 'Setup screen.',
@@ -175,6 +177,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'vr-channels',
     section: 'Device setup',
+    device: 'DynaDAQ-VR',
     title: 'DynaDAQ-VR: Channels and Color',
     goal: 'Show or hide an axis and change its color.',
     source: 'Example signal.',
@@ -227,6 +230,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'vr-recording',
     section: 'Device setup',
+    device: 'DynaDAQ-VR',
     title: 'DynaDAQ-VR: Recording',
     goal: 'Choose the sample rate and when the VR records to its SD card.',
     source: 'Setup screen.',
@@ -263,6 +267,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'vr-calibration',
     section: 'Device setup',
+    device: 'DynaDAQ-VR',
     title: 'DynaDAQ-VR: Calibration',
     goal: 'Enter new calibration values and save them in the device.',
     source: 'Setup screen with example values.',
@@ -299,6 +304,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'acc-device',
     section: 'Device setup',
+    device: 'Accelerometer',
     title: 'Accelerometer: Device',
     goal: 'Set the name, range, sample rate and unit.',
     source: 'Setup screen.',
@@ -346,6 +352,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'acc-channels',
     section: 'Device setup',
+    device: 'Accelerometer',
     title: 'Accelerometer: Channels and Color',
     goal: 'Change the color of an axis and turn off an axis you do not need.',
     source: 'Example signal.',
@@ -371,7 +378,7 @@ export const LESSONS: readonly Lesson[] = [
       {
         question: 'How can I hide an axis but still record it?',
         answer:
-          'Keep it on here. In Measure, click the axis to hide it.',
+          'Keep it enabled in Setup. Use the axis control in Measure to hide it from the plots.',
       },
       {
         question: 'Can I turn off every axis?',
@@ -388,6 +395,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'acc-calibration',
     section: 'Device setup',
+    device: 'Accelerometer',
     title: 'Accelerometer: Calibration',
     goal: 'Enter new calibration values and save them on the sensor.',
     source: 'Setup screen with example values.',
@@ -428,6 +436,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'bps-device',
     section: 'Device setup',
+    device: 'DynaDAQ-BPS',
     title: 'DynaDAQ-BPS: Device',
     goal: 'Choose how position, speed, distance and altitude are shown.',
     source: 'Setup screen.',
@@ -463,6 +472,7 @@ export const LESSONS: readonly Lesson[] = [
   {
     id: 'bps-channels',
     section: 'Device setup',
+    device: 'DynaDAQ-BPS',
     title: 'DynaDAQ-BPS: Channels and Color',
     goal: 'Choose the readings in Measure, change a color and set the distance filter.',
     source: 'Setup screen. The antenna was not connected, so there are no values.',
@@ -488,7 +498,7 @@ export const LESSONS: readonly Lesson[] = [
       {
         question: 'Why are there no values?',
         answer:
-          'The antenna was not connected, so the BPS saw no satellites. Fix shows No fix until it finds them. Connect the antenna and place it where it can see the open sky.',
+          'The antenna was disconnected during filming. To get a position, connect the antenna, place it where it has a clear view of the sky, and wait for a valid fix.',
       },
       {
         question: 'Are readings that are off still recorded?',
@@ -687,9 +697,9 @@ export const LESSONS: readonly Lesson[] = [
     },
     notes: [
       {
-        question: 'Why does right-click go back only a little?',
+        question: 'How do I return to the whole recording?',
         answer:
-          'Each wheel step is a separate step. Double-click or click Fit all to see everything at once.',
+          'Use Fit all on either platform. On Windows, you can also double-click the plot.',
       },
       {
         question: 'Does zooming change the statistics?',
@@ -857,7 +867,7 @@ export const LESSONS: readonly Lesson[] = [
     },
     notes: [
       {
-        question: 'Can I use the keyboard?',
+        question: 'Can I control playback with the Windows keyboard?',
         answer:
           'Yes. Press Space to play or pause, and use the left and right arrows to move by 1 second.',
       },
@@ -901,7 +911,7 @@ export const LESSONS: readonly Lesson[] = [
     id: 'choose-export',
     section: 'Export',
     title: 'Choose what to export',
-    goal: 'Export only Y and Z.',
+    goal: 'Choose which channels to include in an export.',
     source: VR_RECORDING,
     warning: REPLACE_WARNING,
     guides: {

@@ -14,7 +14,7 @@ const MENU: ReadonlyArray<readonly [SoftwareView, string, PageId]> = [
   ['overview', 'Overview', 'software'],
   ['requirements', 'System Requirements', 'software-requirements'],
   ['downloads', 'Downloads', 'software-downloads'],
-  ['training', 'Training', 'software-training'],
+  ['training', 'E-Learning', 'software-training'],
 ];
 
 interface DynaDaqOnePageProps {
@@ -32,7 +32,7 @@ const PAGE_HEADINGS: Record<SoftwareView, readonly [title: string, subtitle: str
   overview: ['DynaDAQ One', 'Measurement and analysis software for Windows and Android'],
   requirements: ['DynaDAQ One System Requirements', 'Measurement and analysis software for Windows and Android'],
   downloads: ['DynaDAQ One Downloads', 'These buttons download the latest version.'],
-  training: ['DynaDAQ One Training', 'Learn DynaDAQ One step by step with short videos.'],
+  training: ['DynaDAQ One E-Learning', ''],
 };
 
 export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
@@ -68,7 +68,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
     <>
       <ProductPageLayout
         title={PAGE_HEADINGS[view][0]}
-        headingPlacement={view === 'overview' ? 'custom' : 'content'}
+        headingPlacement={view === 'overview' || view === 'training' ? 'custom' : 'content'}
         subtitle={PAGE_HEADINGS[view][1]}
         navigationLabel="DynaDAQ One pages"
         sections={MENU.map(([id, label, page]) => [id, label, () => onNavigate(page)] as const)}

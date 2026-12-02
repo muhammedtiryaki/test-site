@@ -2,6 +2,7 @@
 export interface LessonDetails {
   /** What the lesson shows and when it is useful. One string per paragraph. */
   about: readonly string[];
+  check?: string;
   terms?: ReadonlyArray<readonly [term: string, meaning: string]>;
 }
 
@@ -17,9 +18,10 @@ const RANGE_TERMS = [
 export const LESSON_DETAILS: Record<string, LessonDetails> = {
   'program-tour': {
     about: [
-      'DynaDAQ One has three screens, and they follow the order of a measurement. You prepare the program and devices in Setup, watch and record signals in Measure, and study recordings in Analyze.',
-      'Start here if you are new to the program. The other lessons assume that you know these three screens.',
+      "A measurement usually starts in Setup, where you check the program and connected devices. Measure shows the incoming signal and lets you save it. Analyze opens saved data so you can inspect an event, look at its frequencies, or export it.",
+      "You can practice the Analyze steps with any saved recording. A connected device is needed for the live part of the tour.",
     ],
+    check: "Open a saved recording and identify its time plot and Statistics. You now know where to return after a measurement.",
     terms: [
       ['Setup', 'Program settings, and the settings of each connected device.'],
       ['Measure', 'Live plots, meters, FFT and recording.'],
@@ -28,9 +30,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'set-up-program': {
     about: [
-      'Check these settings before your first measurement, so you know how times are shown and where your recordings are saved.',
-      'Nothing changes until you apply it. The bottom of the window shows whether you have unsaved changes.',
+      "Before recording, check which time zone the program uses for timestamps and which folder receives new files. The theme affects readability, so choose one that suits the screen and lighting.",
+      "Apply commits the pending settings. Use Discard if you want to return to the last saved settings before you apply.",
     ],
+    check: "Reopen Setup and check the displayed time zone and recordings folder. The selected theme should already be visible.",
     terms: [
       ['Theme', 'Light, Dark, or System to follow the Windows setting.'],
       ['Time zone', 'The zone used to show times. Recordings always store UTC.'],
@@ -40,9 +43,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'vr-device': {
     about: [
-      'The Device page shows what the VR contains and how full its storage is. Check the battery and storage before a long recording.',
-      'The upload mark shows which settings are sent to the device when you apply them. The live sensor has no such mark, because it changes at once.',
+      "Use Device information to identify the unit and check its battery and available storage before a long session. Give it a recognizable name when you work with several units or move one between measurement points.",
+      "Choose Live sensor based on what you want to see over USB. A VR streams one sensor at a time. Its SD card can log several sensors according to the Recording settings.",
     ],
+    check: "In Measure, check that the device appears under the chosen name and that the plotted channels belong to the selected live sensor.",
     terms: [
       ['Device box', 'Includes the device in measurement and recording.'],
       ['Serial', 'The serial number. It tells which sensors the unit has. For example, VR-C40P200-S-0058 has a 40 g digital and a 200 g piezo accelerometer.'],
@@ -53,9 +57,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'vr-channels': {
     about: [
-      'Use this page to choose what you see in Measure. The On boxes work at once, but a new color is saved only when you apply it.',
-      'Digital, Piezo and the IMU have separate On boxes and colors. The IMU has nine channels: acceleration (Ax, Ay, Az), angular rate (Gx, Gy, Gz), Roll, Pitch and Heading. Models without a piezo sensor have no Piezo table.',
+      "The VR has separate channel tables for Digital, IMU, and Piezo on models that include it. Choose the live sensor first because its table controls the axes you see in Measure. The IMU table covers acceleration, angular rate, and orientation.",
+      "Use a distinctive color to keep the same axis easy to recognize in plots and meters. The On boxes for the live sensor take effect immediately. Apply saves the color.",
     ],
+    check: "Open Measure and find X in the new color. If you hid an axis using On, it is still available in the recording.",
     terms: [
       ['On', 'Shows the channel in Measure. It does not change what is recorded.'],
       ['Color', 'The color of the channel in plots and meters.'],
@@ -64,9 +69,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'vr-recording': {
     about: [
-      'The VR can record to its SD card without a computer. This page sets which sensors it uses, how fast they record and when recording starts.',
-      'A higher sample rate shows faster changes, but it uses more space. Use Trigger to start recording when the signal is strong enough, or Timer to record for a set time.',
+      "Configure this page when the VR will record on its own SD card. Use Standard to log while the VR is on, Trigger when recording should start above an acceleration threshold, or Timer for a fixed duration. Keep at least one sensor enabled.",
+      "A higher sample rate captures faster changes and fills the card sooner. Check the displayed USB rate limit separately if you also plan to stream or record through Measure.",
     ],
+    check: "After applying, confirm the selected sample rate, log mode, and trigger threshold before leaving Setup.",
     terms: [
       ['Standard', 'Records while the VR is on.'],
       ['Trigger', 'Starts recording when the signal goes above the threshold.'],
@@ -77,9 +83,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'vr-calibration': {
     about: [
-      'Calibration corrects the values of each axis. The VR calculates value = raw / sensitivity × a + b inside the device.',
-      'Each axis of each sensor has its own a and b. Check the sensor and axis before you type a value.',
+      "Use the calibration certificate for the connected VR. Match the serial number, sensor table, and axis before entering the scale and offset because Digital, Piezo, and IMU can have separate values.",
+      "Write down the existing values first. The VR divides the raw reading by its sensitivity, multiplies by a, and adds b. Changing either coefficient affects later readings for that axis.",
     ],
+    check: "Wait for Sensor confirmed, then check the coefficients, calibration date, and Calibrated by entry for the edited axis.",
     terms: [
       ['a (scale)', 'Multiplies the value after it is divided by the sensitivity.'],
       ['b (offset)', 'Is added after a. It moves all values up or down.'],
@@ -89,9 +96,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'acc-device': {
     about: [
-      'Set the range and sample rate before you measure. Choose a range that is larger than the highest acceleration you expect. The options depend on the sensor.',
-      'A higher sample rate shows faster changes, but it makes larger recordings. The name helps you find the device in Measure, Analyze and exports.',
+      "Set the measuring range above the largest acceleration you expect. A signal outside that range can clip at the limit. Choose the sample rate based on how quickly the signal changes, especially if you need to capture a short event.",
+      "A descriptive name helps you recognize the sensor in Measure, Analyze, and exported data. Choose g or m/s² for the display and use the same unit when comparing readings.",
     ],
+    check: "After applying, return to Device to confirm the range and sample rate. Open Measure and check the displayed unit.",
     terms: [
       ['Range', 'The highest positive and negative acceleration the sensor can measure.'],
       ['S/s', 'Samples per second for each axis.'],
@@ -101,9 +109,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'acc-channels': {
     about: [
-      'Use this page to choose which axes are measured. The On setting is sent to the sensor, and it also changes what is recorded.',
-      'A color only changes how the axis looks. Both changes start when you apply them.',
+      "Use Channels and Color to configure which axes the accelerometer sends and how the plots look. In this example, X gets a new color and Y is disabled. Keep every axis you may need for analysis enabled before you start recording.",
+      "For a temporary view with fewer plots, keep the axes enabled in Setup and hide the extra ones in Measure. Use the color control when you only want to make an axis easier to recognize.",
     ],
+    check: "In Measure, check that X uses the new color and Y is absent. Re-enable Y and apply the change before recording if you need its data.",
     terms: [
       ['On', 'Turns the axis on. An axis that is off is not recorded.'],
       ['Color', 'The color of the axis in plots and meters.'],
@@ -112,9 +121,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'acc-calibration': {
     about: [
-      'Calibration corrects the values of each axis. The program calculates y = a·x + b before it shows or records a value.',
-      'The values are stored on the sensor. Check the axis before you type a value.',
+      "Find the certificate for the connected accelerometer and match the coefficient pair to the correct axis. The program uses y = a × x + b to correct the reading before displaying or recording it.",
+      "Keep a copy of the current values first. After Apply, check the sensor storage status so you know which values will load the next time you connect.",
     ],
+    check: "Reopen Calibration and verify the saved coefficients and the Stored on the sensor status.",
     terms: [
       ['x and y', 'x is the value from the sensor. y is the corrected value.'],
       ['a (scale)', 'Multiplies the value from the sensor.'],
@@ -123,9 +133,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'bps-device': {
     about: [
-      'This page sets the units and formats used to show BPS data. Choose the ones you use in your work.',
-      'Nothing is sent to the BPS. The program saves these settings when you apply them.',
+      "Set the formats you want to read in the app. Decimal degrees are easy to copy into a map or spreadsheet. DMS displays the same position in degrees, minutes, and seconds. Choose speed, distance, and altitude units that suit your work.",
+      "Serial number and sample rate identify the connected BPS. Apply saves the display settings in DynaDAQ One. The time zone is shared with General settings.",
     ],
+    check: "Check that Position format shows DMS and Speed shows m/s. With a valid fix, Measure displays the readings in those formats.",
     terms: [
       ['Decimal', 'Shows a position in decimal degrees, such as 41.0123456°.'],
       ['DMS', 'Shows a position in degrees, minutes and seconds, such as 41°00\'44".'],
@@ -135,9 +146,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'bps-channels': {
     about: [
-      'Use this page to show only the readings you need in Measure. This does not change what is recorded.',
-      'When you stand still, small changes in the measured position can look like slow movement. The distance filter keeps speeds below its value out of the distance.',
+      "Show the GNSS readings you need during a run. HDOP helps you judge satellite geometry, and Fix shows whether a position is available. Using a distinctive color for Speed makes it easier to pick out in Measure.",
+      "The distance filter is a speed threshold for accumulating distance. The example uses 1 km/h to limit false distance from small position changes while standing still.",
     ],
+    check: "Verify the selected color and enabled readings in Measure. The clip shows No fix because the antenna was disconnected. A valid fix is needed for position readings.",
     terms: [
       ['HDOP', 'Shows how well the satellites are placed for finding your position. A lower value is better.'],
       ['Fix', 'The type of position solution, such as GPS.'],
@@ -146,9 +158,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'read-live-data': {
     about: [
-      'Use the live view to check the signal before you record. You can see whether every axis responds and how large the values are.',
-      'Separate plots make small signals easier to see, because each axis has its own scale. One combined plot makes it easier to compare the axes.',
+      "Use Measure before you start a recording to confirm the expected axes are present and respond to motion. Actual shows the current reading. Min and Max tell you how far it moved during the visible time window.",
+      "Use Separated plots when a small signal is hard to see beside a larger one. Use Combined when you want to compare the timing and amplitude of the axes on the same plot.",
     ],
+    check: "Check that the time plot updates and that motion on the sensor appears on the expected axis. Adjust Window if the event goes off screen too quickly.",
     terms: [
       ['Actual', 'The current value in the meter.'],
       ['Min and max', 'The lowest and highest values in the time window.'],
@@ -158,15 +171,17 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'hide-live-signals': {
     about: [
-      'Hide an axis when you want to focus on the others. The remaining plots become larger and easier to read.',
-      'This only changes the view. The video records while X is hidden, then opens the recording to show that X was saved too.',
+      "Use the axis controls in Measure to focus on one or two signals during a busy measurement. The remaining plots have more room, which helps when you need to read small changes on a narrow screen.",
+      "In this example, X is hidden while you make a recording. You can open the file in Analyze and find X there because Measure visibility is a display setting.",
     ],
+    check: "Hide X, make a short recording, and open it in Analyze. Check that X is available alongside the other recorded axes.",
   },
   'live-fft': {
     about: [
-      'The plots show how the signal changes over time. The FFT shows which frequencies it contains, so a regular vibration appears as a peak.',
-      'Watch the FFT while you measure to see how a change, such as a different machine speed, moves the peaks. Reset the average after the change, so older data no longer affects the result.',
+      "Use Live FFT when you want to see which frequencies are present while a machine is running. A repeating vibration appears as a peak. If the machine speed changes, look for the peak to move along the frequency axis.",
+      "The Peak frequency meter follows the first visible axis. When comparing two operating conditions, reset the average after the change so the spectrum reflects the new condition.",
     ],
+    check: "Find the strongest peak in Hz and note the axis. After resetting the average, watch the spectrum build again from new samples.",
     terms: [
       ['Peak frequency', 'The frequency of the highest peak. By default, the search starts at 2 Hz.'],
       ['Points', 'The number of samples in each FFT block. More points separate close frequencies better, but each block takes longer.'],
@@ -177,9 +192,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'freeze-inspect': {
     about: [
-      'Short events can leave the screen before you can look at them. Freeze holds the view so you can select the event and zoom in.',
-      'The frozen view covers only the current time window, so freeze soon after the event. To keep the data, make a recording.',
+      "Freeze the view right after a short event so the rolling plot stops moving. Select the event you want to study and zoom in to examine how it changes over time.",
+      "Freeze captures the current view for inspection. If the event has already left the visible time window, use a saved recording to inspect it.",
     ],
+    check: "After zooming, use Fit all to see the full frozen window. Return to Live and check that the plot is updating again.",
     terms: [
       ['Freeze and Live', 'Freeze holds the view. Live returns to the current signal.'],
       ['Fit all', 'Shows the whole frozen view and clears the selection.'],
@@ -187,9 +203,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'record-data': {
     about: [
-      'The live view does not save anything. Record the signal if you want to analyze, export or share it later.',
-      'You can stop a recording yourself or choose a duration before you start. When it stops, the program shows the name of the new recording.',
+      "Start in Measure and check that the signals you need are visible or enabled at the device. Use Record to save data for later inspection. You can stop manually or choose a duration from the recording options.",
+      "When recording stops, note the name of the new .dqrec file. Analyze is where you verify the data and work with the saved file.",
     ],
+    check: "Open the new recording and check that the expected axes and time span are present.",
     terms: [
       ['Manual', 'The recording continues until you stop it. The menu next to Record also lets you choose a duration.'],
       ['.dqrec', 'The DynaDAQ One recording file. Open it in Analyze.'],
@@ -197,9 +214,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   zoom: {
     about: [
-      'A long recording can hide short events. Zoom in to see their shape, then return to the whole recording when you have finished.',
-      'Selecting a range lets you choose exactly where the view starts and ends. On Windows, the mouse wheel is also quick for a first look.',
+      "Zoom in when an event is too short to read at the scale of a long recording. A selected range lets you choose the exact interval to enlarge. On Windows, the mouse wheel is also useful for a quick first look.",
+      "Zooming changes the visible time interval. With no active C1–C2 selection, statistics, FFT, and export use that visible interval. Use Fit all when you want the full recording again.",
     ],
+    check: "Watch the time axis narrow around the event, then use Fit all to restore the full span.",
     terms: [
       ['View', 'The part of the recording you see on the plot. If no range is selected, statistics, FFT and export use the view.'],
       ['Fit all', 'Shows the whole recording and clears the selection.'],
@@ -207,22 +225,25 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'analyze-range': {
     about: [
-      'Values for a whole recording mix quiet parts, impacts and vibration. Select one event to get values that describe only that event.',
-      'In the video, the statistics change when the range is selected. The FFT then shows which frequencies are in the same range.',
+      "Use C1 and C2 to mark the start and end of the event you want to measure. Choose both boundaries so unrelated motion and quiet periods stay outside the range. Statistics then describe just the interval you selected.",
+      "Use the FFT on the same range to see which frequencies contribute to that event. The FFT axis buttons let you compare spectra from different channels.",
     ],
+    check: "Check that C1 and C2 bracket the event, then confirm that the statistics and FFT respond when you move a boundary.",
     terms: RANGE_TERMS,
   },
   'hide-channels': {
     about: [
-      'Hide the axes you do not need to make the plots larger. This helps when one axis contains the event you want to study.',
-      'A hidden axis has no plot or statistics, but its button stays in place. Use the same button to show the axis again.',
+      "Use the X, Y, and Z controls in Statistics to give the axes you need more room. This is useful when an event appears clearly on one axis and the other plots make it harder to see.",
+      "The FFT has its own axis buttons. The export setting Only visible channels uses the axes shown on the time plot, so check that option before exporting.",
     ],
+    check: "Hide X and check that its plot and statistics disappear. Select X again to restore both.",
   },
   'fft-settings': {
     about: [
-      'The same signal can look different with other FFT settings. Use the same settings whenever you compare recordings or results.',
-      'The video uses a long range with many blocks. Max hold is higher than RMS because it keeps the largest value at each frequency, while RMS also includes the quiet blocks.',
+      "Keep the same recording, time range, and axis while comparing settings. The selected interval should be long enough for several FFT blocks. RMS averaging represents the levels across the blocks, while Max hold preserves the largest level at each frequency.",
+      "After comparing averaging modes, change Readout from Peak to RMS. Readout changes the amplitude scale of the spectrum. The frequencies remain in the same places.",
     ],
+    check: "Check the block count and compare the height of the same peak after each change. Document both Averaging and Readout when comparing recordings.",
     terms: [
       ['Block', 'One part of the range used for an FFT. Its length depends on Points.'],
       ['Off', 'Uses one block, without averaging.'],
@@ -234,9 +255,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'filter-signal': {
     about: [
-      'A filter keeps the frequencies you want to study and reduces the others. This example keeps 10–300 Hz, which removes slow movement and reduces high frequencies.',
-      'Before filtering, the mean of Z is about 1 g because the sensor measures gravity. After filtering, the mean is about 0. The original recording does not change.',
+      "Use Analyze Filter when you want to study a frequency band. The example applies a 10–300 Hz band-pass and enables Remove mean. These settings help isolate vibration in that band and remove the average level from the signal.",
+      "In the example, Z has a mean of about 1 g before filtering because the sensor measures gravity. With the filter active, the plot, statistics, FFT, and export use the processed values. The saved recording keeps the original samples.",
     ],
+    check: "Check the filter shown in the toolbar and compare Mean and Max for Z before and after applying it.",
     terms: [
       ['Low-pass', 'Keeps frequencies below the cutoff.'],
       ['High-pass', 'Keeps frequencies above the cutoff.'],
@@ -247,9 +269,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'replay-route': {
     about: [
-      'Replay a route to see the signal, speed and position together. For example, find a peak on the plot and check where it appears on the map.',
-      'Use a higher speed to look through a long recording. Then jump to the moment you want to study.',
+      "Open a recording with BPS data to link a point on the time plot with the corresponding position on the route. This helps when a peak in the measurement needs to be checked against where it happened.",
+      "Playback advances the same cursor used by the plots and map. On the Android layout shown, open Recorder for the time plot and Map for the location. Both follow the same moment.",
     ],
+    check: "Pause at an event and verify that the cursor time and map marker correspond. Note the speed or heading at that time if it helps explain the event.",
     terms: [
       ['Orange cursor', 'The current moment. The plots, values and map all use it.'],
       ['Playback speed', '1x is real time. You can choose up to 20x.'],
@@ -258,9 +281,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'export-range': {
     about: [
-      'Export data when you want to use it in another program. Select a range first if you need only one event, so the file is smaller and easier to use.',
-      'If a filter is on, the filtered signal is exported. Turn the filter off if you need the unfiltered values.',
+      "Use this lesson to share one event or move it into a spreadsheet. Set C1 and C2 around the interval you want, then confirm that the export menu shows CSV (C1–C2). With no selection, the menu exports the current view.",
+      "If an Analyze filter is active, the exported values are filtered. Check the toolbar before saving if the recipient needs the original values.",
     ],
+    check: "Read the save message, then open the CSV from the recording folder and check the expected time interval.",
     terms: [
       ['CSV', 'A text file that programs such as Excel can open.'],
       ['MATLAB .mat', 'A data file for MATLAB.'],
@@ -269,18 +293,20 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'choose-export': {
     about: [
-      'Hiding an axis does not remove it from the exported file. To leave it out, also turn on Only visible channels.',
-      'In the video, X is hidden and the option is turned on. The message says that 2 of 3 channels were exported, so you can check the result right away.',
+      "Decide which channels the recipient needs before exporting. The example keeps Y and Z by hiding X in Statistics and turning on Only visible channels in Properties.",
+      "That option remains enabled for later exports. Review both the visible axes and the option each time you want a different set of columns.",
     ],
+    check: "Check the export message for 2 of 3 channels and open the file to verify that it contains a time column plus Y and Z.",
     terms: [
       ['Only visible channels', 'Exports only the axes shown on the plot. The time column is always included.'],
     ],
   },
   'csv-excel': {
     about: [
-      'Excel uses the number format set on your computer. If the file uses another format, all values can appear in one column or be read incorrectly.',
-      'Many European computers use decimal commas. They usually need semicolons between columns. The video uses these settings.',
+      "Match the column separator and decimal symbol to your spreadsheet settings. If numbers use a decimal comma, a semicolon separates columns without overlapping the decimal symbol. With decimal points, comma-separated columns are usually suitable.",
+      "Column names add a header so you can identify the data. Keep Info lines when the spreadsheet needs recording metadata, or turn them off to start directly with the table.",
     ],
+    check: "Open the exported CSV and verify that time and the channels appear in separate columns and that decimal values are read as numbers.",
     terms: [
       ['Columns', 'The character between columns: comma, semicolon or tab.'],
       ['Decimal', 'The decimal sign in numbers: a point or a comma.'],
@@ -291,9 +317,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'dominant-frequency': {
     about: [
-      'The dominant frequency is the strongest frequency in the signal. Compare it with known values, such as the rotation speed of a machine, to look for a possible source.',
-      'In the video, the highest labeled peak on Z is about 261 Hz for the selected range. A peak does not prove the cause by itself, so compare it with other measurements.',
+      "Select a section with the vibration you want to study. A section with steady operating conditions gives a spectrum you can compare with the same condition in another recording. Use one axis at a time to tell which signal a labeled peak belongs to.",
+      "The example shows a peak on Z near 261 Hz for the selected interval. Compare its frequency with known machine speeds or other measurements before assigning it to a source.",
     ],
+    check: "Note the selected time range, axis, peak frequency, and FFT settings so you can reproduce the result.",
     terms: [
       ['Dominant frequency', 'The frequency with the highest peak in the FFT.'],
       ['Hz', 'Cycles per second. To compare Hz with a rotation speed in rpm, multiply Hz by 60.'],
@@ -302,9 +329,10 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'measure-impact': {
     about: [
-      'Select a short range around the impact, so that other events do not affect the values. Include the whole impact, because the highest and lowest values can occur at different moments.',
-      'Check every axis, because an impact can be stronger in one direction. The sample rate also matters, because a low rate can miss the top of a very short impact.',
+      "Select the entire impact, including the positive and negative parts of the pulse. Check Min and Max on every axis because the direction with the largest response may differ between impacts.",
+      "To estimate the peak relative to the resting level, compare how far Min and Max are from that level and use the larger difference. Peak-to-peak measures the full span from Min to Max. A low sample rate may miss the highest point of a short pulse.",
     ],
+    check: "Record the axis, resting level, Min, and Max. Check whether a filter was active so you can interpret the result later.",
     terms: [
       ['Min and Max', 'The lowest and highest values in the range. A large negative Min can also be the peak.'],
       ['Peak-peak', 'The difference between Max and Min. It is not the same as the peak of the impact.'],
@@ -313,7 +341,8 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
   },
   'keyboard-shortcuts': {
     about: [
-      'These shortcuts work in the Windows version. Shortcuts without Ctrl do not run while you type in a text field, so you can type normally.',
+      "Use this reference while working in Windows. The groups follow the screen you are on because the same key can do different things. For example, Space controls measurement in Measure and route playback when you have a BPS recording open in Analyze.",
+      "If a single-key shortcut does not respond while you are entering text, leave the text field and try again. The notes under each group tell you when its shortcuts are available.",
     ],
   },
 };

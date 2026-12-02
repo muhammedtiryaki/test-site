@@ -46,7 +46,7 @@ function initialPlatform(): Platform {
 }
 
 /** Kept while the site is open, so going back to the list shows the same open sections. */
-let openSections: ReadonlySet<string> = new Set([TRAINING_SECTIONS[0]]);
+let openSections: ReadonlySet<Lesson['section']> = new Set([TRAINING_SECTIONS[0]]);
 
 function PlatformSwitch({ value, onChange }: { value: Platform; onChange: (platform: Platform) => void }) {
   return (
@@ -70,11 +70,53 @@ function PlatformSwitch({ value, onChange }: { value: Platform; onChange: (platf
   );
 }
 
+const SECTION_DESCRIPTIONS: Record<Lesson['section'], string> = {
+  'Getting started': 'Learn where to prepare a measurement, view live data, and open recordings.',
+  'Device setup': 'Choose a device to configure its sensors, channels, or recording settings.',
+  Measure: 'Check incoming signals, inspect events, and save a recording.',
+  Analyze: 'Select events in a recording and study their statistics, frequencies, or filtered signals.',
+  'Map & GNSS': 'Connect a moment in a recording to a position along a route.',
+  Export: 'Save the time range and channels you need for a spreadsheet or another tool.',
+  Workflows: 'Follow a complete example to find a vibration frequency or measure an impact.',
+  'Quick reference': 'Find keyboard commands by screen.',
+};
+
+function LessonLinks({ items, platform }: { items: Lesson[]; platform: Platform }) {
+  return (
+    <ul className="divide-y divide-neutral-100">
+      {items.map((lesson) => {
+        const clip = lesson.guides[platform]?.clip;
+        const Icon = clip ? CirclePlay : Keyboard;
+        const title = lesson.device ? lesson.title.slice(lesson.device.length + 2) : lesson.title;
+        return (
+          <li key={lesson.id}>
+            <a
+              href={lessonHash(platform, lesson.id)}
+              className={`group flex min-h-14 items-start gap-3 rounded-lg px-3 py-3 hover:bg-[#f37421]/5 ${focusRing}`}
+            >
+              <Icon className="mt-0.5 size-5 shrink-0 text-[#f37421]" aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-[#111315] group-hover:text-[#b84a0b]">{title}</span>
+                <span className="block text-sm text-neutral-600">{lesson.goal}</span>
+              </span>
+              {clip && (
+                <span className="shrink-0 text-sm text-neutral-500 tabular-nums">
+                  {formatSeconds(clip.seconds)}
+                </span>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function LessonList({ platform, onPlatform }: { platform: Platform; onPlatform: (platform: Platform) => void }) {
   const [open, setOpen] = useState(openSections);
   const lessons = lessonsFor(platform);
 
-  const toggle = (section: string) => {
+  const toggle = (section: Lesson['section']) => {
     const next = new Set(open);
     if (!next.delete(section)) next.add(section);
     openSections = next;
@@ -82,64 +124,71 @@ function LessonList({ platform, onPlatform }: { platform: Platform; onPlatform: 
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex justify-end">
+    <div className="space-y-6">
+      <header className="max-w-3xl space-y-2">
+        <h1 className="text-xl font-bold leading-tight tracking-tight text-[#111315] sm:text-2xl lg:text-[28px]">
+          DynaDAQ One E-Learning
+        </h1>
+        <p className="leading-relaxed text-neutral-700">
+          Learn how to set up your devices, record live signals, analyze events, and export the data you need.
+          Each video lesson includes written steps for your platform and a way to check your result.
+        </p>
+        <p className="leading-relaxed text-neutral-700">
+          Choose Windows or Android below. If you're new to DynaDAQ One, start with Program tour.
+          If you already have a recording, go to Analyze to learn how to select and inspect an event.
+        </p>
+      </header>
+
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5">
+        <div>
+          <p className="font-semibold text-[#111315]">Choose your platform</p>
+          <p className="mt-1 text-sm text-neutral-600">{lessons.length} lessons for {PLATFORM_LABELS[platform]}</p>
+        </div>
         <PlatformSwitch value={platform} onChange={onPlatform} />
       </div>
 
-      <div className="border-t border-neutral-200">
+      <div className="space-y-3">
         {TRAINING_SECTIONS.map((section) => {
           const items = lessons.filter((lesson) => lesson.section === section);
           if (items.length === 0) return null;
           const expanded = open.has(section);
-          const panelId = `training-section-${section.toLowerCase().replace(/\s+/g, '-')}`;
+          const panelId = `training-section-${TRAINING_SECTIONS.indexOf(section)}`;
+          const devices = [...new Set(items.flatMap((lesson) => lesson.device ? [lesson.device] : []))];
           return (
-            <div key={section} className="border-b border-neutral-200">
-              <h3>
+            <div key={section} className="rounded-xl border border-neutral-200 bg-white">
+              <h2>
                 <button
                   type="button"
                   aria-expanded={expanded}
                   aria-controls={panelId}
                   onClick={() => toggle(section)}
-                  className={`flex min-h-16 w-full items-center gap-3 text-left cursor-pointer ${focusRing}`}
+                  className={`flex w-full items-start gap-3 rounded-xl p-4 text-left cursor-pointer sm:px-5 ${focusRing}`}
                 >
                   <ChevronDown
-                    className={`size-5 shrink-0 text-[#f37421] transition-transform ${expanded ? '' : '-rotate-90'}`}
+                    className={`mt-1 size-5 shrink-0 text-[#f37421] transition-transform ${expanded ? '' : '-rotate-90'}`}
                     aria-hidden="true"
                   />
-                  <span className="font-display text-lg font-semibold text-[#111315]">{section}</span>
-                  <span className="ml-auto text-sm text-neutral-500 tabular-nums">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-lg font-semibold text-[#111315]">{section}</span>
+                    <span className="mt-1 block text-sm font-normal text-neutral-600">{SECTION_DESCRIPTIONS[section]}</span>
+                  </span>
+                  <span className="mt-1 shrink-0 text-sm font-normal text-neutral-500 tabular-nums">
                     {items.length} {items.length === 1 ? 'lesson' : 'lessons'}
                   </span>
                 </button>
-              </h3>
-              <ul id={panelId} hidden={!expanded} className="pb-4 sm:pl-8">
-                {items.map((lesson) => {
-                  const clip = lesson.guides[platform]?.clip;
-                  const Icon = clip ? CirclePlay : Keyboard;
-                  return (
-                  <li key={lesson.id}>
-                    <a
-                      href={lessonHash(platform, lesson.id)}
-                      className={`group flex min-h-14 items-center gap-3 rounded-lg px-3 py-2 hover:bg-[#f37421]/5 ${focusRing}`}
-                    >
-                      <Icon className="size-5 shrink-0 text-[#f37421]" aria-hidden="true" />
-                      <span className="min-w-0">
-                        <span className="block font-semibold text-[#111315] group-hover:text-[#b84a0b]">
-                          {lesson.title}
-                        </span>
-                        <span className="block text-sm text-neutral-600">{lesson.goal}</span>
-                      </span>
-                      {clip && (
-                        <span className="ml-auto shrink-0 text-sm text-neutral-500 tabular-nums">
-                          {formatSeconds(clip.seconds)}
-                        </span>
-                      )}
-                    </a>
-                  </li>
-                  );
-                })}
-              </ul>
+              </h2>
+              <div id={panelId} hidden={!expanded} className="mx-4 space-y-4 border-t border-neutral-100 py-3 sm:mx-5">
+                {devices.length > 0 ? (
+                  devices.map((device) => (
+                    <section key={device}>
+                      <h3 className="px-3 pb-1 text-sm font-semibold text-neutral-700">{device}</h3>
+                      <LessonLinks items={items.filter((lesson) => lesson.device === device)} platform={platform} />
+                    </section>
+                  ))
+                ) : (
+                  <LessonLinks items={items} platform={platform} />
+                )}
+              </div>
             </div>
           );
         })}
@@ -168,7 +217,7 @@ function LessonPage({
   const details = LESSON_DETAILS[lesson.id];
 
   return (
-    <article className="space-y-7">
+    <article className="space-y-6">
       <a
         href={LIST_HASH}
         className={`inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-neutral-700 hover:text-[#b84a0b] ${focusRing}`}
@@ -177,32 +226,41 @@ function LessonPage({
         All lessons
       </a>
 
-      <header className="flex flex-wrap items-end justify-between gap-5">
-        <div className="max-w-2xl space-y-2">
-          <p className="text-sm text-neutral-500 tabular-nums">
-            {lesson.section} · Lesson {index + 1} of {lessons.length}
-            {guide.clip && ` · ${formatSeconds(guide.clip.seconds)}`}
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#111315]">{lesson.title}</h2>
-          <p className="text-base text-neutral-600 leading-relaxed">{lesson.goal}</p>
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-sm text-neutral-500 tabular-nums">
+              {lesson.section} · {PLATFORM_LABELS[platform]}
+              {guide.clip && ` · ${formatSeconds(guide.clip.seconds)}`}
+            </p>
+            <h1 className="font-display text-3xl font-semibold text-[#111315] sm:text-4xl">{lesson.title}</h1>
+          </div>
+          {otherPlatforms && <PlatformSwitch value={platform} onChange={onPlatform} />}
         </div>
-        {otherPlatforms ? (
-          <PlatformSwitch value={platform} onChange={onPlatform} />
-        ) : (
-          <p className="text-sm text-neutral-600">{PLATFORM_LABELS[platform]} only for now</p>
-        )}
+        {details?.about.map((text) => (
+          <p key={text} className="max-w-3xl leading-relaxed text-neutral-700">
+            {text}
+          </p>
+        ))}
       </header>
 
-      {details && (
+      {lesson.warning && (
+        <div className="flex max-w-3xl gap-3 rounded-lg border border-[#f37421]/40 bg-[#FFF7F2] p-4">
+          <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#b84a0b]" aria-hidden="true" />
+          <p className="text-sm leading-relaxed text-[#111315]">{lesson.warning}</p>
+        </div>
+      )}
+
+      {guide.steps.length > 0 && (
         <section className="max-w-3xl space-y-3">
-          <h3 className="font-display text-xl font-semibold text-[#111315]">
-            {guide.clip ? 'About this lesson' : 'About this page'}
-          </h3>
-          {details.about.map((text) => (
-            <p key={text} className="leading-relaxed text-neutral-700">
-              {text}
-            </p>
-          ))}
+          <h2 className="font-display text-xl font-semibold text-[#111315]">
+            Steps on {PLATFORM_LABELS[platform]}
+          </h2>
+          <ol className="list-decimal space-y-2.5 pl-5 leading-relaxed text-neutral-700 marker:font-semibold marker:text-[#f37421]">
+            {guide.steps.map((step) => (
+              <li key={step} className="pl-1">{step}</li>
+            ))}
+          </ol>
         </section>
       )}
 
@@ -221,7 +279,7 @@ function LessonPage({
         <div className="max-w-3xl space-y-7">
           {lesson.reference?.map((group) => (
             <section key={group.title} className="space-y-3">
-              <h3 className="font-display text-xl font-semibold text-[#111315]">{group.title}</h3>
+              <h2 className="font-display text-xl font-semibold text-[#111315]">{group.title}</h2>
               {group.note && <p className="text-sm text-neutral-600">{group.note}</p>}
               <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
                 {group.rows.map(([keys, action]) => (
@@ -238,29 +296,16 @@ function LessonPage({
             </section>
           ))}
 
-          {guide.steps.length > 0 && (
-          <section className="space-y-3">
-            <h3 className="font-display text-xl font-semibold text-[#111315]">Steps</h3>
-            <ol className="list-decimal space-y-2.5 pl-5 leading-relaxed text-neutral-700 marker:font-semibold marker:text-[#f37421]">
-              {guide.steps.map((step) => (
-                <li key={step} className="pl-1">
-                  {step}
-                </li>
-              ))}
-            </ol>
-          </section>
-          )}
-
-          {lesson.warning && (
-            <div className="flex gap-3 rounded-lg border border-[#f37421]/40 bg-[#FFF7F2] p-4">
-              <TriangleAlert className="mt-0.5 size-5 shrink-0 text-[#b84a0b]" aria-hidden="true" />
-              <p className="text-sm leading-relaxed text-[#111315]">{lesson.warning}</p>
-            </div>
+          {details?.check && (
+            <section className="space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5">
+              <h2 className="font-display text-lg font-semibold text-[#111315]">Check your result</h2>
+              <p className="leading-relaxed text-neutral-700">{details.check}</p>
+            </section>
           )}
 
           {details?.terms && (
             <section className="space-y-3">
-              <h3 className="font-display text-xl font-semibold text-[#111315]">What the terms mean</h3>
+              <h2 className="font-display text-xl font-semibold text-[#111315]">What the terms mean</h2>
               <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
                 {details.terms.map(([term, meaning]) => (
                   <div key={term} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
@@ -274,7 +319,7 @@ function LessonPage({
 
           {lesson.notes && (
             <section className="space-y-3">
-              <h3 className="font-display text-xl font-semibold text-[#111315]">Good to know</h3>
+              <h2 className="font-display text-xl font-semibold text-[#111315]">Good to know</h2>
               <div className="border-t border-neutral-200">
                 {lesson.notes.map((note) => (
                   <details key={note.question} className="group border-b border-neutral-200">
@@ -294,7 +339,7 @@ function LessonPage({
             </section>
           )}
 
-          <p className="text-sm text-neutral-500 tabular-nums">Made with version {lesson.version ?? TRAINING_VERSION}</p>
+          <p className="text-sm text-neutral-500 tabular-nums">{guide.clip ? 'Video recorded with' : 'Applies to'} DynaDAQ One {lesson.version ?? TRAINING_VERSION}</p>
         </div>
       </div>
 
