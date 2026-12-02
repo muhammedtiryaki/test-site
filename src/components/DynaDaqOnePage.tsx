@@ -35,6 +35,9 @@ const PAGE_HEADINGS: Record<SoftwareView, readonly [title: string, subtitle: str
   training: ['DynaDAQ One E-Learning', ''],
 };
 
+const THEME_IMAGE_ALT = 'DynaDAQ One Analyze screen split diagonally between light and dark themes';
+const THEME_IMAGE_CAPTION = 'The same DynaDAQ-VR recording in light and dark themes, with the selected C1–C2 range, statistics and FFT.';
+
 export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
   const [measureView, setMeasureView] = useState<'separated' | 'combined'>('separated');
   const [themeSplit, setThemeSplit] = useState(50);
@@ -77,49 +80,35 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
       {view === 'overview' && (
       <>
         <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-8 pb-8 sm:space-y-10 sm:pb-9">
-          <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(8rem,30%)] sm:gap-8">
-            <div className="space-y-5">
-              <header>
-                <ProductPageHeading title="DynaDAQ One" subtitle="Measurement and analysis software for Windows and Android" />
-              </header>
-              <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
-                <p>
-                  DynaDAQ One brings device setup, measurement and analysis into one application.
-                  Connect compatible devices over USB to detect them automatically, review sensor settings
-                  and monitor signals with live plots, meters and FFT. Record data from multiple devices
-                  in one session for analysis after the test.
-                </p>
-                <p>
-                  Review a measurement you just captured or open an existing DynaDAQ VR recording.
-                  Use cursors to select an interval and review its statistics and frequency spectrum,
-                  then apply filters and export the selected interval as CSV or MATLAB.
-                </p>
-              </div>
-            </div>
-            {/* The icon file has transparent margins (11% top and bottom); crop to the logo so its top lines up with the title. */}
-            <div className="mx-auto aspect-[459/390] w-full max-w-40 overflow-hidden sm:max-w-56 lg:max-w-72">
-              <SmartImage src={DYNADAQ_IMAGES.oneAppIcon} alt="DynaDAQ One app icon" width={500} height={500}
-                className="-ml-[2.8%] -mt-[12%] block w-[108.9%] max-w-none" />
+          <div className="space-y-5">
+            <header>
+              <ProductPageHeading title="DynaDAQ One" subtitle="Measurement and analysis software for Windows and Android" />
+            </header>
+            <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+              <p>
+                DynaDAQ One brings device setup, measurement and analysis into one application.
+                Connect compatible devices over USB to detect them automatically, review sensor settings
+                and monitor signals with live plots, meters and FFT. Record data from multiple devices
+                in one session for analysis after the test.
+              </p>
+              <p>
+                Review a measurement you just captured or open an existing DynaDAQ VR recording.
+                Use cursors to select an interval and review its statistics and frequency spectrum,
+                then apply filters and export the selected interval as CSV or MATLAB.
+              </p>
             </div>
           </div>
-          {/* Full-width Hero Software Screenshot */}
           <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">
             <button
               type="button"
-              onClick={() =>
-                openZoom(
-                  DYNADAQ_IMAGES.oneAnalyzeFft,
-                  'DynaDAQ One Analyze screen showing impact events selected with C1–C2 cursors and FFT spectrum',
-                  'Analyze — A real recording taken with DynaDAQ-VR. Impact events selected with C1–C2; range statistics on the right, range FFT below.'
-                )
-              }
+              onClick={() => openZoom(DYNADAQ_IMAGES.oneAnalyzeThemes, THEME_IMAGE_ALT, THEME_IMAGE_CAPTION)}
               className="group relative block w-full text-left cursor-zoom-in"
             >
               <SmartImage
-                width={1582}
-                height={991}
-                src={DYNADAQ_IMAGES.oneAnalyzeFft}
-                alt="DynaDAQ One Analysis and FFT"
+                width={1584}
+                height={993}
+                src={DYNADAQ_IMAGES.oneAnalyzeThemes}
+                alt={THEME_IMAGE_ALT}
                 className="w-full h-auto object-contain"
               />
               <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 text-[#111315] text-xs font-medium border border-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -128,9 +117,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
               </span>
             </button>
             <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-              <strong className="text-[#f37421] font-semibold">Analyze —</strong> A real recording
-              taken with DynaDAQ-VR. Impact events selected with C1–C2; range statistics on the
-              right, range FFT below.
+              <strong className="text-[#f37421] font-semibold">Analyze</strong>{' · '}{THEME_IMAGE_CAPTION}
             </figcaption>
           </figure>
 

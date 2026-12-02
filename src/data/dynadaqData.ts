@@ -116,6 +116,7 @@ export const DYNADAQ_IMAGES = {
   bpsStudioUnit: mediaUrl('bps-studio-unit-transparent.webp'),
   vdlStudioUnit: mediaUrl('vdl-studio-unit-transparent.webp'),
   oneAnalyzeFft: mediaUrl('one-analyze-fft.webp'),
+  oneAnalyzeThemes: mediaUrl('one-analyze-themes.webp'),
   oneWorkbenchDevices: mediaUrl('one-workbench-close-v3.webp'),
   oneSetupDevice: mediaUrl('one-setup-device.webp'),
   oneSetupRecording: mediaUrl('one-setup-recording.webp'),
