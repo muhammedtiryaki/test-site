@@ -547,7 +547,7 @@ export default function App() {
       {/* CLEAN LIGHT FOOTER */}
       <footer className="bg-[#F4F5F6] text-neutral-700 py-14 border-t border-neutral-200">
         <div className="max-w-page mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-10 pb-10 border-b border-neutral-200">
-          <div className="md:col-span-5 space-y-4">
+          <div className="md:col-span-4 space-y-4">
             <button
               type="button"
               onClick={() => navigateTo('home')}
@@ -604,7 +604,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-2 space-y-3">
             <div className="text-sm font-semibold text-[#111315]">
               Company
             </div>
@@ -642,7 +642,7 @@ export default function App() {
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <div className="text-sm font-semibold text-[#111315]">
               Hardware & Solutions
             </div>
@@ -673,6 +673,23 @@ export default function App() {
                 </button>
               </li>
             </ul>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <div className="text-sm font-semibold text-[#111315]">
+              Quality
+            </div>
+            <button
+              type="button"
+              onClick={() => navigateTo('certificates')}
+              className="block w-full rounded-xl border border-neutral-200 bg-white p-4 text-left hover:border-[#f37421] cursor-pointer transition-colors"
+            >
+              <span className="block font-display text-lg font-semibold text-[#111315]">ISO 9001:2015</span>
+              <span className="mt-1 block text-xs leading-relaxed text-neutral-600">
+                DynaLabs quality management system, certified by TÜV Austria.
+              </span>
+              <span className="mt-3 block text-xs font-semibold text-[#f37421]">View certificate</span>
+            </button>
           </div>
         </div>
 
