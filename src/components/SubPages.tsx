@@ -206,101 +206,19 @@ export function SubPages({
 
 
   if (page === 'product-bps' || page === 'specifications-bps' || page === 'compare-bps') {
-    const bpsModels = PRODUCTS.filter((p) => p.family === 'bps');
     return (
       <HardwareProductPage onShop={() => onNavigate('shop', { shopFamily: 'bps' })} family="bps" onCompare={() => onNavigate('compare-bps')}
         onOverview={(id) => openProductSection('product-bps', id)} onSpecifications={() => onNavigate('specifications-bps')} onOpenOne={() => onNavigate('software')}
-        view={page === 'compare-bps' ? 'compare' : page === 'specifications-bps' ? 'specifications' : 'overview'}>
-          {/* Available Models */}
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-4">
-              <div>
-                <p className="text-sm text-[#f37421] font-semibold">
-                  Order Online
-                </p>
-                <h2 className="font-display text-2xl font-semibold text-[#111315] mt-1">
-                  Available BPS Models
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('shop', { shopFamily: 'bps' })}
-                className="text-sm font-semibold text-[#f37421] hover:text-[#dc6314] inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                Open BPS Shop
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {bpsModels.map((m) => (
-                <article
-                  key={m.id}
-                  className="bg-[#FAFAFA] border border-neutral-200 rounded-xl p-5 flex flex-col justify-between space-y-4 hover:border-[#f37421]/60 transition-colors"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-baseline justify-between">
-                      <button
-                        type="button"
-                        onClick={() => onSelectProduct(m)}
-                        className="font-display text-lg font-semibold text-[#111315] hover:text-[#f37421] cursor-pointer"
-                      >
-                        {m.code}
-                      </button>
-                      <span className="tabular-nums text-base font-semibold text-[#f37421]">
-                        €{m.priceEur.toLocaleString('en-US', { minimumFractionDigits: 2 })}
-                      </span>
-                    </div>
-                    <p className="text-xs text-neutral-600 leading-relaxed">{m.tagline}</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(m)}
-                      className="py-2 text-xs font-medium text-neutral-700 bg-white border border-neutral-300 rounded-lg hover:border-neutral-400 cursor-pointer"
-                    >
-                      Specs
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onAddToCart(m)}
-                      className="py-2 text-xs font-semibold text-white bg-[#f37421] hover:bg-[#dc6314] rounded-lg cursor-pointer"
-                    >
-                      Add to Cart
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-      </HardwareProductPage>
+        view={page === 'compare-bps' ? 'compare' : page === 'specifications-bps' ? 'specifications' : 'overview'} />
     );
   }
 
 
   if (page === 'product-vdl' || page === 'specifications-vdl') {
-    const vdlModel = PRODUCTS.find((p) => p.id === 'vdl') ?? PRODUCTS[0];
     return (
       <HardwareProductPage onShop={() => onNavigate('shop', { shopFamily: 'vdl' })} family="vdl"
         onOverview={(id) => openProductSection('product-vdl', id)} onSpecifications={() => onNavigate('specifications-vdl')} onOpenOne={() => onNavigate('software')}
-        view={page === 'specifications-vdl' ? 'specifications' : 'overview'}>
-              <div className="flex flex-wrap gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onAddToCart(vdlModel)}
-                  className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#f37421] hover:bg-[#dc6314] cursor-pointer"
-                >
-                  Add VDL to Cart (€1,750.00)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSelectProduct(vdlModel)}
-                  className="px-5 py-2.5 rounded-lg text-sm font-medium text-[#111315] border border-neutral-300 hover:border-[#f37421] cursor-pointer"
-                >
-                  Product details
-                </button>
-              </div>
-      </HardwareProductPage>
+        view={page === 'specifications-vdl' ? 'specifications' : 'overview'} />
     );
   }
 

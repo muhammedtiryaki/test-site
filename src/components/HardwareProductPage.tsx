@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react';
 import { DOWNLOAD_ITEMS, DYNADAQ_IMAGES } from '../data/dynadaqData';
-import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionBlock, productSectionHeading, productSectionLinks, type ProductView } from './ProductPageLayout';
+import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionHeading, productSectionLinks, type ProductView } from './ProductPageLayout';
 import { SmartImage } from './SmartImage';
 import { SpecificationGroups, type SpecificationGroup } from './SpecificationGroups';
 import { ProductSpecSummary } from './ProductSpecSummary';
@@ -185,16 +184,13 @@ interface HardwareProductPageProps {
   onSpecifications: () => void;
   onOpenOne: () => void;
   view: ProductView;
-  children?: ReactNode;
 }
 
-export function HardwareProductPage({ onShop, family, onCompare, onOverview, onSpecifications, onOpenOne, view, children }: HardwareProductPageProps) {
+export function HardwareProductPage({ onShop, family, onCompare, onOverview, onSpecifications, onOpenOne, view }: HardwareProductPageProps) {
   const product = hardware[family];
   const name = family.toUpperCase();
   const compareLink = onCompare ? [['compare', 'Compare models', onCompare] as const] : [];
-  const [overviewLink, orderingLink] = productSectionLinks([
-    ['product-overview', 'Overview'], ['product-options', 'Ordering'],
-  ], view, onOverview);
+  const [overviewLink] = productSectionLinks([['product-overview', 'Overview']], view, onOverview);
   const titles: Record<ProductView, string> = {
     overview: product.title,
     specifications: name + ' – Technical Specifications',
@@ -208,7 +204,7 @@ export function HardwareProductPage({ onShop, family, onCompare, onOverview, onS
       subtitle={view === 'overview' ? product.subtitle : product.introduction}
       headingPlacement={view === 'overview' ? 'custom' : 'content'}
       navigationLabel={name + ' page sections and documents'} documents={documents}
-      sections={[overviewLink, ['specifications', 'Specifications', onSpecifications], orderingLink, ...compareLink, ['shop', 'Shop', onShop]]}
+      sections={[overviewLink, ['specifications', 'Specifications', onSpecifications], ...compareLink, ['shop', 'Shop', onShop]]}
       currentSection={view === 'overview' ? 'product-overview' : view}>
       {view === 'compare' && <BpsModelSpecifications />}
       {view === 'specifications' && (
@@ -265,10 +261,6 @@ export function HardwareProductPage({ onShop, family, onCompare, onOverview, onS
             <figcaption className="mt-2 text-xs text-neutral-500">{product.oneNote}</figcaption>
           </figure>
         </div>
-      </section>
-      <section id="product-options" tabIndex={-1} className={productSectionBlock}>
-        {family === 'vdl' && <h2 className={productSectionHeading}>Ordering</h2>}
-        {children}
       </section>
       </>}
     </ProductPageLayout>
