@@ -146,6 +146,13 @@ export const LESSONS: readonly Lesson[] = [
         'Choose the live sensor, such as Digital or Piezo. This changes at once.',
         'Click Apply & send to sensor and wait for Sensor confirmed.',
       ]),
+      android: guide('android', 'vr-device', [
+        'Open Setup and the Device tab of the VR. The box next to Enabled includes it in measurement and recording.',
+        'Type a name for the device.',
+        'Check the sensors, firmware, battery and storage under Device information.',
+        'Choose the live sensor. This changes at once.',
+        'Tap Apply & send. The device list at the top shows the new name.',
+      ]),
     },
     notes: [
       {
@@ -178,6 +185,14 @@ export const LESSONS: readonly Lesson[] = [
         'Scroll down to see the table of the IMU. Every sensor of the VR has its own table.',
         'Scroll back up. Click the color of X and choose a new color.',
         'Click Apply to save the color.',
+        'Open Measure to see the new color.',
+      ]),
+      android: guide('android', 'vr-channels', [
+        'Open Setup and the Channels tab of the VR.',
+        'Tap the On box of X to hide it in Measure. Tap it again to show it.',
+        'Find the table of the IMU below. Every sensor of the VR has its own table.',
+        'Tap the color of X and choose a new color.',
+        'Tap Apply to save the color.',
         'Open Measure to see the new color.',
       ]),
     },
@@ -223,6 +238,13 @@ export const LESSONS: readonly Lesson[] = [
         'Open Log mode and choose Trigger.',
         'Enter the trigger threshold in g.',
         'Click Apply & send to sensor and wait for Sensor confirmed.',
+      ]),
+      android: guide('android', 'vr-recording', [
+        'Open Setup and the Recording tab of the VR.',
+        'Open the sample rate of a sensor and choose a rate.',
+        'Check Log mode. Trigger starts recording above the threshold.',
+        'Enter the trigger threshold in g.',
+        'Tap Apply & send.',
       ]),
     },
     notes: [
@@ -289,6 +311,14 @@ export const LESSONS: readonly Lesson[] = [
         'Choose g or m/s² as the unit.',
         'Click Apply & send to sensor and wait for Sensor confirmed.',
       ]),
+      android: guide('android', 'acc-device', [
+        'Open Setup and the Device tab of the accelerometer. The box next to Enabled includes it in measurement and recording.',
+        'Type a name for the device.',
+        'Open Range and choose the measuring range.',
+        'Open Sample rate and choose how many samples are taken each second.',
+        'Choose g or m/s² as the unit.',
+        'Tap Apply & send.',
+      ]),
     },
     notes: [
       {
@@ -327,6 +357,13 @@ export const LESSONS: readonly Lesson[] = [
         'Click the color of X and choose a new color.',
         'Click the On box of Y to turn it off.',
         'Click Apply & send to sensor to save both changes.',
+        'Open Measure. X has the new color, and Y is off.',
+      ]),
+      android: guide('android', 'acc-channels', [
+        'Open Setup and the Channels tab of the accelerometer.',
+        'Tap the color of X and choose a new color.',
+        'Tap the On box of Y to turn it off.',
+        'Tap Apply & send to save both changes.',
         'Open Measure. X has the new color, and Y is off.',
       ]),
     },
@@ -483,6 +520,13 @@ export const LESSONS: readonly Lesson[] = [
         'Open Properties.',
         'Set Channels to Combined to see all axes on one plot. Choose Separated to go back.',
       ]),
+      android: guide('android', 'live', [
+        'Open Measure. Each axis has its own plot, with the newest data on the right.',
+        'Read the actual value of each axis at the top.',
+        'Tap the Properties icon.',
+        'Set Channels to Combined to see all axes on one plot. Choose Separated to go back.',
+        'Close Properties.',
+      ]),
     },
     notes: [
       {
@@ -501,6 +545,11 @@ export const LESSONS: readonly Lesson[] = [
     guides: {
       windows: guide('windows', 'hide-live', [
         'Click the X meter to hide its plot. Click it again to show it.',
+        'Record a few seconds while X is hidden.',
+        'Open the recording in Analyze. X is there too.',
+      ]),
+      android: guide('android', 'hide-live', [
+        'Tap X at the top to hide its plot. Tap it again to show it.',
         'Record a few seconds while X is hidden.',
         'Open the recording in Analyze. X is there too.',
       ]),
@@ -531,6 +580,12 @@ export const LESSONS: readonly Lesson[] = [
         'Read the highest peak in the Peak frequency meter.',
         'Click the reset button on the FFT to start the average again.',
       ]),
+      android: guide('android', 'live-fft', [
+        'Tap the Properties icon in Measure and turn on FFT.',
+        'Close Properties. The FFT has its own tab next to Recorder.',
+        'Open the FFT tab to see the spectrum.',
+        'Tap the reset button on the FFT to start the average again.',
+      ]),
     },
     notes: [
       {
@@ -559,6 +614,13 @@ export const LESSONS: readonly Lesson[] = [
         'Click Fit all to see everything.',
         'Click Live to go back to the live view.',
       ]),
+      android: guide('android', 'freeze', [
+        'Wait for the event, then tap the Freeze icon.',
+        'Drag across the event to select it.',
+        'Tap inside the selection to zoom in.',
+        'Tap the Fit all icon on the plot to see everything.',
+        'Tap the Live icon to go back to the live view.',
+      ]),
     },
     notes: [
       {
@@ -580,6 +642,12 @@ export const LESSONS: readonly Lesson[] = [
         'Click Record to start.',
         'Click Stop rec to finish.',
         'Open Analyze and click the new recording at the top of the list.',
+      ]),
+      android: guide('android', 'record', [
+        'Open Measure and check the live signal.',
+        'Tap Record to start.',
+        'Tap Stop rec to finish. A message shows the name of the recording.',
+        'Open Analyze. The new recording opens.',
       ]),
     },
     notes: [
