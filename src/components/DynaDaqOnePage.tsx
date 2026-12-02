@@ -81,11 +81,18 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
       {view === 'overview' && (
       <>
         <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-8 pb-8 sm:space-y-10 sm:pb-9">
-          <div className="space-y-5">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 sm:gap-x-8">
             <header>
               <ProductPageHeading title="DynaDAQ One" subtitle="Measurement and analysis software for Windows and Android" />
             </header>
-            <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+            <SmartImage
+              src={DYNADAQ_IMAGES.oneAppIcon}
+              alt=""
+              width={500}
+              height={500}
+              className="col-start-2 row-start-1 size-14 sm:row-span-2 sm:mr-3 sm:size-28"
+            />
+            <div className="col-span-2 space-y-3 text-sm leading-relaxed text-neutral-600 sm:col-span-1 sm:text-base">
               <p>
                 DynaDAQ One brings device setup, measurement and analysis into one application.
                 Connect compatible devices over USB to detect them automatically, review sensor settings
