@@ -31,6 +31,8 @@ interface ProductPageLayoutProps {
 
 const itemClass = 'w-full rounded px-2 py-2 text-left text-sm text-neutral-700 hover:bg-[#f37421]/10 hover:text-[#f37421] focus-visible:outline-[#f37421]';
 
+const linkIcon = <ExternalLink aria-hidden="true" className="size-3 shrink-0 text-[#f37421]" />;
+
 export function jumpToSection(id: string) {
   const section = document.getElementById(id);
   section?.focus({ preventScroll: true });
@@ -80,12 +82,12 @@ export function ProductPageLayout({ title, hideTitle, subtitle, headingPlacement
                   <li key={label}>
                     {url ? (
                       <a href={url} target="_blank" rel="noreferrer" className={itemClass + ' flex items-center gap-2'}>
-                        <span>{label}</span><ExternalLink className="size-3 shrink-0 text-[#f37421]" />
+                        <span>{label}</span>{linkIcon}
                       </a>
                     ) : action || targetId ? (
-                      <button type="button" onClick={action ?? (() => jumpToSection(targetId!))} className={itemClass}>{label}</button>
+                      <button type="button" onClick={action ?? (() => jumpToSection(targetId!))} className={itemClass + ' flex items-center gap-2'}><span>{label}</span>{linkIcon}</button>
                     ) : (
-                      <span aria-disabled="true" className="block px-2 py-2 text-sm text-neutral-500">{label}<span className="sr-only"> (unavailable)</span></span>
+                      <span aria-disabled="true" className="flex items-center gap-2 px-2 py-2 text-sm text-neutral-500"><span>{label}</span>{linkIcon}<span className="sr-only"> (unavailable)</span></span>
                     )}
                   </li>
                 ))}
