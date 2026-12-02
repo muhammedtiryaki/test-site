@@ -1,7 +1,7 @@
 import { DOWNLOAD_ITEMS, DYNADAQ_IMAGES } from '../data/dynadaqData';
-import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionHeading, productSectionLinks, type ProductView } from './ProductPageLayout';
+import { ProductOverviewIntro, ProductPageLayout, productOverviewBlock, productSectionLinks, type ProductView } from './ProductPageLayout';
 import { SmartImage } from './SmartImage';
-import { SpecificationGroups, type SpecificationGroup } from './SpecificationGroups';
+import type { SpecificationGroup } from './SpecificationGroups';
 import { ProductSpecSummary } from './ProductSpecSummary';
 import { ProductGallery } from './ProductGallery';
 import { VrRecorderSpecificationsTable } from './VrSpecificationsTable';
@@ -209,21 +209,15 @@ export function HardwareProductPage({ onShop, family, onCompare, onOverview, onS
       sections={[overviewLink, ['specifications', 'Specifications', onSpecifications], ...compareLink, ['shop', 'Shop', onShop]]}
       currentSection={view === 'overview' ? 'product-overview' : view}>
       {view === 'compare' && <BpsModelSpecifications />}
-      {view === 'specifications' && family === 'bps' && (
+      {view === 'specifications' && (
         <div className="space-y-7 sm:space-y-9">
-          <BpsModelSpecifications />
-          {details.bps.map(({ id, ...group }) => (
+          {family === 'bps' && <BpsModelSpecifications />}
+          {details[family].map(({ id, ...group }) => (
             <div key={group.title} id={id} tabIndex={id ? -1 : undefined} className="scroll-mt-28">
               <VrRecorderSpecificationsTable {...group} />
             </div>
           ))}
         </div>
-      )}
-      {view === 'specifications' && family === 'vdl' && (
-        <section aria-labelledby="equipment-details">
-          <h2 id="equipment-details" className={productSectionHeading + ' mb-4'}>Device Details</h2>
-          <SpecificationGroups groups={details.vdl} />
-        </section>
       )}
       {view === 'overview' && <>
       <section id="product-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
