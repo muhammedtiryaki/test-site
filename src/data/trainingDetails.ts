@@ -129,6 +129,7 @@ export const LESSON_DETAILS: Record<string, LessonDetails> = {
     terms: [
       ['Decimal', 'Shows a position in decimal degrees, such as 41.0123456°.'],
       ['DMS', 'Shows a position in degrees, minutes and seconds, such as 41°00\'44".'],
+      ['Serial number', 'The serial number of the BPS, such as B50-0001. 50 is the sample rate in Hz.'],
       ['Sample rate', 'How many times each second the BPS sends data, in Hz.'],
     ],
   },

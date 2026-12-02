@@ -390,18 +390,24 @@ export const LESSONS: readonly Lesson[] = [
   },
   {
     id: 'bps-device',
-    version: '26.11.6',
     section: 'Device setup',
     title: 'DynaDAQ-BPS: Device',
     goal: 'Choose how position, speed, distance and altitude are shown.',
     source: 'Setup screen.',
     guides: {
       windows: guide('windows', 'bps-device', [
-        'Open Setup and the Device page of the BPS. Sample rate is only for information.',
+        'Open Setup and the Device page of the BPS. Serial number and Sample rate are only for information.',
         'Open Position format and choose DMS.',
         'Open Speed and choose m/s.',
         'Change the time zone, distance or altitude unit in the same way if needed.',
         'Click Apply. Settings saved appears at the bottom.',
+      ]),
+      android: guide('android', 'bps-device', [
+        'Open Setup and the Device tab of the BPS. Serial number and Sample rate are only for information.',
+        'Open Position format and choose DMS.',
+        'Open Speed and choose m/s.',
+        'Change the time zone, distance or altitude unit in the same way if needed.',
+        'Tap Apply.',
       ]),
     },
     notes: [
@@ -419,11 +425,10 @@ export const LESSONS: readonly Lesson[] = [
   },
   {
     id: 'bps-channels',
-    version: '26.11.6',
     section: 'Device setup',
     title: 'DynaDAQ-BPS: Channels and Color',
     goal: 'Choose the readings in Measure, change a color and set the distance filter.',
-    source: 'Example data.',
+    source: 'Setup screen. The antenna was not connected, so there are no values.',
     guides: {
       windows: guide('windows', 'bps-channels', [
         'Open Setup and the Channels page of the BPS.',
@@ -433,8 +438,21 @@ export const LESSONS: readonly Lesson[] = [
         'Click Apply to save the changes.',
         'Open Measure to see the new color.',
       ]),
+      android: guide('android', 'bps-channels', [
+        'Open Setup and the Channels tab of the BPS.',
+        'Tap the On box of HDOP to turn it on.',
+        'Tap the color of Speed and choose a new color.',
+        'Enter 1 km/h as the distance filter.',
+        'Tap Apply to save the changes.',
+        'Open Measure to see the new color.',
+      ]),
     },
     notes: [
+      {
+        question: 'Why are there no values?',
+        answer:
+          'The antenna was not connected, so the BPS saw no satellites. Fix shows No fix until it finds them. Connect the antenna and place it where it can see the open sky.',
+      },
       {
         question: 'Are readings that are off still recorded?',
         answer:
