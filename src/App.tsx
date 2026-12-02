@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { ArrowRight, BadgeCheck, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Globe, Mail, MapPin, Phone } from 'lucide-react';
 import {
   APPLICATION_AREAS,
   CONTACT_INFO,
@@ -681,11 +681,13 @@ export default function App() {
               onClick={() => navigateTo('certificates')}
               aria-label="ISO 9001:2015 certified. View certificate"
               title="DynaLabs ISO 9001:2015 certificate (TÜV Austria)"
-              className="inline-flex w-36 flex-col items-center gap-1.5 rounded-2xl border-2 border-neutral-700 px-3 py-4 text-neutral-700 hover:border-[#f37421] hover:text-[#f37421] cursor-pointer transition-colors"
+              className="inline-flex w-32 flex-col items-center rounded-2xl bg-[#111315] p-1.5 text-white hover:bg-black cursor-pointer transition-colors"
             >
-              <BadgeCheck className="w-14 h-14" strokeWidth={1.25} aria-hidden="true" />
-              <span className="font-display text-xl font-bold leading-none whitespace-nowrap">ISO 9001:2015</span>
-              <span className="text-xs font-semibold tracking-widest">CERTIFIED</span>
+              <span className="flex w-full flex-col items-center rounded-xl border-2 border-white px-2 pt-3 pb-2.5">
+                <Globe className="w-12 h-12" strokeWidth={1.25} aria-hidden="true" />
+                <span className="mt-2 text-[11px] font-semibold tracking-wider">ISO 9001:2015</span>
+                <span className="mt-1.5 w-full border-t border-white/60 pt-1.5 text-center text-xs font-bold tracking-widest">CERTIFIED</span>
+              </span>
             </button>
           </div>
         </div>
