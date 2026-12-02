@@ -60,7 +60,7 @@ export function SubPages({
 
   useEffect(() => {
     setShopFilter(initialShopFilter);
-  }, [initialShopFilter]);
+  }, [initialShopFilter, page]);
 
   useEffect(() => {
     const target = pendingSection.current;
