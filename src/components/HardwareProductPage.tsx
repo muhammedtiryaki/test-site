@@ -180,6 +180,35 @@ function BpsModelSpecifications() {
   );
 }
 
+function VdlSpecifications() {
+  return (
+    <div role="region" aria-label="VDL specifications" tabIndex={0}
+      className="relative overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-600">
+      <table className="w-full table-fixed border-separate border-spacing-0 text-left text-sm leading-relaxed">
+        <thead>
+          <tr className="bg-[#F3F3F3] text-[#111315]">
+            <th scope="col" className="w-[38%] border-r border-neutral-200 px-3 py-3 font-semibold sm:w-[24%] sm:px-4">Specification</th>
+            <th scope="col" className="px-3 py-3 font-semibold sm:px-4">VDL</th>
+          </tr>
+        </thead>
+        {details.vdl.map(({ title, entries }) => (
+          <tbody key={title}>
+            <tr className="bg-[#F3F3F3]">
+              <th colSpan={2} scope="rowgroup" className="border-t border-neutral-200 px-3 py-2.5 font-semibold text-[#111315] sm:px-4">{title}</th>
+            </tr>
+            {entries.map(([label, value]) => (
+              <tr key={label} className="odd:bg-white even:bg-[#F7F7F7]">
+                <th scope="row" className="border-t border-r border-neutral-200/80 px-3 py-2.5 align-top font-semibold text-[#111315] sm:px-4">{label}</th>
+                <td className="border-t border-neutral-200/80 px-3 py-2.5 align-top text-neutral-700 tabular-nums sm:px-4">{value}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  );
+}
+
 interface HardwareProductPageProps {
   onShop: () => void;
   family: HardwareFamily;
@@ -210,8 +239,8 @@ export function HardwareProductPage({ onShop, family, onCompare, onOverview, onS
       {view === 'compare' && <BpsModelSpecifications />}
       {view === 'specifications' && (
         <div className="space-y-7 sm:space-y-9">
-          {family === 'bps' && <BpsModelSpecifications />}
-          {details[family].map(({ id, ...group }) => (
+          {family === 'vdl' ? <VdlSpecifications /> : <BpsModelSpecifications />}
+          {family === 'bps' && details.bps.map(({ id, ...group }) => (
             <div key={group.title} id={id} tabIndex={id ? -1 : undefined} className="scroll-mt-28">
               <VrRecorderSpecificationsTable {...group} />
             </div>
