@@ -41,7 +41,7 @@ export function ProductPageHeading({ title, subtitle, hideTitle }: Pick<ProductP
   return (
     <>
       <h1 className={hideTitle ? 'sr-only' : 'text-xl font-bold leading-tight tracking-tight text-[#111315] sm:text-2xl lg:text-[28px]'}>{title}</h1>
-      <p className={'text-sm text-neutral-600' + (hideTitle ? '' : ' mt-1')}>{subtitle}</p>
+      {subtitle && <p className={'text-sm text-neutral-600' + (hideTitle ? '' : ' mt-1')}>{subtitle}</p>}
     </>
   );
 }

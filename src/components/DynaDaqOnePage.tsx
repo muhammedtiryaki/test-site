@@ -68,7 +68,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
     <>
       <ProductPageLayout
         title={PAGE_HEADINGS[view][0]}
-        headingPlacement={view === 'overview' || view === 'training' ? 'custom' : 'content'}
+        headingPlacement={view === 'overview' ? 'custom' : 'content'}
         subtitle={PAGE_HEADINGS[view][1]}
         navigationLabel="DynaDAQ One pages"
         sections={MENU.map(([id, label, page]) => [id, label, () => onNavigate(page)] as const)}

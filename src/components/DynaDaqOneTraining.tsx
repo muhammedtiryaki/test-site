@@ -125,10 +125,7 @@ function LessonList({ platform, onPlatform }: { platform: Platform; onPlatform: 
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-xl font-bold leading-tight tracking-tight text-[#111315] sm:text-2xl lg:text-[28px]">
-          DynaDAQ One E-Learning
-        </h1>
+      <div className="space-y-2">
         <p className="leading-relaxed text-neutral-700">
           Learn how to set up your devices, record live signals, analyze events, and export the data you need.
           Each video lesson includes written steps for your platform and a way to check your result.
@@ -137,7 +134,7 @@ function LessonList({ platform, onPlatform }: { platform: Platform; onPlatform: 
           Choose Windows or Android below. If you're new to DynaDAQ One, start with Program tour.
           If you already have a recording, go to Analyze to learn how to select and inspect an event.
         </p>
-      </header>
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5">
         <div>
@@ -233,7 +230,7 @@ function LessonPage({
               {lesson.section} · {PLATFORM_LABELS[platform]}
               {guide.clip && ` · ${formatSeconds(guide.clip.seconds)}`}
             </p>
-            <h1 className="font-display text-3xl font-semibold text-[#111315] sm:text-4xl">{lesson.title}</h1>
+            <h2 className="font-display text-3xl font-semibold text-[#111315] sm:text-4xl">{lesson.title}</h2>
           </div>
           {otherPlatforms && <PlatformSwitch value={platform} onChange={onPlatform} />}
         </div>
@@ -253,9 +250,9 @@ function LessonPage({
 
       {guide.steps.length > 0 && (
         <section className="space-y-3">
-          <h2 className="font-display text-xl font-semibold text-[#111315]">
+          <h3 className="font-display text-xl font-semibold text-[#111315]">
             Steps on {PLATFORM_LABELS[platform]}
-          </h2>
+          </h3>
           <ol className="list-decimal space-y-2.5 pl-5 leading-relaxed text-neutral-700 marker:font-semibold marker:text-[#f37421]">
             {guide.steps.map((step) => (
               <li key={step} className="pl-1">{step}</li>
@@ -278,7 +275,7 @@ function LessonPage({
       <div className="space-y-7">
         {lesson.reference?.map((group) => (
           <section key={group.title} className="space-y-3">
-            <h2 className="font-display text-xl font-semibold text-[#111315]">{group.title}</h2>
+            <h3 className="font-display text-xl font-semibold text-[#111315]">{group.title}</h3>
             {group.note && <p className="text-sm text-neutral-600">{group.note}</p>}
             <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
               {group.rows.map(([keys, action]) => (
@@ -297,14 +294,14 @@ function LessonPage({
 
         {details?.check && (
           <section className="space-y-2 rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5">
-            <h2 className="font-display text-lg font-semibold text-[#111315]">Check your result</h2>
+            <h3 className="font-display text-lg font-semibold text-[#111315]">Check your result</h3>
             <p className="leading-relaxed text-neutral-700">{details.check}</p>
           </section>
         )}
 
         {details?.terms && (
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-semibold text-[#111315]">What the terms mean</h2>
+            <h3 className="font-display text-xl font-semibold text-[#111315]">What the terms mean</h3>
             <dl className="divide-y divide-neutral-200 border-y border-neutral-200">
               {details.terms.map(([term, meaning]) => (
                 <div key={term} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
@@ -318,7 +315,7 @@ function LessonPage({
 
         {lesson.notes && (
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-semibold text-[#111315]">Good to know</h2>
+            <h3 className="font-display text-xl font-semibold text-[#111315]">Good to know</h3>
             <div className="border-t border-neutral-200">
               {lesson.notes.map((note) => (
                 <details key={note.question} className="group border-b border-neutral-200">
