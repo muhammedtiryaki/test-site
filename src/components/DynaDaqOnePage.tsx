@@ -124,7 +124,7 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
             </figure>
             <ProductSpecSummary items={[
               ['Platforms', 'Windows and Android'],
-              ['Supported devices', 'USB accelerometers, VR and BPS'],
+              ['DynaDAQ device', 'USB accelerometers, VR and BPS'],
               ['Analysis tools', 'FFT, statistics and filters'],
               ['Export formats', 'CSV and MATLAB .mat'],
             ]} />
