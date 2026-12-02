@@ -197,7 +197,7 @@ export function SubPages({
 
   if (page === 'product-vr' || page === 'specifications-vr' || page === 'compare-vr') {
     return (
-      <VrProductPage onCompare={() => onNavigate('compare-vr')}
+      <VrProductPage onShop={() => onNavigate('shop', { shopFamily: 'vr' })} onCompare={() => onNavigate('compare-vr')}
         onOverview={(id) => openProductSection('product-vr', id)} onSpecifications={() => onNavigate('specifications-vr')} onOpenOne={() => onNavigate('software')}
         onSelectProduct={onSelectProduct}
         view={page === 'compare-vr' ? 'compare' : page === 'specifications-vr' ? 'specifications' : 'overview'} />
@@ -208,7 +208,7 @@ export function SubPages({
   if (page === 'product-bps' || page === 'specifications-bps' || page === 'compare-bps') {
     const bpsModels = PRODUCTS.filter((p) => p.family === 'bps');
     return (
-      <HardwareProductPage family="bps" onCompare={() => onNavigate('compare-bps')}
+      <HardwareProductPage onShop={() => onNavigate('shop', { shopFamily: 'bps' })} family="bps" onCompare={() => onNavigate('compare-bps')}
         onOverview={(id) => openProductSection('product-bps', id)} onSpecifications={() => onNavigate('specifications-bps')} onOpenOne={() => onNavigate('software')}
         view={page === 'compare-bps' ? 'compare' : page === 'specifications-bps' ? 'specifications' : 'overview'}>
           {/* Available Models */}
@@ -281,7 +281,7 @@ export function SubPages({
   if (page === 'product-vdl' || page === 'specifications-vdl') {
     const vdlModel = PRODUCTS.find((p) => p.id === 'vdl') ?? PRODUCTS[0];
     return (
-      <HardwareProductPage family="vdl"
+      <HardwareProductPage onShop={() => onNavigate('shop', { shopFamily: 'vdl' })} family="vdl"
         onOverview={(id) => openProductSection('product-vdl', id)} onSpecifications={() => onNavigate('specifications-vdl')} onOpenOne={() => onNavigate('software')}
         view={page === 'specifications-vdl' ? 'specifications' : 'overview'}>
               <div className="flex flex-wrap gap-3 pt-2">

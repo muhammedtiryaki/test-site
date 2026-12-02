@@ -178,6 +178,7 @@ function BpsModelSpecifications() {
 }
 
 interface HardwareProductPageProps {
+  onShop: () => void;
   family: HardwareFamily;
   onCompare?: () => void;
   onOverview: (sectionId: string) => void;
@@ -187,7 +188,7 @@ interface HardwareProductPageProps {
   children?: ReactNode;
 }
 
-export function HardwareProductPage({ family, onCompare, onOverview, onSpecifications, onOpenOne, view, children }: HardwareProductPageProps) {
+export function HardwareProductPage({ onShop, family, onCompare, onOverview, onSpecifications, onOpenOne, view, children }: HardwareProductPageProps) {
   const product = hardware[family];
   const name = family.toUpperCase();
   const compareLink = onCompare ? [['compare', 'Compare models', onCompare] as const] : [];
@@ -207,7 +208,7 @@ export function HardwareProductPage({ family, onCompare, onOverview, onSpecifica
       subtitle={view === 'overview' ? product.subtitle : product.introduction}
       headingPlacement={view === 'overview' ? 'custom' : 'content'}
       navigationLabel={name + ' page sections and documents'} documents={documents}
-      sections={[overviewLink, ...compareLink, orderingLink, ['specifications', 'Specifications', onSpecifications]]}
+      sections={[overviewLink, ['specifications', 'Specifications', onSpecifications], orderingLink, ...compareLink, ['shop', 'Shop', onShop]]}
       currentSection={view === 'overview' ? 'product-overview' : view}>
       {view === 'compare' && <BpsModelSpecifications />}
       {view === 'specifications' && (

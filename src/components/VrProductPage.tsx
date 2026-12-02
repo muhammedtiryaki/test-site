@@ -80,6 +80,7 @@ const detailGroups: SpecificationGroup[] = [
 ];
 
 interface VrProductPageProps {
+  onShop: () => void;
   onCompare: () => void;
   onOverview: (sectionId: string) => void;
   onSpecifications: () => void;
@@ -94,7 +95,7 @@ const headings: Record<ProductView, [string, string]> = {
   compare: ['Compare VR Models', 'Vibration Recorder Family'],
 };
 
-export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenOne, onSelectProduct, view }: VrProductPageProps) {
+export function VrProductPage({ onShop, onCompare, onOverview, onSpecifications, onOpenOne, onSelectProduct, view }: VrProductPageProps) {
   const [title, subtitle] = headings[view];
   return (
     <ProductPageLayout
@@ -104,7 +105,8 @@ export function VrProductPage({ onCompare, onOverview, onSpecifications, onOpenO
       navigationLabel="VR page sections and documents"
       sections={[
         ...productSectionLinks([['vr-overview', 'Overview']], view, onOverview),
-        ['compare', 'Compare models', onCompare], ['specifications', 'Specifications', onSpecifications],
+        ['specifications', 'Specifications', onSpecifications], ['compare', 'Compare models', onCompare],
+        ['shop', 'Shop', onShop],
       ]}
       currentSection={view === 'overview' ? 'vr-overview' : view}
       documents={documents}
