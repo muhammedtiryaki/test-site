@@ -63,7 +63,7 @@ export function ProductPageLayout({ title, hideTitle, subtitle, headingPlacement
         </div>
       </header>}
       <div className={pageWidth + ' grid gap-7 py-7 md:grid-cols-[10.5rem_minmax(0,1fr)] md:pt-8 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12 lg:py-9'}>
-        <aside className="min-w-0 self-start md:sticky md:top-24 md:max-h-[calc(100dvh-7rem)] md:overflow-y-auto">
+        <aside className={(headingPlacement === 'banner' ? '' : 'md:mt-[4.9375rem] ') + 'min-w-0 self-start md:sticky md:top-24 md:max-h-[calc(100dvh-7rem)] md:overflow-y-auto'}>
           <nav aria-label={navigationLabel} className="border-y border-neutral-200 py-3 md:border-y-0 md:border-r md:py-0 md:pr-5">
             <ul className="grid grid-cols-2 gap-x-3 min-[560px]:grid-cols-3 md:grid-cols-1">
               {sections.map(([id, label, action]) => (

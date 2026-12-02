@@ -300,7 +300,7 @@ export const PRODUCTS: ProductItem[] = [
       { label: 'Cold Start', value: '25 sec.' },
       { label: 'Operating Temperature', value: '-40 °C to +85 °C' },
       { label: 'Maximum Velocity', value: '500 m/s' },
-      { label: 'Dimensions & Weight', value: '92.71 × 64.2 × 21.66 mm · 132 g · USB Powered' },
+      { label: 'Dimensions & Weight', value: '47.5 × 47.5 × 23.4 mm · 70 g · USB Powered' },
     ],
   },
   {

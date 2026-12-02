@@ -105,6 +105,7 @@ const bpsModelSpecifications = [
   ['Update rate', '25 Hz', '50 Hz'],
   ['Velocity accuracy (RMS)', '0.05 m/s', '0.08 m/s'],
   ['Horizontal accuracy', '2.0 m', '1.7 m'],
+  ['Hot start', '2 s', '2 s'],
   ['Cold start', '26 s', '25 s'],
 ];
 
@@ -118,8 +119,9 @@ const details: Record<HardwareFamily, SpecificationGroup[]> = {
     { title: 'Hardware and environment', id: 'hardware-dimensions', entries: [
       ['Operating temperature', '−40 °C to +85 °C'],
       ['Interface and power', 'USB'],
-      ['Dimensions', '92.71 × 64.2 × 21.66 mm'],
-      ['Weight (without cable)', '132 g'],
+      ['Dimensions (L × W × T)', '47.5 × 47.5 × 23.4 mm'],
+      ['Weight', '70 g'],
+      ['Housing material', 'Aluminum'],
     ] },
   ],
   vdl: [
