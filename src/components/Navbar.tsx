@@ -342,59 +342,18 @@ export function Navbar({
               Contact
             </button>
 
-            {/* Shop + Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenDropdown('shop')}
-              onMouseLeave={() => setOpenDropdown(null)}
+            <button
+              type="button"
+              onClick={() => handleNav('shop', { shopFamily: 'all' })}
+              onMouseEnter={() => setOpenDropdown(null)}
+              className={`inline-flex items-center py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                currentPage === 'shop'
+                  ? 'text-[#111315] border-[#f37421]'
+                  : 'border-transparent hover:text-[#111315] hover:border-[#f37421]'
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => handleNav('shop', { shopFamily: 'all' })}
-                className={`inline-flex items-center gap-1 py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  currentPage === 'shop'
-                    ? 'text-[#111315] border-[#f37421]'
-                    : 'border-transparent hover:text-[#111315] hover:border-[#f37421]'
-                }`}
-              >
-                Shop
-                <ChevronDown className="w-3.5 h-3.5 text-neutral-400" />
-              </button>
-              {openDropdown === 'shop' && (
-                <div className="absolute right-0 top-full pt-1 w-60 z-50">
-                  <div className="bg-white border border-neutral-200 rounded-xl shadow-lg py-1.5">
-                    <button
-                      type="button"
-                      onClick={() => handleNav('shop', { shopFamily: 'all' })}
-                      className="block w-full text-left px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50 hover:text-[#f37421] cursor-pointer"
-                    >
-                      All Products
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNav('shop', { shopFamily: 'vr' })}
-                      className="block w-full text-left px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50 hover:text-[#f37421] cursor-pointer"
-                    >
-                      VR - Vibration Recorder
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNav('shop', { shopFamily: 'bps' })}
-                      className="block w-full text-left px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50 hover:text-[#f37421] cursor-pointer"
-                    >
-                      BPS - Basic Performance System
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNav('shop', { shopFamily: 'vdl' })}
-                      className="block w-full text-left px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50 hover:text-[#f37421] cursor-pointer"
-                    >
-                      VDL - Vehicle Data Logger
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+              Shop
+            </button>
           </nav>
 
           {/* Right Utility Actions: EUR / Country Selector, Search, Account, Cart */}
