@@ -81,32 +81,25 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
       {view === 'overview' && (
       <>
         <section id="dyna-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 space-y-8 pb-8 sm:space-y-10 sm:pb-9">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-5 sm:gap-x-8">
-            <header>
-              <ProductPageHeading title="DynaDAQ One" subtitle="Measurement and analysis software for Windows and Android" />
-            </header>
-            <SmartImage
-              src={DYNADAQ_IMAGES.oneAppIcon}
-              alt=""
-              width={500}
-              height={500}
-              className="col-start-2 row-start-1 size-14 sm:row-span-2 sm:mr-3 sm:size-28"
-            />
-            <div className="col-span-2 space-y-3 text-sm leading-relaxed text-neutral-600 sm:col-span-1 sm:text-base">
-              <p>
-                DynaDAQ One brings device setup, measurement and analysis into one application.
-                Connect compatible devices over USB to detect them automatically, review sensor settings
-                and monitor signals with live plots, meters and FFT. Record data from multiple devices
-                in one session for analysis after the test.
-              </p>
-              <p>
-                Review a measurement you just captured or open an existing DynaDAQ VR recording.
-                Use cursors to select an interval and review its statistics and frequency spectrum,
-                then apply filters and export the selected interval as CSV or MATLAB.
-              </p>
+          <div className="grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-10">
+            <div className="space-y-5">
+              <header>
+                <ProductPageHeading title="DynaDAQ One" subtitle="Measurement and analysis software for Windows and Android" />
+              </header>
+              <div className="space-y-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                <p>
+                  DynaDAQ One brings device setup, measurement and analysis into one application.
+                  Connect compatible devices over USB to detect them automatically, review sensor settings
+                  and monitor signals with live plots, meters and FFT. Record data from multiple devices
+                  in one session for analysis after the test.
+                </p>
+                <p>
+                  Review a measurement you just captured or open an existing DynaDAQ VR recording.
+                  Use cursors to select an interval and review its statistics and frequency spectrum,
+                  then apply filters and export the selected interval as CSV or MATLAB.
+                </p>
+              </div>
             </div>
-          </div>
-          <div>
             <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">
               <button
                 type="button"
@@ -129,13 +122,14 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                 <strong className="text-[#f37421] font-semibold">Analyze</strong>{' · '}{THEME_IMAGE_CAPTION}
               </figcaption>
             </figure>
-            <ProductSpecSummary items={[
-              ['Platforms', 'Windows and Android'],
-              ['DynaDAQ device', 'USB accelerometers, VR and BPS'],
-              ['Analysis tools', 'FFT, statistics and filters'],
-              ['Export formats', 'CSV and MATLAB .mat'],
-            ]} />
           </div>
+          <ProductSpecSummary items={[
+            ['Platforms', 'Windows and Android'],
+            ['DynaDAQ device', 'USB accelerometers, VR and BPS'],
+            ['Analysis tools', 'FFT, statistics and filters'],
+            ['Export formats', 'CSV and MATLAB .mat'],
+          ]} />
+
 
         </section>
       {/* 2. FEATURES */}
