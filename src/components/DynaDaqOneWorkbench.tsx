@@ -10,26 +10,7 @@ interface DynaDaqOneSectionProps {
 export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
   return (
     <section id="software" aria-labelledby="home-software-title" className="border-b border-neutral-200 bg-white py-12 text-[#111315] sm:py-16 lg:py-24">
-      <div className="mx-auto grid max-w-page items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 xl:gap-20">
-        <figure className="relative isolate w-full pt-[13%] pl-[19%] sm:pt-[12%] sm:pl-[23%]">
-          <SmartImage
-            src={DYNADAQ_IMAGES.oneAppIcon}
-            alt=""
-            width={500}
-            height={500}
-            loading="lazy"
-            className="pointer-events-none absolute top-0 left-0 w-[28%] sm:w-[33%]"
-          />
-          <SmartImage
-            src={DYNADAQ_IMAGES.oneWorkbenchDevices}
-            alt="DynaDAQ One analysis screens on a laptop, tablet and phone"
-            width={1379}
-            height={677}
-            loading="lazy"
-            className="relative w-full rounded-xl border border-neutral-200 sm:rounded-2xl"
-          />
-        </figure>
-
+      <div className="mx-auto grid max-w-page items-center gap-8 px-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-16 lg:px-8 xl:gap-20">
         <div className="max-w-[34rem]">
           <p className="text-sm font-semibold text-[#f37421]">DynaDAQ One</p>
           <h2 id="home-software-title" className="mt-2 text-3xl leading-tight font-semibold tracking-tight lg:text-4xl xl:text-5xl">
@@ -53,6 +34,25 @@ export function DynaDaqOneWorkbench({ onNavigate }: DynaDaqOneSectionProps) {
             <StoreBadgeButton href={DYNADAQ_ONE_DOWNLOADS.androidApk} platform="android" eyebrow="For Android" label="Download APK" />
           </div>
         </div>
+
+        <figure className="relative isolate w-full pt-[13%] pl-[19%] sm:pt-[12%] sm:pl-[23%]">
+          <SmartImage
+            src={DYNADAQ_IMAGES.oneAppIcon}
+            alt=""
+            width={500}
+            height={500}
+            loading="lazy"
+            className="pointer-events-none absolute top-0 left-0 w-[28%] sm:w-[33%]"
+          />
+          <SmartImage
+            src={DYNADAQ_IMAGES.oneWorkbenchDevices}
+            alt="DynaDAQ One analysis screens on a laptop, tablet and phone"
+            width={1379}
+            height={677}
+            loading="lazy"
+            className="relative w-full rounded-xl border border-neutral-200 sm:rounded-2xl"
+          />
+        </figure>
       </div>
     </section>
   );
