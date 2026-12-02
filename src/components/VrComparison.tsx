@@ -34,11 +34,12 @@ export function VrComparison({ onSelectProduct }: { onSelectProduct: (product: P
 
   return (
     <section aria-label="VR models" className="@container">
-      <div className="mb-3">
+      <div className="mb-4 rounded-xl border border-neutral-200 bg-[#F7F7F7] p-4">
+      <div className="mb-4">
         <h2 className="font-display text-lg font-semibold text-[#111315]">Find the model you need</h2>
         <p className="mt-0.5 text-sm text-neutral-600">Choose the range, sensor, battery and storage to narrow the list.</p>
       </div>
-      <fieldset className="mb-4 grid min-w-0 gap-3 rounded-xl border border-neutral-200 bg-[#F7F7F7] p-4 @min-[36rem]:grid-cols-2 @min-[56rem]:grid-cols-4">
+      <fieldset className="grid min-w-0 gap-3 @min-[36rem]:grid-cols-2 @min-[56rem]:grid-cols-4">
         <legend className="sr-only">Filter VR models</legend>
         <div className="grid gap-1.5 text-sm font-medium">
           <label htmlFor="vr-filter-capacitive">Capacitive range</label>
@@ -71,6 +72,7 @@ export function VrComparison({ onSelectProduct }: { onSelectProduct: (product: P
           </select>
         </div>
       </fieldset>
+      </div>
       <div className={hasFilters ? 'mb-3 flex items-center justify-between gap-4 text-sm' : 'sr-only'}>
         <p role="status" className="text-neutral-600">
           {matchingModels.length === 0 ? 'No matching models. Change or clear the filters.' : `${matchingModels.length} of ${VR_MODELS.length} models`}
