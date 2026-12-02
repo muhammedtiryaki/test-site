@@ -7,6 +7,7 @@ import { DynaDaqOneTraining } from './DynaDaqOneTraining';
 import { SmartImage } from './SmartImage';
 import { StoreBadgeButton } from './DownloadBadges';
 import { ProductPageHeading, ProductPageLayout } from './ProductPageLayout';
+import { ProductSpecSummary } from './ProductSpecSummary';
 
 export type SoftwareView = 'overview' | 'requirements' | 'downloads' | 'training';
 
@@ -98,28 +99,36 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
               </p>
             </div>
           </div>
-          <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">
-            <button
-              type="button"
-              onClick={() => openZoom(DYNADAQ_IMAGES.oneAnalyzeThemes, THEME_IMAGE_ALT, THEME_IMAGE_CAPTION)}
-              className="group relative block w-full text-left cursor-zoom-in"
-            >
-              <SmartImage
-                width={1584}
-                height={993}
-                src={DYNADAQ_IMAGES.oneAnalyzeThemes}
-                alt={THEME_IMAGE_ALT}
-                className="w-full h-auto object-contain"
-              />
-              <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 text-[#111315] text-xs font-medium border border-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity">
-                <Maximize2 className="w-3.5 h-3.5 text-[#f37421]" />
-                Zoom
-              </span>
-            </button>
-            <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-              <strong className="text-[#f37421] font-semibold">Analyze</strong>{' · '}{THEME_IMAGE_CAPTION}
-            </figcaption>
-          </figure>
+          <div>
+            <figure className="rounded-xl overflow-hidden border border-neutral-200 bg-white">
+              <button
+                type="button"
+                onClick={() => openZoom(DYNADAQ_IMAGES.oneAnalyzeThemes, THEME_IMAGE_ALT, THEME_IMAGE_CAPTION)}
+                className="group relative block w-full text-left cursor-zoom-in"
+              >
+                <SmartImage
+                  width={1584}
+                  height={993}
+                  src={DYNADAQ_IMAGES.oneAnalyzeThemes}
+                  alt={THEME_IMAGE_ALT}
+                  className="w-full h-auto object-contain"
+                />
+                <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 text-[#111315] text-xs font-medium border border-neutral-200 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Maximize2 className="w-3.5 h-3.5 text-[#f37421]" />
+                  Zoom
+                </span>
+              </button>
+              <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
+                <strong className="text-[#f37421] font-semibold">Analyze</strong>{' · '}{THEME_IMAGE_CAPTION}
+              </figcaption>
+            </figure>
+            <ProductSpecSummary items={[
+              ['Platforms', 'Windows and Android'],
+              ['Supported devices', 'USB accelerometers, VR and BPS'],
+              ['Analysis tools', 'FFT, statistics and filters'],
+              ['Export formats', 'CSV and MATLAB .mat'],
+            ]} />
+          </div>
 
         </section>
       {/* 2. FEATURES */}
