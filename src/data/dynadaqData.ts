@@ -328,29 +328,6 @@ export const PRODUCTS: ProductItem[] = [
     ],
   },
   {
-    id: 'bps-10',
-    code: 'BPS-10',
-    family: 'bps',
-    familyLabel: 'BPS - Basic Performance System',
-    name: 'BPS-10',
-    tagline:
-      '10 Hz GPS/GLONASS receiver for distance, speed, and positioning data over USB.',
-    priceEur: 715,
-    image: DYNADAQ_IMAGES.shopBps,
-    highlights: [
-      'Update Rate: 10 Hz · GPS, GLONASS, Galileo',
-      'Operating Temperature: -40 °C to +85 °C',
-      'GPS/GNSS antenna and USB cable included',
-    ],
-    specs: [
-      { label: 'Update Rate', value: '10 Hz' },
-      { label: 'Heading Accuracy', value: '0.3 Degrees' },
-      { label: 'Supported Systems', value: 'GPS, GLONASS, Galileo' },
-      { label: 'Interface & Power', value: 'USB · USB Powered' },
-      { label: 'Dimensions & Weight', value: '92.71 × 64.2 × 21.66 mm · 132 g' },
-    ],
-  },
-  {
     id: 'vdl',
     code: 'VDL',
     family: 'vdl',
@@ -531,7 +508,7 @@ export const DOWNLOAD_ITEMS = [
     id: 'bps-datasheet',
     category: 'Manuals & Datasheet',
     title: 'BPS Manuals & Datasheet',
-    description: 'Complete datasheet and installation guide for BPS-10, BPS-25, and BPS-50 GNSS modules.',
+    description: 'Complete datasheet and installation guide for BPS-25 and BPS-50 GNSS modules.',
     href: 'https://cdn.shopify.com/s/files/1/0616/7255/4551/files/BPS_Datasheet_271126_1.pdf?v=1795764722',
     actionLabel: 'Open PDF',
   },

@@ -4,6 +4,7 @@ import { SmartImage } from './SmartImage';
 import { SpecificationGroups, type SpecificationGroup } from './SpecificationGroups';
 import { ProductSpecSummary } from './ProductSpecSummary';
 import { ProductGallery } from './ProductGallery';
+import { VrRecorderSpecificationsTable } from './VrSpecificationsTable';
 
 type HardwareFamily = 'bps' | 'vdl';
 const photoBase = import.meta.env.BASE_URL + 'dynadaq/';
@@ -14,15 +15,15 @@ const hardware = {
   bps: {
     title: 'BPS – Basic Performance System',
     subtitle: 'GNSS positioning and performance measurements',
-    description: 'Record position, speed and distance with GPS, GLONASS and Galileo. Choose a 10, 25 or 50 Hz BPS model to match the update rate your test requires.',
+    description: 'Record position, speed and distance with GPS, GLONASS and Galileo. Choose a 25 or 50 Hz BPS model to match the update rate your test requires.',
     image: DYNADAQ_IMAGES.prodBps,
     applicationImage: DYNADAQ_IMAGES.appTransport,
     applicationAlt: 'Transport and logistics operations',
     introduction: 'Update rates and positioning performance by BPS model.',
     photos: photos('bps', 4),
     paragraphs: [
-      'The BPS receives GPS, GLONASS and Galileo signals and reports distance, speed, heading, altitude and position in real time. Heading accuracy is 0.3° and horizontal accuracy ranges from 1.7 to 2.5 m depending on the model.',
-      'Choose BPS-10, BPS-25 or BPS-50 for 10, 25 or 50 Hz update rates. An external GNSS antenna and a USB cable are included, and the BPS works with DynaDAQ ONE on Windows and Android.',
+      'The BPS receives GPS, GLONASS and Galileo signals and reports distance, speed, heading, altitude and position in real time. Heading accuracy is 0.3° and horizontal accuracy ranges from 1.7 to 2.0 m depending on the model.',
+      'Choose BPS-25 or BPS-50 for 25 or 50 Hz update rates. An external GNSS antenna and a USB cable are included, and the BPS works with DynaDAQ ONE on Windows and Android.',
     ],
     oneImage: DYNADAQ_IMAGES.oneBpsMeasure,
     oneAlt: 'DynaDAQ ONE showing BPS position, speed and heading on a map',
@@ -33,13 +34,13 @@ const hardware = {
       ['Analyze', 'Review the collected data in DynaDAQ ONE and export it for further analysis.'],
     ],
     summary: [
-      ['GNSS update rates', '10 / 25 / 50 Hz'],
-      ['Horizontal accuracy by model', '1.7–2.5 m'],
+      ['GNSS update rates', '25 / 50 Hz'],
+      ['Horizontal accuracy by model', '1.7–2.0 m'],
       ['Heading accuracy', '0.3°'],
       ['Interface and power', 'USB'],
     ] as const,
     features: [
-      'GPS, GLONASS and Galileo positioning at 10 Hz, 25 Hz or 50 Hz, depending on model',
+      'GPS, GLONASS and Galileo positioning at 25 Hz or 50 Hz, depending on model',
       'Real-time distance, speed, heading, altitude and position measurements',
       'External GNSS antenna and USB cable included',
       'DynaDAQ One integration on Windows and Android',
@@ -99,12 +100,12 @@ const hardware = {
   },
 };
 
-const bpsModels = ['BPS-10', 'BPS-25', 'BPS-50'];
+const bpsModels = ['BPS-25', 'BPS-50'];
 const bpsModelSpecifications = [
-  ['Update rate', '10 Hz', '25 Hz', '50 Hz'],
-  ['Velocity accuracy (RMS)', '0.05 m/s', '0.05 m/s', '0.08 m/s'],
-  ['Horizontal accuracy', '2.5 m', '2.0 m', '1.7 m'],
-  ['Cold start', '26 s', '26 s', '25 s'],
+  ['Update rate', '25 Hz', '50 Hz'],
+  ['Velocity accuracy (RMS)', '0.05 m/s', '0.08 m/s'],
+  ['Horizontal accuracy', '2.0 m', '1.7 m'],
+  ['Cold start', '26 s', '25 s'],
 ];
 
 const details: Record<HardwareFamily, SpecificationGroup[]> = {
@@ -151,22 +152,23 @@ const details: Record<HardwareFamily, SpecificationGroup[]> = {
 function BpsModelSpecifications() {
   return (
     <div role="region" aria-label="BPS model specifications" tabIndex={0}
-      className="overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-[#f37421]">
-      <table className="w-full min-w-[32rem] table-fixed border-collapse text-left text-sm">
-        <thead className="bg-[#F3F3F3]">
-          <tr>
-            <th scope="col" className="sticky left-0 z-10 w-[28%] bg-[#F3F3F3] px-4 py-3">Specification</th>
+      className="relative overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-600">
+      <table className="w-full table-fixed border-separate border-spacing-0 text-left text-sm leading-relaxed">
+        <thead>
+          <tr className="bg-[#F3F3F3] text-[#111315]">
+            <th scope="col" className="w-[38%] border-r border-neutral-200 px-3 py-3 font-semibold sm:w-[24%] sm:px-4">Specification</th>
             {bpsModels.map((column) => (
-              <th key={column} scope="col" className="border-l border-neutral-200 px-4 py-3">{column}</th>
+              <th key={column} scope="col" className="border-l border-neutral-200 px-3 py-3 font-semibold sm:px-4 [&:nth-child(2)]:border-l-0">{column}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {bpsModelSpecifications.map(([label, ...values]) => (
-            <tr key={label} className="border-t border-neutral-200 bg-white odd:bg-[#F7F7F7]">
-              <th scope="row" className="sticky left-0 z-10 bg-inherit px-4 py-3 font-semibold">{label}</th>
+            <tr key={label} className="odd:bg-white even:bg-[#F7F7F7]">
+              <th scope="row" className="border-t border-r border-neutral-200/80 px-3 py-2.5 align-top font-semibold text-[#111315] sm:px-4">{label}</th>
               {values.map((value, index) => (
-                <td key={bpsModels[index]} className="border-l border-neutral-200 px-4 py-3 tabular-nums">{value}</td>
+                <td key={bpsModels[index]}
+                  className="border-t border-l border-neutral-200/80 px-3 py-2.5 align-top text-neutral-700 tabular-nums sm:px-4 [&:nth-child(2)]:border-l-0">{value}</td>
               ))}
             </tr>
           ))}
@@ -207,17 +209,21 @@ export function HardwareProductPage({ onShop, family, onCompare, onOverview, onS
       sections={[overviewLink, ['specifications', 'Specifications', onSpecifications], ...compareLink, ['shop', 'Shop', onShop]]}
       currentSection={view === 'overview' ? 'product-overview' : view}>
       {view === 'compare' && <BpsModelSpecifications />}
-      {view === 'specifications' && (
-        <div className="space-y-8">
-          <section aria-labelledby="equipment-details">
-            <h2 id="equipment-details" className={productSectionHeading + ' mb-4'}>Device Details</h2>
-            <SpecificationGroups groups={details[family]} />
-          </section>
-          {family === 'bps' && <section aria-labelledby="bps-model-specifications">
-            <h2 id="bps-model-specifications" className={productSectionHeading + ' mb-4'}>Model Specifications</h2>
-            <BpsModelSpecifications />
-          </section>}
+      {view === 'specifications' && family === 'bps' && (
+        <div className="space-y-7 sm:space-y-9">
+          <BpsModelSpecifications />
+          {details.bps.map(({ id, ...group }) => (
+            <div key={group.title} id={id} tabIndex={id ? -1 : undefined} className="scroll-mt-28">
+              <VrRecorderSpecificationsTable {...group} />
+            </div>
+          ))}
         </div>
+      )}
+      {view === 'specifications' && family === 'vdl' && (
+        <section aria-labelledby="equipment-details">
+          <h2 id="equipment-details" className={productSectionHeading + ' mb-4'}>Device Details</h2>
+          <SpecificationGroups groups={details.vdl} />
+        </section>
       )}
       {view === 'overview' && <>
       <section id="product-overview" aria-label="Overview" tabIndex={-1} className="scroll-mt-28 pb-8 sm:pb-9">
