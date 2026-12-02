@@ -118,9 +118,6 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
                   Zoom
                 </span>
               </button>
-              <figcaption className="px-4 py-3 border-t border-neutral-200 bg-white text-xs sm:text-sm text-neutral-600">
-                <strong className="text-[#f37421] font-semibold">Analyze</strong>{' · '}{THEME_IMAGE_CAPTION}
-              </figcaption>
             </figure>
           </div>
           <ProductSpecSummary items={[
