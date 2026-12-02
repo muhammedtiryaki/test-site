@@ -53,7 +53,7 @@ const hardware = {
     documents: [
       { label: 'BPS Datasheet (PDF)', url: bpsDatasheet },
       { label: 'BPS User Guide' },
-      { label: 'Mechanical Dimensions', targetId: 'hardware-dimensions' },
+      { label: 'Mechanical Dimensions (PDF)', url: bpsDatasheet && bpsDatasheet + '#page=2' },
     ],
   },
   vdl: {
@@ -198,14 +198,11 @@ export function HardwareProductPage({ onShop, family, onCompare, onOverview, onS
     specifications: name + ' – Technical Specifications',
     compare: `Compare ${name} Models`,
   };
-  const documents = product.documents.map((entry) => (
-    'targetId' in entry && view !== 'specifications' ? { label: entry.label, action: onSpecifications } : entry
-  ));
   return (
     <ProductPageLayout title={titles[view]}
       subtitle={view === 'overview' ? product.subtitle : product.introduction}
       headingPlacement={view === 'overview' ? 'custom' : 'content'}
-      navigationLabel={name + ' page sections and documents'} documents={documents}
+      navigationLabel={name + ' page sections and documents'} documents={product.documents}
       sections={[overviewLink, ['specifications', 'Specifications', onSpecifications], ...compareLink, ['shop', 'Shop', onShop]]}
       currentSection={view === 'overview' ? 'product-overview' : view}>
       {view === 'compare' && <BpsModelSpecifications />}
