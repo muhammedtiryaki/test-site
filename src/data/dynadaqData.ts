@@ -90,7 +90,7 @@ export interface NewsArticle {
 const mediaUrl = (filename: string) => `${import.meta.env.BASE_URL}dynadaq/${filename}`;
 
 export const DYNADAQ_IMAGES = {
-  heroStandalone: mediaUrl('hero-device-lineup-v9.jpg'),
+  heroStandalone: mediaUrl('hero-device-lineup-wide.jpg'),
   heroVrFamily: mediaUrl('vr-family-catalog-transparent.webp'),
   vrFamilyPhoto: mediaUrl('vr-family-photo.webp'),
   softwareDesk: mediaUrl('software-desk.png'),
@@ -177,6 +177,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'vr-family',
     image: DYNADAQ_IMAGES.heroVrFamily,
+    imageFit: 'contain',
     alt: 'Two DynaDAQ VR recorders shown from the front and USB sides',
     eyebrow: 'DynaDAQ VR Series',
     title: 'Vibration Recorder Family',

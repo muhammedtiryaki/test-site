@@ -44,7 +44,7 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
                   aria-label={`${index + 1} of ${total}`}
                   aria-hidden={!active}
                   inert={!active}
-                  className={`col-start-1 row-start-1 grid min-w-0 grid-rows-[auto_1fr] bg-[#FAFAFA] sm:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] sm:grid-rows-1 motion-safe:transition-[opacity,translate] motion-safe:duration-300 ${active ? 'z-10 translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0'}`}
+                  className={`col-start-1 row-start-1 grid min-w-0 grid-rows-[auto_1fr] bg-[#FAFAFA] sm:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] sm:grid-rows-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] motion-safe:transition-[opacity,translate] motion-safe:duration-300 ${active ? 'z-10 translate-x-0 opacity-100' : 'pointer-events-none translate-x-2 opacity-0'}`}
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#F4F5F6] sm:aspect-auto sm:min-h-[17rem] lg:min-h-[clamp(27rem,34vw,544px)]">
                     <SmartImage
@@ -88,7 +88,7 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
                     )}
                     <div className="space-y-2 lg:space-y-3">
                       <p className="text-xs font-semibold text-[#f37421] lg:text-sm">{slide.eyebrow}</p>
-                      <Heading className="font-display text-[clamp(1.5rem,6.7vw,1.875rem)] leading-[1.15] font-semibold tracking-tight text-[#111315] text-balance sm:text-[clamp(1.5rem,3.7vw,2.25rem)] lg:leading-tight xl:text-5xl">
+                      <Heading className="font-display text-[clamp(1.5rem,6.7vw,1.875rem)] leading-[1.15] font-semibold tracking-tight text-[#111315] text-balance sm:text-[clamp(1.5rem,3.7vw,2.25rem)] lg:text-[clamp(1.75rem,2.5vw,3rem)] lg:leading-tight">
                         {slide.title}
                       </Heading>
                       <p className="max-w-lg text-sm leading-relaxed text-neutral-700 lg:text-base">{slide.description}</p>
@@ -119,7 +119,7 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
 
           <div className="flex items-center justify-center gap-2 border-t border-neutral-200 bg-white px-3 py-1.5 lg:gap-4 lg:px-4 lg:py-2">
             <button type="button" aria-label="Previous slide" onClick={() => onSelect((activeIndex + total - 1) % total)} className={arrowClassName}>
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              <ChevronLeft className="h-6 w-6" strokeWidth={3} aria-hidden="true" />
             </button>
             <div className="flex items-center">
               {HERO_SLIDES.map((slide, index) => (
@@ -136,7 +136,7 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
               ))}
             </div>
             <button type="button" aria-label="Next slide" onClick={() => onSelect((activeIndex + 1) % total)} className={arrowClassName}>
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              <ChevronRight className="h-6 w-6" strokeWidth={3} aria-hidden="true" />
             </button>
           </div>
         </div>

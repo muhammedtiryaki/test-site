@@ -914,9 +914,34 @@ export function SubPages({
                 <span>{CONTACT_INFO.address}</span>
               </div>
             </div>
+            <div className="border-t border-neutral-200 pt-6 space-y-3">
+              <h2 className="font-display text-lg font-semibold text-[#111315]">Sales Partners</h2>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                Looking for a DynaDAQ contact closer to you? Find our sales partners on the DynaLabs contact page.
+              </p>
+              <a
+                href="https://www.dynalabs.com.tr/contact/"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-lg text-sm font-semibold text-white bg-[#f37421] hover:bg-[#dc6314]"
+              >
+                Sales Partners
+              </a>
+            </div>
           </div>
 
-          <div className="lg:col-span-7 bg-[#FAFAFA] border border-neutral-200 rounded-xl p-6 sm:p-8">
+          <div className="lg:col-span-7 space-y-6">
+          <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#FAFAFA]">
+            <iframe
+              title="DynaDAQ office on the map"
+              src="https://www.google.com/maps?q=Ostim%20Prestij%20%C4%B0%C5%9F%20Merkezi%2C%20100.%20Y%C4%B1l%20Bulvar%C4%B1%20No%3A55B%2C%20Ostim%20OSB%2C%20Yenimahalle%2C%20Ankara&z=16&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="block h-72 w-full border-0"
+            />
+          </div>
+          <div className="bg-[#FAFAFA] border border-neutral-200 rounded-xl p-6 sm:p-8">
             {contactStatus === 'sent' ? (
               <div className="py-12 text-center space-y-3">
                 <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
@@ -981,6 +1006,7 @@ export function SubPages({
                 </button>
               </form>
             )}
+          </div>
           </div>
         </div>
       </div>

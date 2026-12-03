@@ -353,10 +353,10 @@ export function Navbar({
               type="button"
               onClick={() => handleNav('shop', { shopFamily: 'all' })}
               onMouseEnter={() => setOpenDropdown(null)}
-              className={`inline-flex items-center py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center py-2 border-b-2 font-bold text-[#f37421] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 currentPage === 'shop'
-                  ? 'text-[#111315] border-[#f37421]'
-                  : 'border-transparent hover:text-[#111315] hover:border-[#f37421]'
+                  ? 'border-[#f37421]'
+                  : 'border-transparent hover:border-[#f37421]'
               }`}
             >
               Shop
@@ -647,7 +647,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => handleNav('shop', { shopFamily: 'all' })}
-              className="block w-full text-left py-2 text-sm font-semibold text-[#111315] cursor-pointer"
+              className="block w-full text-left py-2 text-sm font-bold text-[#f37421] cursor-pointer"
             >
               Shop
             </button>

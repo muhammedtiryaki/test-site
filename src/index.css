@@ -77,3 +77,12 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Small orange headings (e.g. "Hardware Family") are bold. */
+p[class*="text-[#f37421]"] { font-weight: 700; }
+
+/* Less space between the header and the page title. */
+main > section:first-child:is(.py-12, .py-14, .py-16) { padding-top: 1.5rem; }
+@media (min-width: 64rem) {
+  main > section:first-child:is(.py-12, .py-14, .py-16) { padding-top: 2rem; }
+}
