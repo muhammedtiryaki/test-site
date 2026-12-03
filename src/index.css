@@ -39,6 +39,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes vr-wave-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @keyframes marquee {
   0% {
     transform: translate3d(0, 0, 0);

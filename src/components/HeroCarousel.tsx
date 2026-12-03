@@ -39,7 +39,12 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
                   <div className="relative flex min-w-0 flex-col justify-center px-4 py-4 sm:px-5 md:px-6 lg:px-9 lg:py-8 xl:px-11">
                     {slide.id === 'vr-family' && (
                       <div className="pointer-events-none mb-2 w-full max-w-56 sm:max-w-72 lg:mb-3 lg:max-w-none xl:mr-[9%] xl:-ml-[48%] xl:w-auto">
-                        <svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true" className="block h-7 w-full text-[#f37421] lg:h-10 xl:h-14">
+                        <svg
+                          viewBox="0 0 800 60"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                          className={`block h-7 w-full text-[#f37421] lg:h-10 xl:h-14 ${active ? 'motion-safe:animate-[vr-wave-reveal_1.35s_linear_both]' : ''}`}
+                        >
                           <path
                             d="M2 31 L18 31 25 30 31 32 39 26 47 36 54 29 61 32
                               68 13 76 48 84 22 91 35 99 28 107 32 115 29 123 33 130 26
