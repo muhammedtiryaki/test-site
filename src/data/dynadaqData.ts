@@ -186,9 +186,9 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'dynadaq-one',
-    image: DYNADAQ_IMAGES.oneAnalyzeThemes,
+    image: DYNADAQ_IMAGES.oneWorkbenchDevices,
     imageFit: 'contain',
-    alt: 'DynaDAQ One Analyze screen split diagonally between light and dark themes',
+    alt: 'DynaDAQ One analysis screens on a laptop, tablet and phone',
     eyebrow: 'Software · Windows & Android',
     title: 'DynaDAQ One',
     description: 'Configure compatible DynaDAQ devices over USB, monitor live signals, and analyze your recordings in one application.',
