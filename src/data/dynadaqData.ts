@@ -186,18 +186,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     targetPage: 'shop',
     shopFamily: 'vr',
   },
-  {
-    id: 'dynadaq-one',
-    image: mediaUrl('one-slide-themes.webp'),
-    imageFit: 'contain',
-    alt: 'DynaDAQ One Analyze screen split between the light and dark themes',
-    eyebrow: 'Software · Windows & Android',
-    title: 'DynaDAQ One',
-    description: 'Configure compatible DynaDAQ devices over USB, monitor live signals, and analyze your recordings in one application.',
-    features: ['Live plots and FFT', 'USB device setup', 'Filters and statistics', 'CSV and MATLAB export'],
-    cta: 'Explore DynaDAQ One',
-    targetPage: 'software',
-  },
 ];
 
 export const PRODUCT_FAMILIES: ProductFamilyCard[] = [

@@ -46,7 +46,7 @@ const HOME_PRODUCTS = [
   },
 ];
 
-const slideButton = 'inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#111315] hover:border-[#f37421] hover:text-[#a4430b] cursor-pointer';
+const slideButton = 'inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#f37421] text-white hover:bg-[#dc6314] cursor-pointer';
 
 export default function App() {
   const productTrack = useRef<HTMLDivElement>(null);
@@ -287,10 +287,10 @@ export default function App() {
                   )))}
                 </div>
                   <button type="button" aria-label="Previous product" onClick={() => slideProducts(-1)} className={slideButton + ' absolute top-[38%] -translate-y-1/2 -left-3 lg:-left-6 shadow-md'}>
-                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                    <ChevronLeft className="h-6 w-6" strokeWidth={3} aria-hidden="true" />
                   </button>
                   <button type="button" aria-label="Next product" onClick={() => slideProducts(1)} className={slideButton + ' absolute top-[38%] -translate-y-1/2 -right-3 lg:-right-6 shadow-md'}>
-                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    <ChevronRight className="h-6 w-6" strokeWidth={3} aria-hidden="true" />
                   </button>
                 </div>
               </div>
