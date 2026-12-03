@@ -1,5 +1,5 @@
-import { FormEvent, useEffect, useState } from 'react';
-import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight, Mail, MapPin, Phone } from 'lucide-react';
 import {
   APPLICATION_AREAS,
   CONTACT_INFO,
@@ -35,7 +35,32 @@ const getProductRoute = () =>
     ? 'software-training'
     : productRoutes.find((page) => page === window.location.hash.slice(1));
 
+const HOME_PRODUCTS = [
+  ...PRODUCT_FAMILIES.map((family) => ({ key: family.id, title: family.title, description: family.description, targetPage: family.targetPage, family })),
+  {
+    key: 'usb',
+    title: 'Digital USB Accelerometer',
+    description: 'Triaxial MEMS accelerometer with a direct USB connection for live vibration measurement and recording.',
+    targetPage: 'product-usb' as PageId,
+    family: null,
+  },
+];
+
+const slideButton = 'inline-flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#111315] hover:border-[#f37421] hover:text-[#a4430b] cursor-pointer';
+
 export default function App() {
+  const productTrack = useRef<HTMLDivElement>(null);
+  // Moves one card; at either end it wraps around.
+  const slideProducts = (direction: 1 | -1) => {
+    const track = productTrack.current;
+    if (!track?.firstElementChild) return;
+    const step = track.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+    const end = track.scrollWidth - track.clientWidth;
+    let left = track.scrollLeft + direction * step;
+    if (direction > 0 && track.scrollLeft >= end - 2) left = 0;
+    if (direction < 0 && track.scrollLeft <= 2) left = end;
+    track.scrollTo({ left, behavior: 'smooth' });
+  };
   const [currentPage, setCurrentPage] = useState<PageId>(() => getProductRoute() ?? 'home');
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   const [shopFilter, setShopFilter] = useState<ProductFamily>('all');
@@ -184,37 +209,49 @@ export default function App() {
                       Products
                     </h2>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('products')}
-                    className="text-sm font-medium text-[#111315] hover:text-[#f37421] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    View All Products
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => navigateTo('products')}
+                      className="text-sm font-medium text-[#111315] hover:text-[#f37421] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      View All Products
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button type="button" aria-label="Previous product" onClick={() => slideProducts(-1)} className={slideButton}>
+                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                    <button type="button" aria-label="Next product" onClick={() => slideProducts(1)} className={slideButton}>
+                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-7">
-                  {PRODUCT_FAMILIES.map((family) => (
+                <div ref={productTrack} className="flex gap-7 overflow-x-auto snap-x snap-mandatory pb-2">
+                  {HOME_PRODUCTS.map((product) => (
                     <article
-                      key={family.id}
-                      className="group bg-[#FAFAFA] border border-neutral-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#f37421]/60 transition-colors"
+                      key={product.key}
+                      className="group shrink-0 snap-start w-[85%] sm:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)] bg-[#FAFAFA] border border-neutral-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#f37421]/60 transition-colors"
                     >
                       <div>
                         <button
                           type="button"
-                          onClick={() => navigateTo(family.targetPage)}
+                          onClick={() => navigateTo(product.targetPage)}
                           className="block w-full aspect-[4/3] bg-white overflow-hidden cursor-pointer border-b border-neutral-200"
                         >
-                          <ProductFamilyPhoto family={family} />
+                          {product.family ? (
+                            <ProductFamilyPhoto family={product.family} />
+                          ) : (
+                            <SmartImage src={`${import.meta.env.BASE_URL}dynadaq/usb-photo-1.webp`} alt={product.title} className="w-full h-full object-contain p-3" />
+                          )}
                         </button>
 
                         <div className="p-6 space-y-3">
                           <h3 className="font-display text-xl font-semibold text-[#111315]">
-                            {family.title}
+                            {product.title}
                           </h3>
                           <p className="text-sm text-neutral-600 leading-relaxed">
-                            {family.description}
+                            {product.description}
                           </p>
                         </div>
                       </div>
@@ -222,7 +259,7 @@ export default function App() {
                       <div className="px-6 pb-6">
                         <button
                           type="button"
-                          onClick={() => navigateTo(family.targetPage)}
+                          onClick={() => navigateTo(product.targetPage)}
                           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#f37421] hover:text-[#dc6314] transition-colors cursor-pointer"
                         >
                           Learn More
