@@ -507,6 +507,7 @@ export function SubPages({
                   { id: 'vr', label: 'VR' },
                   { id: 'bps', label: 'BPS' },
                   { id: 'vdl', label: 'VDL' },
+                  { id: 'usb', label: 'USB Accelerometer' },
                 ] as const
               ).map((tab) => (
                 <button

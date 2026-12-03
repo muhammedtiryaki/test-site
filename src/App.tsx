@@ -50,16 +50,27 @@ const slideButton = 'inline-flex h-11 w-11 items-center justify-center rounded-f
 
 export default function App() {
   const productTrack = useRef<HTMLDivElement>(null);
-  // Moves one card; at either end it wraps around.
+  const settleTimer = useRef(0);
+  // The cards are rendered three times; the view is kept on the middle copy so it never reaches an end.
+  const productSetWidth = (track: HTMLDivElement) =>
+    (track.children[HOME_PRODUCTS.length] as HTMLElement).offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
+  const recentreProducts = () => {
+    const track = productTrack.current;
+    if (!track) return;
+    const width = productSetWidth(track);
+    // Jumping by exactly one set shows the same cards, so the jump cannot be seen.
+    if (track.scrollLeft < width - 2) track.scrollLeft += width;
+    else if (track.scrollLeft >= 2 * width - 2) track.scrollLeft -= width;
+  };
+  const handleProductScroll = () => {
+    window.clearTimeout(settleTimer.current);
+    settleTimer.current = window.setTimeout(recentreProducts, 120);
+  };
   const slideProducts = (direction: 1 | -1) => {
     const track = productTrack.current;
-    if (!track?.firstElementChild) return;
-    const step = track.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
-    const end = track.scrollWidth - track.clientWidth;
-    let left = track.scrollLeft + direction * step;
-    if (direction > 0 && track.scrollLeft >= end - 2) left = 0;
-    if (direction < 0 && track.scrollLeft <= 2) left = end;
-    track.scrollTo({ left, behavior: 'smooth' });
+    if (!track) return;
+    const step = productSetWidth(track) / HOME_PRODUCTS.length;
+    track.scrollBy({ left: direction * step, behavior: 'smooth' });
   };
   const [currentPage, setCurrentPage] = useState<PageId>(() => getProductRoute() ?? 'home');
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
@@ -83,6 +94,17 @@ export default function App() {
     window.addEventListener('popstate', syncPage);
     return () => window.removeEventListener('popstate', syncPage);
   }, []);
+
+  useEffect(() => {
+    if (currentPage !== 'home') return;
+    const start = () => {
+      const track = productTrack.current;
+      if (track) track.scrollLeft = productSetWidth(track);
+    };
+    start();
+    window.addEventListener('resize', start);
+    return () => window.removeEventListener('resize', start);
+  }, [currentPage]);
 
   const navigateTo = (
     page: PageId,
@@ -218,19 +240,14 @@ export default function App() {
                       View All Products
                       <ArrowRight className="w-4 h-4" />
                     </button>
-                    <button type="button" aria-label="Previous product" onClick={() => slideProducts(-1)} className={slideButton}>
-                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                    <button type="button" aria-label="Next product" onClick={() => slideProducts(1)} className={slideButton}>
-                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                    </button>
                   </div>
                 </div>
 
-                <div ref={productTrack} className="flex gap-7 overflow-x-auto snap-x snap-mandatory pb-2">
-                  {HOME_PRODUCTS.map((product) => (
+                <div className="relative">
+                  <div ref={productTrack} onScroll={handleProductScroll} className="flex gap-7 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+                  {[0, 1, 2].flatMap((copy) => HOME_PRODUCTS.map((product) => (
                     <article
-                      key={product.key}
+                      key={`${copy}-${product.key}`}
                       className="group shrink-0 snap-start w-[85%] sm:w-[calc((100%-1.75rem)/2)] lg:w-[calc((100%-3.5rem)/3)] bg-[#FAFAFA] border border-neutral-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#f37421]/60 transition-colors"
                     >
                       <div>
@@ -267,7 +284,14 @@ export default function App() {
                         </button>
                       </div>
                     </article>
-                  ))}
+                  )))}
+                </div>
+                  <button type="button" aria-label="Previous product" onClick={() => slideProducts(-1)} className={slideButton + ' absolute top-[38%] -translate-y-1/2 -left-3 lg:-left-6 shadow-md'}>
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                  <button type="button" aria-label="Next product" onClick={() => slideProducts(1)} className={slideButton + ' absolute top-[38%] -translate-y-1/2 -right-3 lg:-right-6 shadow-md'}>
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </section>

@@ -24,7 +24,7 @@ export type PageId =
   | 'news'
   | 'contact';
 
-export type ProductFamily = 'all' | 'vr' | 'bps' | 'vdl';
+export type ProductFamily = 'all' | 'vr' | 'bps' | 'vdl' | 'usb';
 
 export interface HeroSlide {
   id: string;
@@ -293,6 +293,28 @@ export const VR_MODELS = vrSensorConfigurations.flatMap(({ capacitiveRange, piez
 
 export const PRODUCTS: ProductItem[] = [
   ...VR_MODELS,
+  {
+    id: 'usb-accelerometer',
+    code: '8 g / 40 g',
+    family: 'usb',
+    familyLabel: 'Digital USB Accelerometer',
+    name: 'USB Accelerometer',
+    tagline: 'Triaxial MEMS capacitive accelerometer with a direct USB connection, resolution up to 4 μg and up to 4000 SPS.',
+    priceEur: 990,
+    image: mediaUrl('usb-photo-1.webp'),
+    highlights: [
+      'Ranges from ±2 g to ±40 g',
+      'Sample rate 1 to 4000 SPS',
+      'USB Type-C / USB-A',
+    ],
+    specs: [
+      { label: 'Sensor Technology', value: 'Capacitive MEMS' },
+      { label: 'Axes', value: 'X, Y, Z' },
+      { label: 'Operating Temperature', value: '-40 °C to +85 °C' },
+      { label: 'Operating Voltage', value: '5 V to 16 V' },
+      { label: 'Housing & Weight', value: 'Anodized aluminum · 80 g without cable' },
+    ],
+  },
   {
     id: 'bps-50',
     code: 'BPS-50',

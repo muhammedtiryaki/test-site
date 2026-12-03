@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { HERO_SLIDES, PageId, ProductFamily } from '../data/dynadaqData';
 import { SmartImage } from './SmartImage';
@@ -12,9 +13,22 @@ const arrowClassName = 'inline-flex h-11 w-11 items-center justify-center rounde
 
 export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarouselProps) {
   const total = HERO_SLIDES.length;
+  const [paused, setPaused] = useState(false);
+
+  // Next slide every 3 seconds; waits while the pointer or keyboard focus is on the carousel.
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setTimeout(() => onSelect((activeIndex + 1) % total), 3000);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, paused, total, onSelect]);
 
   return (
-    <section aria-label="DynaDAQ product highlights" aria-roledescription="carousel" className="border-b border-neutral-200 bg-white">
+    <section
+      onPointerEnter={(event) => event.pointerType === 'mouse' && setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={(event) => event.target.matches(':focus-visible') && setPaused(true)}
+      onBlur={() => setPaused(false)}
+      aria-label="DynaDAQ product highlights" aria-roledescription="carousel" className="border-b border-neutral-200 bg-white">
       <div className="mx-auto max-w-page px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
         <div className="relative overflow-hidden rounded-2xl border border-neutral-200 bg-[#FAFAFA]">
           <div className="isolate grid overflow-hidden">
