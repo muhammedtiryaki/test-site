@@ -36,7 +36,22 @@ export function HeroCarousel({ activeIndex, onSelect, onNavigate }: HeroCarousel
                     <SmartImage src={slide.image} alt={slide.alt} className="absolute inset-0 h-full w-full object-cover" />
                   </div>
 
-                  <div className="flex min-w-0 flex-col justify-center px-4 py-4 sm:px-5 md:px-6 lg:px-9 lg:py-8 xl:px-11">
+                  <div className="relative flex min-w-0 flex-col justify-center px-4 py-4 sm:px-5 md:px-6 lg:px-9 lg:py-8 xl:px-11">
+                    {slide.id === 'vr-family' && (
+                      <div className="pointer-events-none mb-2 w-full max-w-56 sm:max-w-72 lg:mb-3 lg:max-w-none xl:mr-[9%] xl:-ml-[48%] xl:w-auto">
+                        <svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true" className="block h-7 w-full text-[#f37421] lg:h-10 xl:h-14">
+                          <path
+                            d="M2 34 L24 34 36 33 47 35 57 29 68 17 75 6 82 22 95 42 105 54 116 30 126 41 137 27 146 19 153 37 161 30 170 38 180 33 188 36 197 29 205 34 215 31 224 34 243 33 256 35 270 31 281 34 297 33 311 34 323 32 341 34 362 34 379 33 391 35 407 33 423 34 441 33 458 32 470 23 478 9 488 27 500 41 513 29 526 14 535 3 543 46 554 33 566 22 581 14 592 9 603 32 614 47 625 34 640 21 649 32 659 46 670 39 681 23 692 32 703 25 715 35 726 30 739 34 752 32 766 34 780 33 798 34"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            vectorEffect="non-scaling-stroke"
+                          />
+                        </svg>
+                      </div>
+                    )}
                     <div className="space-y-2 lg:space-y-3">
                       <p className="text-xs font-semibold text-[#f37421] lg:text-sm">{slide.eyebrow}</p>
                       <Heading className="font-display text-[clamp(1.5rem,6.7vw,1.875rem)] leading-[1.15] font-semibold tracking-tight text-[#111315] text-balance sm:text-[clamp(1.5rem,3.7vw,2.25rem)] lg:leading-tight xl:text-5xl">
