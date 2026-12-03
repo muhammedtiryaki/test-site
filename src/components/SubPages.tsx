@@ -146,7 +146,7 @@ export function SubPages({
               <div>
                 <button type="button" onClick={() => onNavigate('product-usb')}
                   className="block w-full aspect-[4/3] bg-white border-b border-neutral-200 overflow-hidden cursor-pointer">
-                  <SmartImage src={`${import.meta.env.BASE_URL}dynadaq/usb-photo-1.webp`} alt="USB Accelerometer" className="w-full h-full object-contain p-3" />
+                  <SmartImage src={`${import.meta.env.BASE_URL}dynadaq/usb-sensor-closeup.webp`} alt="USB Accelerometer" className="w-full h-full object-contain p-3" />
                 </button>
                 <div className="p-5 space-y-2.5">
                   <h2 className="font-display text-lg font-semibold text-[#111315]">USB Accelerometer</h2>

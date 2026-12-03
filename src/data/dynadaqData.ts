@@ -301,7 +301,7 @@ export const PRODUCTS: ProductItem[] = [
     name: 'USB Accelerometer',
     tagline: 'Triaxial MEMS capacitive accelerometer with a direct USB connection, resolution up to 4 μg and up to 4000 SPS.',
     priceEur: 990,
-    image: mediaUrl('usb-photo-1.webp'),
+    image: mediaUrl('usb-sensor-closeup.webp'),
     highlights: [
       'Ranges from ±2 g to ±40 g',
       'Sample rate 1 to 4000 SPS',

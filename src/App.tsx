@@ -259,7 +259,7 @@ export default function App() {
                           {product.family ? (
                             <ProductFamilyPhoto family={product.family} />
                           ) : (
-                            <SmartImage src={`${import.meta.env.BASE_URL}dynadaq/usb-photo-1.webp`} alt={product.title} className="w-full h-full object-contain p-3" />
+                            <SmartImage src={`${import.meta.env.BASE_URL}dynadaq/usb-sensor-closeup.webp`} alt={product.title} className="w-full h-full object-contain p-3" />
                           )}
                         </button>
 

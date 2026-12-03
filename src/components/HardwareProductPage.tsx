@@ -102,11 +102,11 @@ const hardware = {
     title: 'USB Accelerometer',
     subtitle: 'Triaxial acceleration measurement over a direct USB connection',
     description: 'A compact, high-resolution MEMS capacitive sensor that measures and records 3-axis acceleration and temperature, with no external data acquisition system.',
-    image: photoBase + 'usb-photo-1.webp',
+    image: photoBase + 'usb-sensor-closeup.webp',
     applicationImage: DYNADAQ_IMAGES.appVibration,
     applicationAlt: 'Vibration measurement',
     introduction: 'Measurement, electrical and mechanical specifications.',
-    photos: photos('usb', 2),
+    photos: [photoBase + 'usb-sensor-closeup.webp', photoBase + 'usb-sensor-cable.webp', photoBase + 'usb-sensor-back.webp', photoBase + 'usb-sensor-wide.webp'],
     paragraphs: [
       'Resolution reaches 4 μg, measurement ranges are selectable from ±2 g to ±40 g and sampling rates go up to 4000 SPS. It suits vibration testing, condition monitoring, industrial measurements and data analysis.',
       'The 8 g model can be configured to ±2, ±4 or ±8 g, and the 40 g model to ±10, ±20 or ±40 g. DynaDAQ ONE visualizes, records, analyzes and exports the measurement data.',
