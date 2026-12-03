@@ -135,7 +135,11 @@ const hardware = {
     applications: [
       'General industrial test and measurement', 'Condition monitoring', 'Robotics and automation', 'Tilt sensing',
     ],
-    documents: [],
+    documents: [
+      { label: 'USB Accelerometer Datasheet (PDF)' },
+      { label: 'USB Accelerometer User Guide' },
+      { label: 'Mechanical Dimensions' },
+    ],
   },
 };
 

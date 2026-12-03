@@ -76,6 +76,10 @@ export function DynaDaqOnePage({ view, onNavigate }: DynaDaqOnePageProps) {
         navigationLabel="DynaDAQ One pages"
         sections={MENU.map(([id, label, page]) => [id, label, () => onNavigate(page)] as const)}
         currentSection={view}
+        documents={[
+          { label: 'DynaDAQ One Datasheet (PDF)' },
+          { label: 'DynaDAQ One User Guide' },
+        ]}
       >
       {view === 'overview' && (
       <>
