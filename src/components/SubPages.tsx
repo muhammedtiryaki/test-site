@@ -99,7 +99,7 @@ export function SubPages({
             </h1>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {PRODUCT_FAMILIES.map((family) => (
               <article
                 key={family.id}
@@ -142,7 +142,31 @@ export function SubPages({
               </article>
             ))}
 
-            {/* 4th card: DynaDAQ ONE - Software */}
+            <article className="bg-[#FAFAFA] border border-neutral-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#f37421]/60 transition-colors">
+              <div>
+                <button type="button" onClick={() => onNavigate('product-usb')}
+                  className="block w-full aspect-[4/3] bg-white border-b border-neutral-200 overflow-hidden cursor-pointer">
+                  <SmartImage src={`${import.meta.env.BASE_URL}dynadaq/usb-photo-1.webp`} alt="USB Accelerometer" className="w-full h-full object-contain p-3" />
+                </button>
+                <div className="p-5 space-y-2.5">
+                  <h2 className="font-display text-lg font-semibold text-[#111315]">USB Accelerometer</h2>
+                  <p className="text-sm text-neutral-600 leading-relaxed">
+                    Triaxial MEMS accelerometer with a direct USB connection for live vibration measurement and recording.
+                  </p>
+                </div>
+              </div>
+              <div className="px-5 pb-5 flex items-center justify-between">
+                <button type="button" onClick={() => onNavigate('product-usb')}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#f37421] hover:text-[#dc6314] cursor-pointer">
+                  Learn More
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <a href="https://dynadaq.com/collections/usb-accelerometer" target="_blank" rel="noreferrer"
+                  className="text-xs font-medium text-neutral-600 hover:text-[#111315]">Shop</a>
+              </div>
+            </article>
+
+            {/* DynaDAQ ONE - Software */}
             <article className="bg-[#FAFAFA] border border-neutral-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-[#f37421]/60 transition-colors">
               <div>
                 <button
@@ -213,6 +237,15 @@ export function SubPages({
     );
   }
 
+
+  if (page === 'product-usb' || page === 'specifications-usb') {
+    return (
+      <HardwareProductPage family="usb"
+        onShop={() => window.open('https://dynadaq.com/collections/usb-accelerometer', '_blank', 'noopener')}
+        onOverview={(id) => openProductSection('product-usb', id)} onSpecifications={() => onNavigate('specifications-usb')} onOpenOne={() => onNavigate('software')}
+        view={page === 'specifications-usb' ? 'specifications' : 'overview'} />
+    );
+  }
 
   if (page === 'product-vdl' || page === 'specifications-vdl') {
     return (

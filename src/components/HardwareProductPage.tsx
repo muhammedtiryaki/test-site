@@ -6,7 +6,7 @@ import { ProductSpecSummary } from './ProductSpecSummary';
 import { ProductGallery } from './ProductGallery';
 import { VrRecorderSpecificationsTable } from './VrSpecificationsTable';
 
-type HardwareFamily = 'bps' | 'vdl';
+type HardwareFamily = 'bps' | 'vdl' | 'usb';
 const photoBase = import.meta.env.BASE_URL + 'dynadaq/';
 const photos = (prefix: string, count: number) => Array.from({ length: count }, (_, i) => `${photoBase}${prefix}-photo-${i + 1}.webp`);
 const bpsDatasheet = DOWNLOAD_ITEMS.find(({ id }) => id === 'bps-datasheet')?.href;
@@ -98,6 +98,45 @@ const hardware = {
       { label: 'Mechanical Dimensions' },
     ],
   },
+  usb: {
+    title: 'USB Accelerometer',
+    subtitle: 'Triaxial acceleration measurement over a direct USB connection',
+    description: 'A compact, high-resolution MEMS capacitive sensor that measures and records 3-axis acceleration and temperature, with no external data acquisition system.',
+    image: photoBase + 'usb-photo-1.webp',
+    applicationImage: DYNADAQ_IMAGES.appVibration,
+    applicationAlt: 'Vibration measurement',
+    introduction: 'Measurement, electrical and mechanical specifications.',
+    photos: photos('usb', 2),
+    paragraphs: [
+      'Resolution reaches 4 μg, measurement ranges are selectable from ±2 g to ±40 g and sampling rates go up to 4000 SPS. It suits vibration testing, condition monitoring, industrial measurements and data analysis.',
+      'The 8 g model can be configured to ±2, ±4 or ±8 g, and the 40 g model to ±10, ±20 or ±40 g. DynaDAQ ONE visualizes, records, analyzes and exports the measurement data.',
+    ],
+    oneImage: DYNADAQ_IMAGES.oneAccMeasure,
+    oneAlt: 'DynaDAQ ONE showing live accelerometer signals',
+    oneNote: 'Example: accelerometer view in Measure.',
+    oneSteps: [
+      ['Configure', 'Set up the accelerometer from the Setup screen in DynaDAQ ONE.'],
+      ['Monitor online', 'Watch the triaxial acceleration data in real time over USB.'],
+      ['Analyze', 'Review the recorded data in DynaDAQ ONE and export it for further analysis.'],
+    ],
+    summary: [
+      ['Measurement range', '±2 g to ±40 g'],
+      ['Sample rate', 'Up to 4000 SPS'],
+      ['Resolution', 'Up to 4 μg'],
+      ['Interface', 'USB Type-C / USB-A'],
+    ] as const,
+    features: [
+      'Simultaneous measurement of acceleration on three axes and temperature',
+      'Configurable measurement ranges on the 8 g and 40 g models',
+      'Direct USB connectivity without an external data acquisition system',
+      'Anodized aluminum housing',
+      'DynaDAQ One integration',
+    ],
+    applications: [
+      'General industrial test and measurement', 'Condition monitoring', 'Robotics and automation', 'Tilt sensing',
+    ],
+    documents: [],
+  },
 };
 
 const bpsModels = ['BPS-25', 'BPS-50'];
@@ -110,6 +149,27 @@ const bpsModelSpecifications = [
 ];
 
 const details: Record<HardwareFamily, SpecificationGroup[]> = {
+  usb: [
+    { title: 'Measurement', entries: [
+      ['Measurement range, 8 g model', '±2 g, ±4 g or ±8 g (configurable)'],
+      ['Measurement range, 40 g model', '±10 g, ±20 g or ±40 g (configurable)'],
+      ['Sensor technology', 'Capacitive MEMS'],
+      ['Accelerometer axes', 'X, Y, Z'],
+      ['Sample rate', '1 to 4000 SPS (customizable)'],
+      ['Noise density (±10 g)', '75 μg/√Hz'],
+      ['Noise density (±40 g)', '90 μg/√Hz'],
+      ['Frequency range (±5%)', 'DC to 535 Hz'],
+      ['Frequency range (±10%)', 'DC to 620 Hz'],
+      ['Frequency range (−3 dB)', 'DC to 950 Hz'],
+    ] },
+    { title: 'Hardware and environment', entries: [
+      ['USB connector', 'USB Type-C / USB-A'],
+      ['Operating voltage', '5 V to 16 V'],
+      ['Operating temperature', '−40 °C to +85 °C'],
+      ['Housing material', 'Anodized aluminum'],
+      ['Weight (without cable)', '80 g'],
+    ] },
+  ],
   bps: [
     { title: 'GNSS and measurement', entries: [
       ['Navigation systems', 'GPS, GLONASS and Galileo'],
@@ -180,18 +240,18 @@ function BpsModelSpecifications() {
   );
 }
 
-function VdlSpecifications() {
+function GroupedSpecifications({ name, groups }: { name: string; groups: SpecificationGroup[] }) {
   return (
-    <div role="region" aria-label="VDL specifications" tabIndex={0}
+    <div role="region" aria-label={name + ' specifications'} tabIndex={0}
       className="relative overflow-x-auto rounded-2xl border border-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-600">
       <table className="w-full table-fixed border-separate border-spacing-0 text-left text-sm leading-relaxed">
         <thead>
           <tr className="bg-[#F3F3F3] text-[#111315]">
             <th scope="col" className="w-[38%] border-r border-neutral-200 px-3 py-3 font-semibold sm:w-[24%] sm:px-4">Specification</th>
-            <th scope="col" className="px-3 py-3 font-semibold sm:px-4">VDL</th>
+            <th scope="col" className="px-3 py-3 font-semibold sm:px-4">{name}</th>
           </tr>
         </thead>
-        {details.vdl.map(({ title, entries }) => (
+        {groups.map(({ title, entries }) => (
           <tbody key={title}>
             <tr className="bg-[#F3F3F3]">
               <th colSpan={2} scope="rowgroup" className="border-t border-neutral-200 px-3 py-2.5 font-semibold text-[#111315] sm:px-4">{title}</th>
@@ -221,7 +281,7 @@ interface HardwareProductPageProps {
 
 export function HardwareProductPage({ onShop, family, onCompare, onOverview, onSpecifications, onOpenOne, view }: HardwareProductPageProps) {
   const product = hardware[family];
-  const name = family.toUpperCase();
+  const name = family === 'usb' ? 'USB Accelerometer' : family.toUpperCase();
   const compareLink = onCompare ? [['compare', 'Compare models', onCompare] as const] : [];
   const [overviewLink] = productSectionLinks([['product-overview', 'Overview']], view, onOverview);
   const titles: Record<ProductView, string> = {
@@ -239,7 +299,7 @@ export function HardwareProductPage({ onShop, family, onCompare, onOverview, onS
       {view === 'compare' && <BpsModelSpecifications />}
       {view === 'specifications' && (
         <div className="space-y-7 sm:space-y-9">
-          {family === 'vdl' ? <VdlSpecifications /> : <BpsModelSpecifications />}
+          {family === 'bps' ? <BpsModelSpecifications /> : <GroupedSpecifications name={name} groups={details[family]} />}
           {family === 'bps' && details.bps.map(({ id, ...group }) => (
             <div key={group.title} id={id} tabIndex={id ? -1 : undefined} className="scroll-mt-28">
               <VrRecorderSpecificationsTable {...group} />

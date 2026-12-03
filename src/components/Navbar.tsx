@@ -223,7 +223,7 @@ export function Navbar({
                 onClick={() => handleNav('products')}
                 className={`inline-flex items-center gap-1 py-2 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   ['products', 'product-vr', 'product-bps', 'product-vdl', 'specifications-vr', 'specifications-bps',
-                    'specifications-vdl', 'compare-vr', 'compare-bps', 'software', 'software-requirements',
+                    'specifications-vdl', 'product-usb', 'specifications-usb', 'compare-vr', 'compare-bps', 'software', 'software-requirements',
                     'software-downloads', 'software-training'].includes(
                     currentPage
                   )
@@ -257,6 +257,13 @@ export function Navbar({
                       className="block w-full text-left px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50 hover:text-[#f37421] cursor-pointer"
                     >
                       VDL - Vehicle Data Logger
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleNav('product-usb')}
+                      className="block w-full text-left px-4 py-2 text-xs font-medium text-neutral-700 hover:bg-neutral-50 hover:text-[#f37421] cursor-pointer"
+                    >
+                      USB Accelerometer
                     </button>
                     <button
                       type="button"
@@ -580,6 +587,13 @@ export function Navbar({
                 className="block w-full text-left py-1 text-xs text-neutral-600"
               >
                 VDL - Vehicle Data Logger
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNav('product-usb')}
+                className="block w-full text-left py-1 text-xs text-neutral-600"
+              >
+                USB Accelerometer
               </button>
               <button
                 type="button"

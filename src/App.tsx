@@ -26,7 +26,7 @@ import { SubPages } from './components/SubPages';
 
 const productRoutes = [
   'product-vr', 'product-bps', 'product-vdl', 'specifications-vr', 'specifications-bps',
-  'specifications-vdl', 'software', 'software-requirements', 'software-downloads',
+  'specifications-vdl', 'product-usb', 'specifications-usb', 'software', 'software-requirements', 'software-downloads',
   'software-training', 'compare-vr', 'compare-bps',
 ] as const;
 const getProductRoute = () =>
