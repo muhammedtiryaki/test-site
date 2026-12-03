@@ -27,6 +27,7 @@ export type ProductFamily = 'all' | 'vr' | 'bps' | 'vdl';
 export interface HeroSlide {
   id: string;
   image: string;
+  imageFit?: 'cover' | 'contain';
   alt: string;
   eyebrow: string;
   title: string;
@@ -182,6 +183,18 @@ export const HERO_SLIDES: HeroSlide[] = [
     cta: 'Shop VR Models',
     targetPage: 'shop',
     shopFamily: 'vr',
+  },
+  {
+    id: 'dynadaq-one',
+    image: DYNADAQ_IMAGES.oneWorkbenchDevices,
+    imageFit: 'contain',
+    alt: 'DynaDAQ One analysis screens on a laptop, tablet and phone',
+    eyebrow: 'Software · Windows & Android',
+    title: 'DynaDAQ One',
+    description: 'Configure compatible DynaDAQ devices over USB, monitor live signals, and analyze your recordings in one application.',
+    features: ['Live plots and FFT', 'USB device setup', 'Filters and statistics', 'CSV and MATLAB export'],
+    cta: 'Explore DynaDAQ One',
+    targetPage: 'software',
   },
 ];
 
